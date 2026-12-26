@@ -1,0 +1,175 @@
+# Copyright (C) 2026 EspagnExport
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-26T09:44:49+00:00\n"
+"Project-Id-Version: Espx SEO 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/espx-seo\n"
+"X-Domain: espx-seo\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: espx-seo.php:3
+msgid "Espx SEO"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: espx-seo.php:4
+msgid "https://espagnexport.com/"
+msgstr ""
+
+#. Description of the plugin
+#: espx-seo.php:5
+msgid "Configuración SEO integral para WordPress y WooCommerce: metadatos, indexación, facetas, datos estructurados, catálogo, contenido citable por IA, auditoría y hoja de ruta de 90 días."
+msgstr ""
+
+#. Author of the plugin
+#: espx-seo.php:9
+msgid "EspagnExport"
+msgstr ""
+
+#: includes/modules/class-breadcrumbs.php:117
+msgid "Migas de pan"
+msgstr ""
+
+#: includes/modules/class-catalog.php:136
+msgid "Este producto ya no se fabrica o ha dejado de venderse. Más abajo tienes alternativas disponibles."
+msgstr ""
+
+#. translators: %s: fecha
+#: includes/modules/class-catalog.php:141
+#, php-format
+msgid "Agotado temporalmente. Reposición prevista: %s."
+msgstr ""
+
+#: includes/modules/class-catalog.php:143
+msgid "Agotado temporalmente. Volverá a estar disponible."
+msgstr ""
+
+#: includes/modules/class-catalog.php:186
+msgid "Alternativas disponibles"
+msgstr ""
+
+#: includes/modules/class-content.php:132
+msgid "Preguntas frecuentes"
+msgstr ""
+
+#. translators: 1: producto, 2: uso
+#: includes/modules/class-content.php:155
+#, php-format
+msgid "%1$s es una buena opción para %2$s."
+msgstr ""
+
+#: includes/modules/class-content.php:157
+msgid "En resumen"
+msgstr ""
+
+#: includes/modules/class-content.php:181
+msgid "Precio"
+msgstr ""
+
+#: includes/modules/class-content.php:182
+msgid "Mejor para"
+msgstr ""
+
+#: includes/modules/class-content.php:183
+msgid "Disponibilidad"
+msgstr ""
+
+#: includes/modules/class-content.php:184
+msgid "Valoración"
+msgstr ""
+
+#. translators: 1: nota media, 2: número de reseñas
+#: includes/modules/class-content.php:196
+#, php-format
+msgid "%1$s de 5 (%2$d)"
+msgstr ""
+
+#: includes/modules/class-content.php:216
+msgid "Comparativa rápida"
+msgstr ""
+
+#: includes/modules/class-content.php:227
+msgid "Disponible"
+msgstr ""
+
+#: includes/modules/class-content.php:228
+msgid "Bajo pedido"
+msgstr ""
+
+#: includes/modules/class-content.php:229
+msgid "Descatalogado"
+msgstr ""
+
+#: includes/modules/class-content.php:230
+msgid "Agotado"
+msgstr ""
+
+#: includes/modules/class-content.php:246
+msgid "Los más vendidos"
+msgstr ""
+
+#: includes/modules/class-content.php:247
+msgid "Los mejor valorados"
+msgstr ""
+
+#: includes/modules/class-content.php:248
+msgid "Novedades"
+msgstr ""
+
+#: includes/modules/class-content.php:249
+msgid "En oferta"
+msgstr ""
+
+#: includes/modules/class-content.php:372
+msgid "Categorías relacionadas"
+msgstr ""
+
+#: includes/modules/class-content.php:402
+msgid "Búsquedas populares"
+msgstr ""
+
+#: includes/modules/class-content.php:433
+msgid "Productos recomendados"
+msgstr ""
+
+#: includes/modules/class-content.php:512
+msgid "Páginas"
+msgstr ""
+
+#: includes/modules/class-content.php:568
+msgid "Fuentes"
+msgstr ""
+
+#. translators: %s: texto buscado
+#: includes/modules/class-meta.php:54
+#, php-format
+msgid "Resultados para «%s»"
+msgstr ""
+
+#. translators: %d: número de página
+#: includes/modules/class-meta.php:61
+#, php-format
+msgid "Página %d"
+msgstr ""
+
+#: includes/modules/class-performance.php:150
+msgid "Ver el vídeo"
+msgstr ""
+
+#: includes/modules/class-trust.php:98
+#, php-format
+msgid "Actualizado el %s"
+msgstr ""
+
+#: includes/modules/class-trust.php:100
+#, php-format
+msgid "Publicado el %s"
+msgstr ""

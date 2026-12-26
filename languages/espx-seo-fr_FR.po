@@ -1,0 +1,109 @@
+msgid ""
+msgstr ""
+"Language: fr_FR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#, php-format
+msgid "%1$s de 5 (%2$d)"
+msgstr "%1$s sur 5 (%2$d)"
+
+#, php-format
+msgid "%1$s es una buena opción para %2$s."
+msgstr "%1$s est un bon choix pour %2$s."
+
+#, php-format
+msgid "Actualizado el %s"
+msgstr "Mis à jour le %s"
+
+#, php-format
+msgid "Agotado temporalmente. Reposición prevista: %s."
+msgstr "Temporairement en rupture de stock. Réapprovisionnement prévu : %s."
+
+msgid "Agotado temporalmente. Volverá a estar disponible."
+msgstr "Temporairement en rupture de stock. Ce produit sera de nouveau disponible."
+
+msgid "Agotado"
+msgstr "En rupture de stock"
+
+msgid "Alternativas disponibles"
+msgstr "Alternatives disponibles"
+
+msgid "Bajo pedido"
+msgstr "Sur commande"
+
+msgid "Búsquedas populares"
+msgstr "Recherches populaires"
+
+msgid "Categorías relacionadas"
+msgstr "Catégories associées"
+
+msgid "Comparativa rápida"
+msgstr "Comparatif rapide"
+
+msgid "Descatalogado"
+msgstr "Fin de série"
+
+msgid "Disponibilidad"
+msgstr "Disponibilité"
+
+msgid "Disponible"
+msgstr "En stock"
+
+msgid "En oferta"
+msgstr "En promotion"
+
+msgid "En resumen"
+msgstr "En résumé"
+
+msgid "Este producto ya no se fabrica o ha dejado de venderse. Más abajo tienes alternativas disponibles."
+msgstr "Ce produit n’est plus fabriqué ou n’est plus en vente. Vous trouverez ci-dessous des alternatives disponibles."
+
+msgid "Fuentes"
+msgstr "Sources"
+
+msgid "Los mejor valorados"
+msgstr "Les mieux notés"
+
+msgid "Los más vendidos"
+msgstr "Meilleures ventes"
+
+msgid "Mejor para"
+msgstr "Idéal pour"
+
+msgid "Migas de pan"
+msgstr "Fil d’Ariane"
+
+msgid "Novedades"
+msgstr "Nouveautés"
+
+msgid "Precio"
+msgstr "Prix"
+
+msgid "Preguntas frecuentes"
+msgstr "Questions fréquentes"
+
+msgid "Productos recomendados"
+msgstr "Produits recommandés"
+
+#, php-format
+msgid "Publicado el %s"
+msgstr "Publié le %s"
+
+#, php-format
+msgid "Página %d"
+msgstr "Page %d"
+
+msgid "Páginas"
+msgstr "Pages"
+
+#, php-format
+msgid "Resultados para «%s»"
+msgstr "Résultats pour « %s »"
+
+msgid "Valoración"
+msgstr "Note"
+
+msgid "Ver el vídeo"
+msgstr "Voir la vidéo"
+

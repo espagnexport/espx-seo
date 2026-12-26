@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<ruleset name="Espx SEO">
+	<description>Estándar de WordPress para Espx SEO. Ejecutar: phpcs</description>
+	<file>.</file>
+	<arg name="extensions" value="php"/>
+	<arg value="ps"/>
+	<config name="minimum_wp_version" value="6.4"/>
+	<rule ref="WordPress"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="espx-seo"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="espx"/>
+				<element value="Espx\SEO"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

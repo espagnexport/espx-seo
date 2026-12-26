@@ -1,0 +1,109 @@
+msgid ""
+msgstr ""
+"Language: en_US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#, php-format
+msgid "%1$s de 5 (%2$d)"
+msgstr "%1$s out of 5 (%2$d)"
+
+#, php-format
+msgid "%1$s es una buena opción para %2$s."
+msgstr "%1$s is a good choice for %2$s."
+
+#, php-format
+msgid "Actualizado el %s"
+msgstr "Updated on %s"
+
+#, php-format
+msgid "Agotado temporalmente. Reposición prevista: %s."
+msgstr "Temporarily out of stock. Expected back: %s."
+
+msgid "Agotado temporalmente. Volverá a estar disponible."
+msgstr "Temporarily out of stock. It will be available again."
+
+msgid "Agotado"
+msgstr "Out of stock"
+
+msgid "Alternativas disponibles"
+msgstr "Available alternatives"
+
+msgid "Bajo pedido"
+msgstr "On backorder"
+
+msgid "Búsquedas populares"
+msgstr "Popular searches"
+
+msgid "Categorías relacionadas"
+msgstr "Related categories"
+
+msgid "Comparativa rápida"
+msgstr "Quick comparison"
+
+msgid "Descatalogado"
+msgstr "Discontinued"
+
+msgid "Disponibilidad"
+msgstr "Availability"
+
+msgid "Disponible"
+msgstr "In stock"
+
+msgid "En oferta"
+msgstr "On sale"
+
+msgid "En resumen"
+msgstr "At a glance"
+
+msgid "Este producto ya no se fabrica o ha dejado de venderse. Más abajo tienes alternativas disponibles."
+msgstr "This product is no longer made or sold. See the available alternatives below."
+
+msgid "Fuentes"
+msgstr "Sources"
+
+msgid "Los mejor valorados"
+msgstr "Top rated"
+
+msgid "Los más vendidos"
+msgstr "Best sellers"
+
+msgid "Mejor para"
+msgstr "Best for"
+
+msgid "Migas de pan"
+msgstr "Breadcrumbs"
+
+msgid "Novedades"
+msgstr "New arrivals"
+
+msgid "Precio"
+msgstr "Price"
+
+msgid "Preguntas frecuentes"
+msgstr "Frequently asked questions"
+
+msgid "Productos recomendados"
+msgstr "Recommended products"
+
+#, php-format
+msgid "Publicado el %s"
+msgstr "Published on %s"
+
+#, php-format
+msgid "Página %d"
+msgstr "Page %d"
+
+msgid "Páginas"
+msgstr "Pages"
+
+#, php-format
+msgid "Resultados para «%s»"
+msgstr "Results for “%s”"
+
+msgid "Valoración"
+msgstr "Rating"
+
+msgid "Ver el vídeo"
+msgstr "Watch the video"
+

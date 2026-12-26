@@ -1,0 +1,6 @@
+<?php
+/**
+ * Silencio.
+ *
+ * @package EspxSeo
+ */

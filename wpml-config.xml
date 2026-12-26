@@ -1,0 +1,14 @@
+<wpml-config>
+	<custom-fields>
+		<custom-field action="translate">_espx_title</custom-field>
+		<custom-field action="translate">_espx_desc</custom-field>
+		<custom-field action="translate">_espx_kw</custom-field>
+		<custom-field action="translate">_espx_what</custom-field>
+		<custom-field action="translate">_espx_who</custom-field>
+		<custom-field action="translate">_espx_bestfor</custom-field>
+		<custom-field action="copy">_espx_robots</custom-field>
+		<custom-field action="copy">_espx_life</custom-field>
+		<custom-field action="copy">_espx_life_since</custom-field>
+		<custom-field action="copy">_espx_restock_date</custom-field>
+	</custom-fields>
+</wpml-config>

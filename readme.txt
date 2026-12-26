@@ -1,0 +1,45 @@
+=== Espx SEO ===
+Contributors: espagnexport
+Tags: seo, woocommerce, schema, redirects, sitemap
+Requires at least: 6.4
+Tested up to: 7.2
+Requires PHP: 8.1
+Stable tag: 1.2.0
+License: GPLv2 or later
+
+Configuración SEO integral para WordPress y WooCommerce.
+
+== Description ==
+
+Aplica las recomendaciones de «Fundamentos de SEO para ecommerce», volúmenes 1 y 2 (Automattic, CC BY 4.0). Cada ajuste indica el volumen y la página de donde sale.
+
+= Primeros pasos =
+1. Haz una copia de seguridad e instala primero en un entorno de pruebas.
+2. Si usas Yoast SEO o Rank Math: Herramientas > Importar, comprueba el resultado y desactiva el otro plugin.
+3. Ajustes > Entidad y confianza: datos de empresa, devoluciones y envíos.
+4. Ajustes > Títulos y metas: beneficio diferencial y descripción de la portada.
+5. Ajustes > Indexación: páginas legales y facetas estratégicas.
+6. Auditoría > Analizar todo el contenido y Checklist > Comprobar la web.
+7. Vacía la caché de página y valida una ficha con la prueba de resultados enriquecidos de Google.
+
+= Servicios externos =
+* PageSpeed Insights (Google): solo al pulsar «Medir», envía la URL medida.
+* YouTube: solo con «Vídeos de YouTube con miniatura», el navegador del visitante pide la miniatura a i.ytimg.com.
+
+= Filtros para desarrolladores =
+espx_seo_title, espx_seo_description, espx_seo_canonical, espx_seo_graph, espx_seo_variables, espx_seo_breadcrumbs, espx_seo_main_term, espx_seo_attribute_map, espx_seo_max_variants, espx_seo_bots, espx_seo_stopwords, espx_seo_post_types, espx_seo_taxonomies, espx_seo_tabs, espx_seo_meta_fields, espx_seo_site_checks, espx_seo_checklist, espx_seo_key_pages, espx_seo_capability, espx_seo_conflict.
+
+== Changelog ==
+
+= 1.2.0 =
+* Nuevo grupo de ajustes Páginas clave: indica la URL de Quiénes somos, Contacto, Privacidad, Devoluciones, Envíos y Preguntas frecuentes si el plugin no las reconoce por su nombre.
+* Esas páginas se usan en el checklist y en los datos estructurados (AboutPage, ContactPage, contacto y devoluciones).
+* Código revisado con los estándares de WordPress para PHP, JavaScript y CSS.
+
+= 1.1.0 =
+* Nueva sección Checklist: las acciones que necesitan a una persona, explicadas paso a paso, con notas, fechas de repaso y descarga en CSV.
+* Validación contra la web con avisos «No cumple» y «Revisar».
+* La hoja de ruta del panel se alimenta del checklist y conserva las tareas ya marcadas.
+
+= 1.0.0 =
+* Primera versión.
