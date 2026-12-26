@@ -30,27 +30,27 @@ final class Key_Pages {
 	public static function all(): array {
 		$pages = array(
 			'about'    => array(
-				'label'   => 'Quiénes somos',
+				'label'   => __( 'About us', 'espx-seo' ),
 				'pattern' => '/quienes-somos|quen-somos|(sobre|acerca-de)-(nosotros|nos|mi)\b|\bnosotros\b|\babout(-us|-me)?\b|qui-sommes-nous|a-propos|(nuestra|notre)-(historia|histoire)|la-empresa/',
 			),
 			'contact'  => array(
-				'label'   => 'Contacto',
+				'label'   => __( 'Contact', 'espx-seo' ),
 				'pattern' => '/contact|nous-ecrire/',
 			),
 			'privacy'  => array(
-				'label'   => 'Privacidad',
+				'label'   => __( 'Privacy', 'espx-seo' ),
 				'pattern' => '/privacidad|privacidade|confidentialite|privacy|proteccion-de-datos/',
 			),
 			'returns'  => array(
-				'label'   => 'Devoluciones',
+				'label'   => __( 'Returns', 'espx-seo' ),
 				'pattern' => '/devoluc|reembols|\bretours?\b|remboursement|refund|\breturns?\b/',
 			),
 			'shipping' => array(
-				'label'   => 'Envíos',
+				'label'   => __( 'Shipping', 'espx-seo' ),
 				'pattern' => '/\benvios?\b|gastos-de-envio|livraison|shipping|delivery/',
 			),
 			'faq'      => array(
-				'label'   => 'Preguntas frecuentes',
+				'label'   => __( 'Frequently asked questions', 'espx-seo' ),
 				'pattern' => '/preguntas-frecuentes|questions-frequentes|\bfaqs?\b|foire-aux-questions/',
 			),
 		);
@@ -71,7 +71,7 @@ final class Key_Pages {
 		$post   = null;
 		$manual = '' !== $url;
 		if ( $manual ) {
-			$id   = url_to_postid( $url );
+			$id   = Languages::post_by_url( $url );
 			$post = $id ? get_post( $id ) : null;
 		} else {
 			$post = self::detect( $key );
@@ -82,6 +82,11 @@ final class Key_Pages {
 		if ( ! $manual && ! $post ) {
 			self::$found[ $key ] = null;
 			return null;
+		}
+		$local = $post ? Languages::post_in( $post->ID ) : 0;
+		if ( $post && $local !== $post->ID ) {
+			$post = get_post( $local );
+			$url  = (string) get_permalink( $post );
 		}
 		self::$found[ $key ] = array(
 			'url'    => $manual ? $url : (string) get_permalink( $post ),
@@ -105,13 +110,7 @@ final class Key_Pages {
 			return false;
 		}
 		$own = (int) $page['post']->ID;
-		if ( $own === $id ) {
-			return true;
-		}
-		if ( function_exists( 'pll_get_post' ) ) {
-			return (int) pll_get_post( $own ) === $id;
-		}
-		return (int) apply_filters( 'wpml_object_id', $own, $page['post']->post_type, false ) === $id; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Filtro de WPML.
+		return $own === $id || in_array( $id, Languages::with_translations( array( $own ) ), true );
 	}
 
 	/**
@@ -132,7 +131,10 @@ final class Key_Pages {
 		}
 		$pattern = self::all()[ $key ]['pattern'] ?? '';
 		$pages   = '' === $pattern ? array() : get_pages( array( 'number' => 500 ) );
-		foreach ( is_array( $pages ) ? $pages : array() as $page ) {
+		$pages   = is_array( $pages ) ? $pages : array();
+		// Con varios idiomas, primero las páginas del idioma principal.
+		usort( $pages, static fn( $a, $b ) => (int) Languages::is_main( $b->ID ) <=> (int) Languages::is_main( $a->ID ) );
+		foreach ( $pages as $page ) {
 			if ( preg_match( $pattern, $page->post_name ) || preg_match( $pattern, sanitize_title( $page->post_title ) ) ) {
 				return $page;
 			}
@@ -149,14 +151,14 @@ final class Key_Pages {
 	public static function status( string $key ): string {
 		$page = self::get( $key );
 		if ( ! $page ) {
-			return 'No se reconoce ninguna. Indica su URL.';
+			return __( 'None recognized. Enter its URL.', 'espx-seo' );
 		}
 		if ( ! $page['manual'] ) {
-			return 'Detectada automáticamente: «' . $page['title'] . '» (' . wp_make_link_relative( $page['url'] ) . '). Escribe otra URL si no es esta.';
+			return sprintf( /* translators: 1: page title, 2: page path */ __( 'Detected automatically: “%1$s” (%2$s). Enter another URL if this is not the one.', 'espx-seo' ), $page['title'], wp_make_link_relative( $page['url'] ) );
 		}
 		return $page['post']
-			? 'Reconocida: «' . $page['title'] . '».'
-			: 'No corresponde a ningún contenido publicado en WordPress. Se comprobará que responde y que está enlazada.';
+			? sprintf( /* translators: %s: page title */ __( 'Recognized: “%s”.', 'espx-seo' ), $page['title'] )
+			: __( 'It does not match any published WordPress content. We will check that it responds and is linked.', 'espx-seo' );
 	}
 
 	/**

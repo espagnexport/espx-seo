@@ -65,10 +65,16 @@ final class Options {
 		if ( '' === $value ) {
 			return '';
 		}
-		if ( function_exists( 'pll__' ) ) {
-			return (string) pll__( $value );
-		}
-		return (string) apply_filters( 'wpml_translate_single_string', $value, 'espx-seo', $key ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- Filtro de WPML.
+		return Languages::text( $key, $value );
+	}
+
+	/**
+	 * Páginas sin valor de búsqueda, con sus traducciones.
+	 *
+	 * @return array
+	 */
+	public static function noindex_pages(): array {
+		return Languages::with_translations( array_filter( array_map( 'intval', (array) self::get( 'noindex_pages' ) ) ) );
 	}
 
 	/**
@@ -88,7 +94,14 @@ final class Options {
 	 */
 	public static function update( array $values ): void {
 		self::$cache = null;
-		update_option( self::KEY, array_merge( self::all(), $values ), true );
+		$values      = array_merge( self::all(), $values );
+		$defaults    = Fields::defaults();
+		foreach ( Fields::TEXT_DEFAULTS as $key ) {
+			if ( ( $values[ $key ] ?? '' ) === $defaults[ $key ] ) {
+				unset( $values[ $key ] ); // Sin guardar, sigue al idioma del sitio.
+			}
+		}
+		update_option( self::KEY, $values, true );
 		self::flush();
 	}
 

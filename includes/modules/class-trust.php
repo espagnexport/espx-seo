@@ -94,10 +94,8 @@ final class Trust {
 		$changed = get_the_modified_time( 'U', $id ) - get_the_time( 'U', $id ) > DAY_IN_SECONDS;
 		$time    = $changed ? get_the_modified_date( 'c', $id ) : get_the_date( 'c', $id );
 		$text    = $changed
-			/* translators: %s: fecha */
-			? sprintf( __( 'Actualizado el %s', 'espx-seo' ), get_the_modified_date( '', $id ) )
-			/* translators: %s: fecha */
-			: sprintf( __( 'Publicado el %s', 'espx-seo' ), get_the_date( '', $id ) );
+			? sprintf( /* translators: %s: date */ __( 'Updated on %s', 'espx-seo' ), get_the_modified_date( '', $id ) )
+			: sprintf( /* translators: %s: date */ __( 'Published on %s', 'espx-seo' ), get_the_date( '', $id ) );
 		return '<p class="espx-updated"><time datetime="' . esc_attr( $time ) . '">' . esc_html( $text ) . '</time></p>';
 	}
 

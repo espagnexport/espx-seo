@@ -7,6 +7,7 @@
 
 namespace Espx\SEO\Modules;
 
+use Espx\SEO\Languages;
 use Espx\SEO\Options;
 use Espx\SEO\Support;
 
@@ -114,7 +115,7 @@ final class Redirects {
 			self::gone();
 			return;
 		}
-		$url = '/' === $target[0] ? home_url( $target ) : $target;
+		$url = '/' === $target[0] ? Languages::home( $target ) : $target;
 		// Conserva los parámetros de campaña de la petición original.
 		$query = (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ), PHP_URL_QUERY );
 		if ( '' !== $query && false === strpos( $url, '?' ) ) {
@@ -152,24 +153,24 @@ final class Redirects {
 		$wild  = '/*' === substr( rtrim( $source ), -2 );
 		$path  = Support::path( $wild ? substr( rtrim( $source ), 0, -2 ) . '/' : $source );
 		if ( '' === $path || ( '/' === $path ) ) {
-			return 'La URL de origen no es válida o es la portada.';
+			return __( 'The source URL is not valid or is the home page.', 'espx-seo' );
 		}
 		$path = $wild ? $path . '/*' : $path;
 		if ( strlen( $path ) > 191 ) {
-			return 'La URL de origen es demasiado larga.';
+			return __( 'The source URL is too long.', 'espx-seo' );
 		}
 		if ( ! in_array( $code, self::CODES, true ) ) {
-			return 'Código de respuesta no admitido.';
+			return __( 'Response code not supported.', 'espx-seo' );
 		}
 		if ( 410 === $code ) {
 			$target = '';
 		} else {
 			$target = trim( $target );
 			if ( '' === $target ) {
-				return 'Falta la URL de destino.';
+				return __( 'The destination URL is missing.', 'espx-seo' );
 			}
 			if ( ! preg_match( '#^(https?://|/)#i', $target ) || 0 === strpos( $target, '//' ) ) {
-				return 'El destino debe empezar por / o por https://';
+				return __( 'The destination must start with / or https://', 'espx-seo' );
 			}
 			$target = '/' === $target[0] ? '/' . ltrim( esc_url_raw( $target ), '/' ) : esc_url_raw( $target );
 			// Sigue la cadena existente hasta el destino definitivo.
@@ -177,7 +178,7 @@ final class Redirects {
 			$next = Support::path( $target );
 			while ( '' !== $next ) {
 				if ( isset( $seen[ $next ] ) ) {
-					return 'Esta regla crearía un bucle de redirecciones.';
+					return __( 'This rule would create a redirect loop.', 'espx-seo' );
 				}
 				$seen[ $next ] = true;
 				$row           = self::find( $next );
@@ -365,9 +366,10 @@ final class Redirects {
 		if ( $path && current_user_can( \Espx\SEO\Plugin::cap() ) ) {
 			delete_transient( $key );
 			printf(
-				'<div class="notice notice-warning is-dismissible"><p><strong>Espx SEO:</strong> has retirado una URL publicada (<code>%s</code>). Antes de dejarla en 404, revisa si tiene tráfico o enlaces y <a href="%s">decide su destino</a>: 301 a lo más parecido o 410 si no hay sustituto.</p></div>',
-				esc_html( $path ),
-				esc_url( admin_url( 'admin.php?page=espx-seo-redirects&source=' . rawurlencode( $path ) ) )
+				'<div class="notice notice-warning is-dismissible"><p><strong>Espx SEO:</strong> %1$s</p><p><a href="%2$s">%3$s</a></p></div>',
+				esc_html( sprintf( /* translators: %s: page path */ __( 'you have removed a published URL (%s). Before leaving it as a 404, check whether it has traffic or links: 301 to the closest match or 410 if there is no replacement.', 'espx-seo' ), $path ) ),
+				esc_url( admin_url( 'admin.php?page=espx-seo-redirects&source=' . rawurlencode( $path ) ) ),
+				esc_html__( 'Decide its destination', 'espx-seo' )
 			);
 		}
 	}

@@ -7,6 +7,7 @@
 
 namespace Espx\SEO\Modules;
 
+use Espx\SEO\Languages;
 use Espx\SEO\Options;
 use Espx\SEO\Support;
 
@@ -41,7 +42,8 @@ final class Breadcrumbs {
 			$post = get_post( $id );
 			$tax  = 'product' === $post->post_type ? 'product_cat' : ( 'post' === $post->post_type ? 'category' : '' );
 			if ( 'post' === $post->post_type && get_option( 'page_for_posts' ) ) {
-				$trail[] = array( get_the_title( (int) get_option( 'page_for_posts' ) ), get_permalink( (int) get_option( 'page_for_posts' ) ) );
+				$blog    = Languages::post_in( (int) get_option( 'page_for_posts' ) );
+				$trail[] = array( get_the_title( $blog ), get_permalink( $blog ) );
 			}
 			$term = $tax ? self::main_term( $id, $tax ) : null;
 			if ( $term ) {
@@ -114,7 +116,7 @@ final class Breadcrumbs {
 			$name   = esc_html( wp_strip_all_tags( $crumb[0] ) );
 			$items .= $i === $last ? '<li aria-current="page">' . $name . '</li>' : '<li><a href="' . esc_url( $crumb[1] ) . '">' . $name . '</a></li>';
 		}
-		return '<nav class="espx-breadcrumbs" aria-label="' . esc_attr__( 'Migas de pan', 'espx-seo' ) . '"><ol>' . $items . '</ol></nav>';
+		return '<nav class="espx-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumbs', 'espx-seo' ) . '"><ol>' . $items . '</ol></nav>';
 	}
 
 	/**

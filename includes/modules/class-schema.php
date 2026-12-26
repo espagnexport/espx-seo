@@ -8,6 +8,7 @@
 namespace Espx\SEO\Modules;
 
 use Espx\SEO\Key_Pages;
+use Espx\SEO\Languages;
 use Espx\SEO\Options;
 use Espx\SEO\Plugin;
 use Espx\SEO\Support;
@@ -100,7 +101,7 @@ final class Schema {
 	 * @return string
 	 */
 	private static function id( string $fragment ): string {
-		return home_url( '/' ) . '#' . $fragment;
+		return Languages::home() . '#' . $fragment; // La misma entidad en todos los idiomas.
 	}
 
 	/**
@@ -122,7 +123,7 @@ final class Schema {
 			'name'         => Support::org_name(),
 			'legalName'    => Options::get( 'org_legal' ),
 			'description'  => Options::t( 'org_desc' ),
-			'url'          => home_url( '/' ),
+			'url'          => Languages::home(),
 			'logo'         => $logo ? array(
 				'@type' => 'ImageObject',
 				'@id'   => self::id( 'logo' ),
@@ -300,7 +301,7 @@ final class Schema {
 			$handling = self::days( (string) $row['handling'] );
 			$out[]    = array(
 				'@type'              => 'ShippingService',
-				'name'               => 'Envío ' . implode( ', ', $area ),
+				'name'               => sprintf( /* translators: %s: list of countries */ __( 'Shipping: %s', 'espx-seo' ), implode( ', ', $area ) ),
 				'fulfillmentType'    => 'https://schema.org/FulfillmentTypeDelivery',
 				'handlingTime'       => $handling ? array(
 					'@type'    => 'ServicePeriod',

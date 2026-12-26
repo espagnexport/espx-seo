@@ -71,7 +71,8 @@ final class Support {
 	 */
 	public static function meta( string $type, int $id, string $key ): mixed {
 		$value = get_metadata( 'term' === $type ? 'term' : ( 'user' === $type ? 'user' : 'post' ), $id, '_espx_' . $key, true );
-		return false === $value || null === $value ? '' : $value;
+		$value = false === $value || null === $value ? '' : $value;
+		return 'term' === $type ? Languages::term_meta( $id, $key, $value ) : $value;
 	}
 
 	/**
@@ -84,7 +85,7 @@ final class Support {
 			return array( 'post', get_queried_object_id() );
 		}
 		if ( is_home() && ! is_front_page() ) {
-			return array( 'post', (int) get_option( 'page_for_posts' ) );
+			return array( 'post', Languages::post_in( (int) get_option( 'page_for_posts' ) ) );
 		}
 		if ( function_exists( 'is_shop' ) && is_shop() ) {
 			return array( 'post', max( 0, (int) wc_get_page_id( 'shop' ) ) );
@@ -118,8 +119,9 @@ final class Support {
 		if ( ! is_array( $parts ) ) {
 			return '';
 		}
-		$home = wp_parse_url( home_url( '/' ) );
-		if ( isset( $parts['host'] ) && strtolower( preg_replace( '/^www\./', '', $parts['host'] ) ) !== strtolower( preg_replace( '/^www\./', '', $home['host'] ?? '' ) ) ) {
+		$home = wp_parse_url( Languages::home() );
+		$bare = static fn( mixed $host ): string => strtolower( (string) preg_replace( '/^www\./i', '', (string) $host ) );
+		if ( isset( $parts['host'] ) && ! in_array( $bare( $parts['host'] ), array( $bare( $home['host'] ?? '' ), $bare( wp_parse_url( home_url(), PHP_URL_HOST ) ) ), true ) ) {
 			return '';
 		}
 		$path = '/' . ltrim( rawurldecode( $parts['path'] ?? '/' ), '/' );

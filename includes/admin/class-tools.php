@@ -46,43 +46,43 @@ final class Tools {
 	 */
 	public static function redirects(): void {
 		global $wpdb;
-		Menu::open( 'espx-seo-redirects', 'Redirecciones', '301 para lo permanente, 302 para lo temporal, 410 para lo que se retira sin sustituto. Las cadenas se aplanan solas y los bucles se rechazan.' );
+		Menu::open( 'espx-seo-redirects', __( 'Redirects', 'espx-seo' ), __( '301 for permanent, 302 for temporary, 410 for content removed with no replacement. Chains are flattened automatically and loops are rejected.', 'espx-seo' ) );
 		$source = sanitize_text_field( wp_unslash( $_GET['source'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification -- Solo lectura o comprobado en guard().
-		echo '<section class="espx-card"><h2>Nueva regla</h2>';
+		echo '<section class="espx-card"><h2>' . esc_html__( 'New rule', 'espx-seo' ) . '</h2>';
 		Menu::form( 'espx_redirect_add', 'espx-inline' );
-		echo '<span><label for="r-source">URL antigua</label><input type="text" id="r-source" name="source" class="regular-text" value="' . esc_attr( $source ) . '" placeholder="/antigua/ o /blog-viejo/*" required></span><span><label for="r-target">Destino</label><input type="text" id="r-target" name="target" class="regular-text" placeholder="/nueva/"></span><span><label for="r-code">Tipo</label><select id="r-code" name="code"><option value="301">301 permanente</option><option value="302">302 temporal</option><option value="307">307 temporal</option><option value="410">410 retirada</option></select></span><button class="button button-primary">Añadir</button></form>';
-		echo '<details><summary>Importar varias a la vez</summary>';
+		echo '<span><label for="r-source">' . esc_html__( 'Old URL', 'espx-seo' ) . '</label><input type="text" id="r-source" name="source" class="regular-text" value="' . esc_attr( $source ) . '" placeholder="' . esc_attr__( '/old/ or /old-blog/*', 'espx-seo' ) . '" required></span><span><label for="r-target">' . esc_html__( 'Destination', 'espx-seo' ) . '</label><input type="text" id="r-target" name="target" class="regular-text" placeholder="/nueva/"></span><span><label for="r-code">' . esc_html__( 'Type', 'espx-seo' ) . '</label><select id="r-code" name="code"><option value="301">' . esc_html__( '301 permanent', 'espx-seo' ) . '</option><option value="302">' . esc_html__( '302 temporary', 'espx-seo' ) . '</option><option value="307">' . esc_html__( '307 temporary', 'espx-seo' ) . '</option><option value="410">' . esc_html__( '410 removed', 'espx-seo' ) . '</option></select></span><button class="button button-primary">' . esc_html__( 'Add', 'espx-seo' ) . '</button></form>';
+		echo '<details><summary>' . esc_html__( 'Import several at once', 'espx-seo' ) . '</summary>';
 		Menu::form( 'espx_redirect_import' );
-		echo '<p><label for="r-csv">Una por línea: origen;destino;código</label><textarea id="r-csv" name="csv" rows="5" class="large-text code" placeholder="/antigua/;/nueva/;301"></textarea></p><button class="button">Importar</button></form></details></section>';
+		echo '<p><label for="r-csv">' . esc_html__( 'One per line: source;destination;code', 'espx-seo' ) . '</label><textarea id="r-csv" name="csv" rows="5" class="large-text code" placeholder="/antigua/;/nueva/;301"></textarea></p><button class="button">' . esc_html__( 'Import', 'espx-seo' ) . '</button></form></details></section>';
 
 		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY hits DESC, id DESC LIMIT 500', Support::table( 'redirects' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- No hay función de WordPress para esta consulta.
-		echo '<section class="espx-card"><h2>Reglas activas</h2>';
+		echo '<section class="espx-card"><h2>' . esc_html__( 'Active rules', 'espx-seo' ) . '</h2>';
 		if ( $rows ) {
-			echo '<table class="widefat striped"><thead><tr><th>Origen</th><th>Destino</th><th>Tipo</th><th>Visitas</th><th>Última</th><th></th></tr></thead><tbody>';
+			echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Source', 'espx-seo' ) . '</th><th>' . esc_html__( 'Destination', 'espx-seo' ) . '</th><th>' . esc_html__( 'Type', 'espx-seo' ) . '</th><th>' . esc_html__( 'Visits', 'espx-seo' ) . '</th><th>' . esc_html__( 'Last seen', 'espx-seo' ) . '</th><th></th></tr></thead><tbody>';
 			foreach ( $rows as $row ) {
 				$home = 410 !== (int) $row->code && '/' === Support::path( $row->target );
-				echo '<tr><td><code>' . esc_html( $row->source ) . '</code></td><td>' . ( $row->target ? '<code>' . esc_html( $row->target ) . '</code>' : '—' ) . ( $home ? ' <span class="espx-note">Va a la portada: mejor lo más parecido.</span>' : '' ) . '</td><td>' . (int) $row->code . ( 'slug' === $row->origin ? ' (automática)' : '' ) . '</td><td>' . esc_html( number_format_i18n( $row->hits ) ) . '</td><td>' . esc_html( $row->last_hit ? mysql2date( 'j M Y', $row->last_hit ) : '—' ) . '</td><td>';
+				echo '<tr><td><code>' . esc_html( $row->source ) . '</code></td><td>' . ( $row->target ? '<code>' . esc_html( $row->target ) . '</code>' : '—' ) . ( $home ? ' <span class="espx-note">' . esc_html__( 'It goes to the home page: the closest match is better.', 'espx-seo' ) . '</span>' : '' ) . '</td><td>' . (int) $row->code . ( 'slug' === $row->origin ? ' (' . esc_html__( 'automatic', 'espx-seo' ) . ')' : '' ) . '</td><td>' . esc_html( number_format_i18n( $row->hits ) ) . '</td><td>' . esc_html( $row->last_hit ? mysql2date( 'j M Y', $row->last_hit ) : '—' ) . '</td><td>';
 				Menu::form( 'espx_redirect_delete' );
-				echo '<input type="hidden" name="id" value="' . (int) $row->id . '"><button class="button-link espx-danger">Eliminar</button></form></td></tr>';
+				echo '<input type="hidden" name="id" value="' . (int) $row->id . '"><button class="button-link espx-danger">' . esc_html__( 'Delete', 'espx-seo' ) . '</button></form></td></tr>';
 			}
 			echo '</tbody></table>';
 		} else {
-			echo '<p>Todavía no hay ninguna. Al cambiar la URL de un contenido publicado se creará sola.</p>';
+			echo '<p>' . esc_html__( 'There are none yet. One is created automatically when the URL of published content changes.', 'espx-seo' ) . '</p>';
 		}
 		echo '</section>';
 
 		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY hits DESC, last_hit DESC LIMIT 200', Support::table( 'notfound' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- No hay función de WordPress para esta consulta.
-		echo '<section class="espx-card"><h2>Errores 404</h2>';
+		echo '<section class="espx-card"><h2>' . esc_html__( '404 errors', 'espx-seo' ) . '</h2>';
 		if ( $rows ) {
-			echo '<table class="widefat striped"><thead><tr><th>URL</th><th>Visitas</th><th>Enlazada desde</th><th>Última</th><th></th></tr></thead><tbody>';
+			echo '<table class="widefat striped"><thead><tr><th>URL</th><th>' . esc_html__( 'Visits', 'espx-seo' ) . '</th><th>' . esc_html__( 'Linked from', 'espx-seo' ) . '</th><th>' . esc_html__( 'Last seen', 'espx-seo' ) . '</th><th></th></tr></thead><tbody>';
 			foreach ( $rows as $row ) {
-				printf( '<tr><td><code>%s</code></td><td>%s</td><td>%s</td><td>%s</td><td><a href="%s">Redirigir</a></td></tr>', esc_html( $row->path ), esc_html( number_format_i18n( $row->hits ) ), esc_html( $row->referrer ? $row->referrer : '—' ), esc_html( mysql2date( 'j M Y', $row->last_hit ) ), esc_url( admin_url( 'admin.php?page=espx-seo-redirects&source=' . rawurlencode( $row->path ) ) ) );
+				printf( '<tr><td><code>%s</code></td><td>%s</td><td>%s</td><td>%s</td><td><a href="%s">' . esc_html__( 'Redirect', 'espx-seo' ) . '</a></td></tr>', esc_html( $row->path ), esc_html( number_format_i18n( $row->hits ) ), esc_html( $row->referrer ? $row->referrer : '—' ), esc_html( mysql2date( 'j M Y', $row->last_hit ) ), esc_url( admin_url( 'admin.php?page=espx-seo-redirects&source=' . rawurlencode( $row->path ) ) ) );
 			}
 			echo '</tbody></table>';
 			Menu::form( 'espx_log_clear' );
-			echo '<input type="hidden" name="log" value="notfound"><p><button class="button">Vaciar registro</button></p></form>';
+			echo '<input type="hidden" name="log" value="notfound"><p><button class="button">' . esc_html__( 'Clear log', 'espx-seo' ) . '</button></p></form>';
 		} else {
-			echo '<p>Sin errores registrados.</p>';
+			echo '<p>' . esc_html__( 'No errors on record.', 'espx-seo' ) . '</p>';
 		}
 		echo '</section>';
 		Menu::close();
@@ -95,7 +95,7 @@ final class Tools {
 		Menu::guard( 'espx_redirect_add' );
 		// phpcs:ignore WordPress.Security -- Nonce comprobado en guard(). Se decodifica antes de sanitizar para no perder los acentos.
 		$result = Redirects::save( sanitize_text_field( rawurldecode( wp_unslash( $_POST['source'] ?? '' ) ) ), sanitize_url( wp_unslash( $_POST['target'] ?? '' ) ), absint( $_POST['code'] ?? 301 ) );
-		Menu::flash( true === $result ? 'success' : 'error', true === $result ? 'Regla guardada.' : $result );
+		Menu::flash( true === $result ? 'success' : 'error', true === $result ? __( 'Rule saved.', 'espx-seo' ) : $result );
 		self::back( 'espx-seo-redirects' );
 	}
 
@@ -105,7 +105,7 @@ final class Tools {
 	public static function redirect_delete(): void {
 		Menu::guard( 'espx_redirect_delete' );
 		Redirects::delete( absint( $_POST['id'] ?? 0 ) ); // phpcs:ignore WordPress.Security.NonceVerification -- Solo lectura o comprobado en guard().
-		Menu::flash( 'success', 'Regla eliminada.' );
+		Menu::flash( 'success', __( 'Rule deleted.', 'espx-seo' ) );
 		self::back( 'espx-seo-redirects' );
 	}
 
@@ -126,10 +126,10 @@ final class Tools {
 			if ( true === $result ) {
 				++$ok;
 			} else {
-				$fail[] = 'línea ' . ( $n + 1 ) . ' (' . $result . ')';
+				$fail[] = sprintf( /* translators: 1: line number, 2: error message */ __( 'line %1$d: %2$s', 'espx-seo' ), $n + 1, $result );
 			}
 		}
-		Menu::flash( $fail ? 'warning' : 'success', $ok . ' reglas importadas.' . ( $fail ? ' Revisa: ' . implode( ' ', array_slice( $fail, 0, 5 ) ) : '' ) );
+		Menu::flash( $fail ? 'warning' : 'success', sprintf( /* translators: %d: number of rules */ _n( '%d rule imported.', '%d rules imported.', $ok, 'espx-seo' ), $ok ) . ( $fail ? ' ' . sprintf( /* translators: %s: list of errors */ __( 'Check: %s', 'espx-seo' ), implode( ' ', array_slice( $fail, 0, 5 ) ) ) : '' ) );
 		self::back( 'espx-seo-redirects' );
 	}
 
@@ -151,16 +151,16 @@ final class Tools {
 	 */
 	public static function stats(): void {
 		global $wpdb;
-		Menu::open( 'espx-seo-stats', 'Mediciones', 'Lo que se puede medir desde tu propia web. Las menciones y la cuota de presencia en asistentes hay que revisarlas a mano o con una herramienta externa.' );
+		Menu::open( 'espx-seo-stats', __( 'Measurements', 'espx-seo' ), __( 'What can be measured from your own website. Mentions and share of presence in assistants have to be checked by hand or with an external tool.', 'espx-seo' ) );
 
-		echo '<section class="espx-card"><h2>Core Web Vitals</h2><p class="espx-lead">Objetivos: LCP hasta 2,5 s · INP hasta 200 ms · CLS hasta 0,1. Datos de usuarios reales de Chrome; si la web tiene pocas visitas, solo habrá datos de laboratorio.</p>';
+		echo '<section class="espx-card"><h2>Core Web Vitals</h2><p class="espx-lead">' . esc_html__( 'Targets: LCP up to 2.5 s · INP up to 200 ms · CLS up to 0.1. Data from real Chrome users; if the website has few visits, only lab data will be available.', 'espx-seo' ) . '</p>';
 		Menu::form( 'espx_vitals', 'espx-inline' );
-		echo '<label class="screen-reader-text" for="v-url">URL</label><input type="text" id="v-url" name="url" class="regular-text" value="' . esc_attr( home_url( '/' ) ) . '"><select name="strategy" aria-label="Dispositivo"><option value="mobile">Móvil</option><option value="desktop">Ordenador</option></select><button class="button">Medir</button></form>';
+		echo '<label class="screen-reader-text" for="v-url">URL</label><input type="text" id="v-url" name="url" class="regular-text" value="' . esc_attr( home_url( '/' ) ) . '"><select name="strategy" aria-label="' . esc_attr__( 'Device', 'espx-seo' ) . '"><option value="mobile">' . esc_html__( 'Mobile', 'espx-seo' ) . '</option><option value="desktop">' . esc_html__( 'Desktop', 'espx-seo' ) . '</option></select><button class="button">' . esc_html__( 'Measure', 'espx-seo' ) . '</button></form>';
 		$history = array_reverse( (array) get_option( 'espx_seo_vitals', array() ) );
 		if ( $history ) {
-			echo '<table class="widefat striped"><thead><tr><th>Fecha</th><th>URL</th><th>Dispositivo</th><th>Datos</th><th>LCP</th><th>INP</th><th>CLS</th><th>Puntuación</th></tr></thead><tbody>';
+			echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Date', 'espx-seo' ) . '</th><th>URL</th><th>' . esc_html__( 'Device', 'espx-seo' ) . '</th><th>' . esc_html__( 'Data', 'espx-seo' ) . '</th><th>LCP</th><th>INP</th><th>CLS</th><th>' . esc_html__( 'Score', 'espx-seo' ) . '</th></tr></thead><tbody>';
 			foreach ( $history as $row ) {
-				echo '<tr><td>' . esc_html( wp_date( 'j M Y, H:i', $row['time'] ) ) . '</td><td>' . esc_html( $row['url'] ) . '</td><td>' . ( 'mobile' === $row['strategy'] ? 'Móvil' : 'Ordenador' ) . '</td><td>' . ( $row['field'] ? 'Usuarios reales' : 'Laboratorio' ) . '</td>';
+				echo '<tr><td>' . esc_html( wp_date( 'j M Y, H:i', $row['time'] ) ) . '</td><td>' . esc_html( $row['url'] ) . '</td><td>' . ( 'mobile' === $row['strategy'] ? esc_html__( 'Mobile', 'espx-seo' ) : esc_html__( 'Desktop', 'espx-seo' ) ) . '</td><td>' . ( $row['field'] ? esc_html__( 'Real users', 'espx-seo' ) : esc_html__( 'Lab', 'espx-seo' ) ) . '</td>';
 				foreach ( array(
 					'lcp' => array( 2.5, ' s', 2 ),
 					'inp' => array( 200, ' ms', 0 ),
@@ -175,40 +175,40 @@ final class Tools {
 		echo '</section>';
 
 		$kinds  = array(
-			'classic'  => 'Buscador',
-			'search'   => 'Búsqueda con IA',
-			'user'     => 'A petición de una persona',
-			'training' => 'Entrenamiento',
-			'referral' => 'Visitas de personas',
+			'classic'  => __( 'Search engine', 'espx-seo' ),
+			'search'   => __( 'AI search', 'espx-seo' ),
+			'user'     => __( 'At a person’s request', 'espx-seo' ),
+			'training' => __( 'Training', 'espx-seo' ),
+			'referral' => __( 'Visits from people', 'espx-seo' ),
 		);
 		$visits = Bots::totals();
 		$orders = Bots::orders();
-		echo '<section class="espx-card"><h2>Bots y asistentes, últimos 30 días</h2>';
+		echo '<section class="espx-card"><h2>' . esc_html__( 'Bots and assistants, last 30 days', 'espx-seo' ) . '</h2>';
 		if ( $orders ) {
-			echo '<p>Pedidos atribuidos a asistentes de IA: <strong>' . (int) $orders['count'] . '</strong>' . ( $orders['count'] ? ' (' . wp_kses_post( wc_price( $orders['total'] ) ) . ')' : '' ) . '.</p>';
+			echo '<p>' . esc_html__( 'Orders attributed to AI assistants:', 'espx-seo' ) . ' <strong>' . (int) $orders['count'] . '</strong>' . ( $orders['count'] ? ' (' . wp_kses_post( wc_price( $orders['total'] ) ) . ')' : '' ) . '.</p>';
 		}
 		if ( $visits ) {
-			echo '<table class="widefat striped"><thead><tr><th>Origen</th><th>Tipo</th><th>Visitas</th><th>Última</th></tr></thead><tbody>';
+			echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Source', 'espx-seo' ) . '</th><th>' . esc_html__( 'Type', 'espx-seo' ) . '</th><th>' . esc_html__( 'Visits', 'espx-seo' ) . '</th><th>' . esc_html__( 'Last seen', 'espx-seo' ) . '</th></tr></thead><tbody>';
 			foreach ( $visits as $row ) {
 				echo '<tr><td>' . esc_html( $row['agent'] ) . '</td><td>' . esc_html( $kinds[ $row['kind'] ] ?? $row['kind'] ) . '</td><td>' . esc_html( number_format_i18n( $row['hits'] ) ) . '</td><td>' . esc_html( mysql2date( 'j M Y', $row['last'] ) ) . '</td></tr>';
 			}
 			echo '</tbody></table>';
 		} else {
-			echo '<p>Aún no hay visitas registradas.</p>';
+			echo '<p>' . esc_html__( 'No visits recorded yet.', 'espx-seo' ) . '</p>';
 		}
-		echo '</section><section class="espx-card"><h2>Buscador interno</h2><p class="espx-lead">Las búsquedas sin resultados son ideas de catálogo, de contenido o de sinónimos.</p>';
+		echo '</section><section class="espx-card"><h2>' . esc_html__( 'Site search', 'espx-seo' ) . '</h2><p class="espx-lead">' . esc_html__( 'Searches with no results are ideas for the catalog, content or synonyms.', 'espx-seo' ) . '</p>';
 		$table = Support::table( 'searches' );
 		$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY (results = 0) DESC, hits DESC LIMIT 100', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- No hay función de WordPress para esta consulta.
 		if ( $rows ) {
-			echo '<table class="widefat striped"><thead><tr><th>Búsqueda</th><th>Veces</th><th>Resultados</th><th>Última</th></tr></thead><tbody>';
+			echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Search term', 'espx-seo' ) . '</th><th>' . esc_html__( 'Times', 'espx-seo' ) . '</th><th>' . esc_html__( 'Results', 'espx-seo' ) . '</th><th>' . esc_html__( 'Last seen', 'espx-seo' ) . '</th></tr></thead><tbody>';
 			foreach ( $rows as $row ) {
-				echo '<tr><td>' . esc_html( $row->term ) . '</td><td>' . esc_html( number_format_i18n( $row->hits ) ) . '</td><td>' . ( $row->results ? esc_html( number_format_i18n( $row->results ) ) : '<span class="espx-pill espx-bad">Ninguno</span>' ) . '</td><td>' . esc_html( mysql2date( 'j M Y', $row->last_hit ) ) . '</td></tr>';
+				echo '<tr><td>' . esc_html( $row->term ) . '</td><td>' . esc_html( number_format_i18n( $row->hits ) ) . '</td><td>' . ( $row->results ? esc_html( number_format_i18n( $row->results ) ) : '<span class="espx-pill espx-bad">' . esc_html__( 'None', 'espx-seo' ) . '</span>' ) . '</td><td>' . esc_html( mysql2date( 'j M Y', $row->last_hit ) ) . '</td></tr>';
 			}
-			echo '</tbody></table><p><a href="' . esc_url( admin_url( 'admin.php?page=espx-seo-settings&tab=content' ) ) . '">Añadir sinónimos</a></p>';
+			echo '</tbody></table><p><a href="' . esc_url( admin_url( 'admin.php?page=espx-seo-settings&tab=content' ) ) . '">' . esc_html__( 'Add synonyms', 'espx-seo' ) . '</a></p>';
 			Menu::form( 'espx_log_clear' );
-			echo '<input type="hidden" name="log" value="searches"><p><button class="button">Vaciar registro</button></p></form>';
+			echo '<input type="hidden" name="log" value="searches"><p><button class="button">' . esc_html__( 'Clear log', 'espx-seo' ) . '</button></p></form>';
 		} else {
-			echo '<p>Aún no hay búsquedas registradas.</p>';
+			echo '<p>' . esc_html__( 'No searches recorded yet.', 'espx-seo' ) . '</p>';
 		}
 		echo '</section>';
 		Menu::close();
@@ -224,7 +224,7 @@ final class Tools {
 		$strategy = 'desktop' === sanitize_key( $_POST['strategy'] ?? '' ) ? 'desktop' : 'mobile';
 		// phpcs:enable
 		if ( '' === Support::path( $url ) ) {
-			Menu::flash( 'error', 'Solo se pueden medir direcciones de este sitio.' );
+			Menu::flash( 'error', __( 'Only addresses on this site can be measured.', 'espx-seo' ) );
 			self::back( 'espx-seo-stats' );
 		}
 		$api  = add_query_arg(
@@ -241,7 +241,7 @@ final class Tools {
 		$http = wp_remote_get( $api, array( 'timeout' => 90 ) );
 		$data = is_wp_error( $http ) ? null : json_decode( wp_remote_retrieve_body( $http ), true );
 		if ( ! is_array( $data ) || empty( $data['lighthouseResult'] ) ) {
-			Menu::flash( 'error', 'PageSpeed Insights no ha respondido: ' . ( is_wp_error( $http ) ? $http->get_error_message() : ( $data['error']['message'] ?? 'inténtalo de nuevo en unos minutos' ) ) );
+			Menu::flash( 'error', sprintf( /* translators: %s: error message */ __( 'PageSpeed Insights did not respond: %s', 'espx-seo' ), is_wp_error( $http ) ? $http->get_error_message() : ( $data['error']['message'] ?? __( 'try again in a few minutes', 'espx-seo' ) ) ) );
 			self::back( 'espx-seo-stats' );
 		}
 		$history   = (array) get_option( 'espx_seo_vitals', array() );
@@ -284,42 +284,42 @@ final class Tools {
 	 * Pinta la pantalla de herramientas.
 	 */
 	public static function tools(): void {
-		Menu::open( 'espx-seo-tools', 'Herramientas' );
-		echo '<section class="espx-card"><h2>Importar desde otro plugin SEO</h2><p class="espx-lead">Copia títulos, descripciones, palabras clave, canonical y noindex de Yoast SEO o Rank Math. No pisa lo que ya tengas aquí ni borra nada del otro plugin.</p>';
+		Menu::open( 'espx-seo-tools', __( 'Tools', 'espx-seo' ) );
+		echo '<section class="espx-card"><h2>' . esc_html__( 'Import from another SEO plugin', 'espx-seo' ) . '</h2><p class="espx-lead">' . esc_html__( 'Copies titles, descriptions, keywords, canonicals and noindex from Yoast SEO or Rank Math. It doesn’t overwrite what you already have here or delete anything from the other plugin.', 'espx-seo' ) . '</p>';
 		Menu::form( 'espx_migrate', 'espx-inline' );
-		echo '<select name="from" aria-label="Plugin de origen"><option value="yoast">Yoast SEO</option><option value="rankmath">Rank Math</option></select><button class="button">Importar</button></form></section>';
+		echo '<select name="from" aria-label="' . esc_attr__( 'Source plugin', 'espx-seo' ) . '"><option value="yoast">Yoast SEO</option><option value="rankmath">Rank Math</option></select><button class="button">' . esc_html__( 'Import', 'espx-seo' ) . '</button></form></section>';
 
 		$pending = Performance::pending();
-		echo '<section class="espx-card"><h2>Limpiar la base de datos</h2><p>Hay ' . (int) $pending['transients'] . ' transitorios caducados, ' . (int) $pending['revision'] . ' revisiones sobrantes, ' . (int) $pending['spam'] . ' comentarios en spam o papelera y ' . (int) $pending['drafts'] . ' borradores automáticos (hasta 500 por tipo en cada pasada).</p>';
+		echo '<section class="espx-card"><h2>' . esc_html__( 'Clean the database', 'espx-seo' ) . '</h2><p>' . esc_html( sprintf( /* translators: 1: transients, 2: revisions, 3: comments, 4: drafts */ __( 'Expired transients: %1$d. Surplus revisions: %2$d. Comments in spam or trash: %3$d. Auto-drafts: %4$d. Up to 500 of each type are deleted per run.', 'espx-seo' ), $pending['transients'], $pending['revision'], $pending['spam'], $pending['drafts'] ) ) . '</p>';
 		Menu::form( 'espx_clean' );
-		echo '<p><label><input type="checkbox" name="backup" value="1" required> Tengo una copia de seguridad reciente</label></p><button class="button">Limpiar ahora</button></form></section>';
+		echo '<p><label><input type="checkbox" name="backup" value="1" required> ' . esc_html__( 'I have a recent backup', 'espx-seo' ) . '</label></p><button class="button">' . esc_html__( 'Clean now', 'espx-seo' ) . '</button></form></section>';
 
-		echo '<section class="espx-card"><h2>Copiar los ajustes a otra web</h2>';
+		echo '<section class="espx-card"><h2>' . esc_html__( 'Copy the settings to another website', 'espx-seo' ) . '</h2>';
 		Menu::form( 'espx_export' );
-		echo '<button class="button">Descargar ajustes</button></form>';
+		echo '<button class="button">' . esc_html__( 'Download settings', 'espx-seo' ) . '</button></form>';
 		echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="espx_import">';
 		wp_nonce_field( 'espx_import' );
-		echo '<p><label for="t-file">Archivo de ajustes (.json)</label><br><input type="file" id="t-file" name="file" accept=".json,application/json" required></p><button class="button">Cargar y sustituir</button></form></section>';
+		echo '<p><label for="t-file">' . esc_html__( 'Settings file (.json)', 'espx-seo' ) . '</label><br><input type="file" id="t-file" name="file" accept=".json,application/json" required></p><button class="button">' . esc_html__( 'Load and replace', 'espx-seo' ) . '</button></form></section>';
 
 		$codes = array(
-			'[espx_breadcrumbs]'                         => 'Migas de pan',
-			'[espx_faq]'                                 => 'Preguntas frecuentes del contenido o la categoría actual',
-			'[espx_summary]'                             => 'Bloque «En resumen» del producto',
-			'[espx_compare ids="12,15,SKU-3"]'           => 'Tabla comparativa de 2 a 4 productos',
-			'[espx_selection by="popularity" limit="4"]' => 'Selección: popularity, rating, date o sale',
-			'[espx_products ids="12,15"]'                => 'Tarjetas de producto dentro de un artículo',
-			'[espx_related]'                             => 'Categorías relacionadas',
-			'[espx_links]'                               => 'Búsquedas populares de la categoría',
-			'[espx_guide]'                               => 'Guía de la categoría',
-			'[espx_alternatives]'                        => 'Alternativas a un producto agotado',
-			'[espx_trust]'                               => 'Garantías de la tienda',
-			'[espx_author]'                              => 'Caja de autor',
-			'[espx_updated]'                             => 'Fecha de actualización',
-			'[espx_nap]'                                 => 'Nombre, dirección y teléfono de la empresa',
-			'[espx_campaigns]'                           => 'Enlaces a las campañas recurrentes, para el pie',
-			'[espx_sitemap]'                             => 'Mapa del sitio en HTML',
+			'[espx_breadcrumbs]'                         => __( 'Breadcrumbs', 'espx-seo' ),
+			'[espx_faq]'                                 => __( 'FAQs of the current content or category', 'espx-seo' ),
+			'[espx_summary]'                             => __( '“In short” block of the product', 'espx-seo' ),
+			'[espx_compare ids="12,15,SKU-3"]'           => __( 'Comparison table of 2 to 4 products', 'espx-seo' ),
+			'[espx_selection by="popularity" limit="4"]' => __( 'Selection: popularity, rating, date or sale', 'espx-seo' ),
+			'[espx_products ids="12,15"]'                => __( 'Product cards inside an article', 'espx-seo' ),
+			'[espx_related]'                             => __( 'Related categories', 'espx-seo' ),
+			'[espx_links]'                               => __( 'Popular searches of the category', 'espx-seo' ),
+			'[espx_guide]'                               => __( 'Category guide', 'espx-seo' ),
+			'[espx_alternatives]'                        => __( 'Alternatives to an out-of-stock product', 'espx-seo' ),
+			'[espx_trust]'                               => __( 'Store guarantees', 'espx-seo' ),
+			'[espx_author]'                              => __( 'Author box', 'espx-seo' ),
+			'[espx_updated]'                             => __( 'Update date', 'espx-seo' ),
+			'[espx_nap]'                                 => __( 'Company name, address and phone', 'espx-seo' ),
+			'[espx_campaigns]'                           => __( 'Links to recurring campaigns, for the footer', 'espx-seo' ),
+			'[espx_sitemap]'                             => __( 'HTML sitemap', 'espx-seo' ),
 		);
-		echo '<section class="espx-card"><h2>Shortcodes</h2><p class="espx-lead">Para Elementor, temas de bloques o cualquier punto del contenido.</p><table class="widefat striped"><tbody>';
+		echo '<section class="espx-card"><h2>Shortcodes</h2><p class="espx-lead">' . esc_html__( 'For Elementor, block themes or anywhere in the content.', 'espx-seo' ) . '</p><table class="widefat striped"><tbody>';
 		foreach ( $codes as $code => $text ) {
 			echo '<tr><td><code>' . esc_html( $code ) . '</code></td><td>' . esc_html( $text ) . '</td></tr>';
 		}
@@ -333,9 +333,9 @@ final class Tools {
 	public static function clean(): void {
 		Menu::guard( 'espx_clean' );
 		if ( empty( $_POST['backup'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- Solo lectura o comprobado en guard().
-			Menu::flash( 'error', 'Haz primero una copia de seguridad.' );
+			Menu::flash( 'error', __( 'Make a backup first.', 'espx-seo' ) );
 		} else {
-			Menu::flash( 'success', array_sum( Performance::clean() ) . ' elementos eliminados.' );
+			Menu::flash( 'success', sprintf( /* translators: %d: number of items */ __( 'Items deleted: %d.', 'espx-seo' ), array_sum( Performance::clean() ) ) );
 		}
 		self::back( 'espx-seo-tools' );
 	}
@@ -349,7 +349,7 @@ final class Tools {
 		unset( $data['psi_key'] ); // Las claves no viajan en el archivo.
 		nocache_headers();
 		header( 'Content-Type: application/json; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename="espx-seo-ajustes.json"' );
+		header( 'Content-Disposition: attachment; filename="espx-seo-settings.json"' );
 		echo wp_json_encode(
 			array(
 				'plugin'  => 'espx-seo',
@@ -369,7 +369,7 @@ final class Tools {
 		$file = $_FILES['file']['tmp_name'] ?? ''; // phpcs:ignore WordPress.Security -- Nonce comprobado en guard().
 		$data = is_uploaded_file( $file ) && filesize( $file ) < MB_IN_BYTES ? json_decode( (string) file_get_contents( $file ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions -- Escritura directa de un flujo propio.
 		if ( ! is_array( $data ) || 'espx-seo' !== ( $data['plugin'] ?? '' ) || ! is_array( $data['options'] ?? null ) ) {
-			Menu::flash( 'error', 'El archivo no es una copia de ajustes de Espx SEO.' );
+			Menu::flash( 'error', __( 'The file is not an Espx SEO settings copy.', 'espx-seo' ) );
 			self::back( 'espx-seo-tools' );
 		}
 		$clean = array();
@@ -383,7 +383,7 @@ final class Tools {
 		}
 		Options::update( $clean );
 		update_option( 'espx_seo_flush', 1 );
-		Menu::flash( 'success', 'Ajustes cargados. Revisa los datos de empresa y vuelve a elegir las páginas legales y las páginas clave.' );
+		Menu::flash( 'success', __( 'Settings loaded. Check the company details and choose the legal pages and key pages again.', 'espx-seo' ) );
 		self::back( 'espx-seo-tools' );
 	}
 
@@ -394,7 +394,7 @@ final class Tools {
 		Menu::guard( 'espx_migrate' );
 		$from  = 'rankmath' === sanitize_key( $_POST['from'] ?? '' ) ? 'rankmath' : 'yoast'; // phpcs:ignore WordPress.Security -- Nonce comprobado en guard().
 		$count = self::run_migration( $from );
-		Menu::flash( $count ? 'success' : 'warning', $count ? $count . ' campos importados.' : 'No se han encontrado datos nuevos que importar.' );
+		Menu::flash( $count ? 'success' : 'warning', $count ? sprintf( /* translators: %d: number of fields */ _n( '%d field imported.', '%d fields imported.', $count, 'espx-seo' ), $count ) : __( 'No new data to import was found.', 'espx-seo' ) );
 		self::back( 'espx-seo-tools' );
 	}
 

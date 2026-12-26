@@ -23,7 +23,7 @@ final class Menu {
 		add_action( 'admin_menu', array( self::class, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 		add_action( 'admin_post_espx_settings', array( self::class, 'save' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( ESPX_SEO_FILE ), static fn( $links ) => array_merge( array( '<a href="' . esc_url( admin_url( 'admin.php?page=espx-seo-settings' ) ) . '">Ajustes</a>' ), $links ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( ESPX_SEO_FILE ), static fn( $links ) => array_merge( array( '<a href="' . esc_url( admin_url( 'admin.php?page=espx-seo-settings' ) ) . '">' . esc_html__( 'Settings', 'espx-seo' ) . '</a>' ), $links ) );
 	}
 
 	/**
@@ -33,14 +33,14 @@ final class Menu {
 	 */
 	public static function pages(): array {
 		return array(
-			'espx-seo'           => array( 'Panel', array( self::class, 'dashboard' ) ),
-			'espx-seo-checklist' => array( 'Checklist', array( Checklist::class, 'page' ) ),
-			'espx-seo-settings'  => array( 'Ajustes', array( self::class, 'settings' ) ),
-			'espx-seo-audit'     => array( 'Auditoría', array( Audit::class, 'page' ) ),
-			'espx-seo-bulk'      => array( 'Editor masivo', array( Bulk::class, 'page' ) ),
-			'espx-seo-redirects' => array( 'Redirecciones', array( Tools::class, 'redirects' ) ),
-			'espx-seo-stats'     => array( 'Mediciones', array( Tools::class, 'stats' ) ),
-			'espx-seo-tools'     => array( 'Herramientas', array( Tools::class, 'tools' ) ),
+			'espx-seo'           => array( __( 'Dashboard', 'espx-seo' ), array( self::class, 'dashboard' ) ),
+			'espx-seo-checklist' => array( __( 'Checklist', 'espx-seo' ), array( Checklist::class, 'page' ) ),
+			'espx-seo-settings'  => array( __( 'Settings', 'espx-seo' ), array( self::class, 'settings' ) ),
+			'espx-seo-audit'     => array( __( 'Audit', 'espx-seo' ), array( Audit::class, 'page' ) ),
+			'espx-seo-bulk'      => array( __( 'Bulk editor', 'espx-seo' ), array( Bulk::class, 'page' ) ),
+			'espx-seo-redirects' => array( __( 'Redirects', 'espx-seo' ), array( Tools::class, 'redirects' ) ),
+			'espx-seo-stats'     => array( __( 'Measurements', 'espx-seo' ), array( Tools::class, 'stats' ) ),
+			'espx-seo-tools'     => array( __( 'Tools', 'espx-seo' ), array( Tools::class, 'tools' ) ),
 		);
 	}
 
@@ -72,6 +72,20 @@ final class Menu {
 			array(
 				'ajax'  => admin_url( 'admin-ajax.php' ),
 				'nonce' => wp_create_nonce( 'espx_ajax' ),
+				'text'  => array(
+					'invalid'       => __( 'invalid response', 'espx-seo' ),
+					'template'      => __( 'Template', 'espx-seo' ),
+					'progress'      => /* translators: {done} and {total} are replaced by numbers; keep them as they are */ __( '{done} of {total}', 'espx-seo' ),
+					'preparing'     => __( 'Preparing…', 'espx-seo' ),
+					'scanFailed'    => /* translators: keep {error} as it is */ __( 'The analysis has stopped ({error}). Try again.', 'espx-seo' ),
+					'downloading'   => __( 'Downloading the page…', 'espx-seo' ),
+					'inspectFailed' => /* translators: keep {error} as it is */ __( 'It could not be inspected ({error}).', 'espx-seo' ),
+					'saving'        => __( 'Saving…', 'espx-seo' ),
+					'saved'         => __( 'Saved', 'espx-seo' ),
+					'saveFailed'    => __( 'Not saved. Reload the page and try again.', 'espx-seo' ),
+					'page'          => /* translators: {done} and {total} are replaced by numbers; keep them as they are */ __( 'Page {done} of {total}…', 'espx-seo' ),
+					'checkFailed'   => /* translators: keep {error} as it is */ __( 'The check has stopped ({error}). Try again.', 'espx-seo' ),
+				),
 			)
 		);
 	}
@@ -84,7 +98,7 @@ final class Menu {
 	 * @param string $intro   Texto introductorio.
 	 */
 	public static function open( string $current, string $title, string $intro = '' ): void {
-		echo '<div class="wrap espx-wrap"><header class="espx-head"><span class="espx-brand">Espx SEO</span><nav aria-label="Secciones de Espx SEO">';
+		echo '<div class="wrap espx-wrap"><header class="espx-head"><span class="espx-brand">Espx SEO</span><nav aria-label="' . esc_attr__( 'Espx SEO sections', 'espx-seo' ) . '">';
 		foreach ( self::pages() as $slug => $page ) {
 			printf( '<a href="%s"%s>%s</a>', esc_url( admin_url( 'admin.php?page=' . $slug ) ), $slug === $current ? ' aria-current="page"' : '', esc_html( $page[0] ) );
 		}
@@ -123,7 +137,7 @@ final class Menu {
 	 */
 	public static function guard( string $action ): void {
 		if ( ! current_user_can( Plugin::cap() ) ) {
-			wp_die( 'No tienes permiso para hacer esto.', 403 );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'espx-seo' ), 403 );
 		}
 		check_admin_referer( $action );
 	}
@@ -158,11 +172,11 @@ final class Menu {
 		$current = sanitize_key( $_GET['tab'] ?? 'metas' ); // phpcs:ignore WordPress.Security.NonceVerification -- Solo lectura o comprobado en guard().
 		$current = isset( $tabs[ $current ] ) ? $current : 'metas';
 		$tab     = $tabs[ $current ];
-		self::open( 'espx-seo-settings', 'Ajustes' );
+		self::open( 'espx-seo-settings', __( 'Settings', 'espx-seo' ) );
 		if ( Plugin::conflict() && ! Options::on( 'force_head' ) ) {
-			echo '<div class="notice notice-warning inline"><p><strong>Modo compatible con ' . esc_html( Plugin::conflict() ) . '.</strong> Mientras siga activo, Espx SEO no emite títulos, canonical, sitemap ni marcado del sitio para no duplicarlos. El resto funciona. Puedes importar sus datos en <a href="' . esc_url( admin_url( 'admin.php?page=espx-seo-tools' ) ) . '">Herramientas</a> y después desactivarlo.</p></div>';
+			echo '<div class="notice notice-warning inline"><p><strong>' . esc_html( sprintf( /* translators: %s: plugin name */ __( 'Compatibility mode with %s.', 'espx-seo' ), Plugin::conflict() ) ) . '</strong> ' . esc_html__( 'While it is active, Espx SEO does not output titles, canonicals, a sitemap or site markup, to avoid duplicating them. Everything else works.', 'espx-seo' ) . '</p><p><a href="' . esc_url( admin_url( 'admin.php?page=espx-seo-tools' ) ) . '">' . esc_html__( 'Import its data in Tools and then deactivate it', 'espx-seo' ) . '</a></p></div>';
 		}
-		echo '<div class="espx-settings"><nav class="espx-tabs" aria-label="Grupos de ajustes">';
+		echo '<div class="espx-settings"><nav class="espx-tabs" aria-label="' . esc_attr__( 'Settings groups', 'espx-seo' ) . '">';
 		foreach ( $tabs as $key => $item ) {
 			printf( '<a href="%s"%s>%s</a>', esc_url( admin_url( 'admin.php?page=espx-seo-settings&tab=' . $key ) ), $key === $current ? ' aria-current="page"' : '', esc_html( $item['title'] ) );
 		}
@@ -173,12 +187,12 @@ final class Menu {
 			Form::row( 'espx', $key, $field, Options::get( $key ) );
 		}
 		if ( 'crawl' === $current ) {
-			echo '<h3 class="espx-subhead">Resultado actual</h3><p><a href="' . esc_url( home_url( '/robots.txt' ) ) . '" target="_blank">Ver robots.txt</a> · <a href="' . esc_url( home_url( '/wp-sitemap.xml' ) ) . '" target="_blank">Ver sitemap</a></p>';
+			echo '<h3 class="espx-subhead">' . esc_html__( 'Current result', 'espx-seo' ) . '</h3><p><a href="' . esc_url( home_url( '/robots.txt' ) ) . '" target="_blank">' . esc_html__( 'View robots.txt', 'espx-seo' ) . '</a> · <a href="' . esc_url( home_url( '/wp-sitemap.xml' ) ) . '" target="_blank">' . esc_html__( 'View sitemap', 'espx-seo' ) . '</a></p>';
 		}
 		if ( 'catalog' === $current && Options::on( 'feed_on' ) ) {
-			echo '<p>Dirección del feed: <code>' . esc_html( \Espx\SEO\Modules\Feed::url() ) . '</code></p>';
+			echo '<p>' . esc_html__( 'Feed address:', 'espx-seo' ) . ' <code>' . esc_html( \Espx\SEO\Modules\Feed::url() ) . '</code></p>';
 		}
-		submit_button( 'Guardar cambios' );
+		submit_button( __( 'Save changes', 'espx-seo' ) );
 		echo '</form></div></div>';
 		self::close();
 	}
@@ -202,9 +216,9 @@ final class Menu {
 				}
 			}
 			if ( $wrong ) {
-				self::flash( 'warning', 'Cambios guardados, salvo ' . implode( ', ', $wrong ) . ': la dirección debe ser de esta web.' );
+				self::flash( 'warning', sprintf( /* translators: %s: list of field names */ __( 'Changes saved, except %s: the address must be on this website.', 'espx-seo' ), implode( ', ', $wrong ) ) );
 			} else {
-				self::flash( 'success', 'Cambios guardados. Si usas caché de página, vacíala para verlos en la web.' );
+				self::flash( 'success', __( 'Changes saved. If you use page caching, clear it to see them on the website.', 'espx-seo' ) );
 			}
 		}
 		wp_safe_redirect( admin_url( 'admin.php?page=espx-seo-settings&tab=' . $tab ) );
@@ -234,20 +248,20 @@ final class Menu {
 	 * Pinta el panel.
 	 */
 	public static function dashboard(): void {
-		self::open( 'espx-seo', 'Panel' );
+		self::open( 'espx-seo', __( 'Dashboard', 'espx-seo' ) );
 		$checks = Audit::site_checks();
 		$bad    = array_filter( $checks, static fn( $c ) => 'error' === $c['status'] );
 		$warn   = array_filter( $checks, static fn( $c ) => 'warn' === $c['status'] );
 		$score  = Audit::score( $checks );
-		echo '<div class="espx-status"><div class="espx-score" data-level="' . esc_attr( $score >= 85 ? 'good' : ( $score >= 60 ? 'mid' : 'low' ) ) . '"><strong>' . (int) $score . '</strong><span>de 100 en comprobaciones del sitio</span></div><div>';
+		echo '<div class="espx-status"><div class="espx-score" data-level="' . esc_attr( $score >= 85 ? 'good' : ( $score >= 60 ? 'mid' : 'low' ) ) . '"><strong>' . (int) $score . '</strong><span>' . esc_html__( 'out of 100 in site checks', 'espx-seo' ) . '</span></div><div>';
 		if ( $bad || $warn ) {
-			echo '<h2>Lo primero que hay que resolver</h2><ul class="espx-todo">';
+			echo '<h2>' . esc_html__( 'What to fix first', 'espx-seo' ) . '</h2><ul class="espx-todo">';
 			foreach ( array_slice( array_merge( $bad, $warn ), 0, 5 ) as $check ) {
 				Audit::check_item( $check );
 			}
-			echo '</ul><p><a href="' . esc_url( admin_url( 'admin.php?page=espx-seo-audit' ) ) . '">Ver todas las comprobaciones y analizar el contenido</a></p>';
+			echo '</ul><p><a href="' . esc_url( admin_url( 'admin.php?page=espx-seo-audit' ) ) . '">' . esc_html__( 'See all checks and analyze the content', 'espx-seo' ) . '</a></p>';
 		} else {
-			echo '<h2>La base del sitio está en orden</h2><p><a href="' . esc_url( admin_url( 'admin.php?page=espx-seo-audit' ) ) . '">Analiza ahora el contenido</a></p>';
+			echo '<h2>' . esc_html__( 'The site’s foundations are in order', 'espx-seo' ) . '</h2><p><a href="' . esc_url( admin_url( 'admin.php?page=espx-seo-audit' ) ) . '">' . esc_html__( 'Now analyze the content', 'espx-seo' ) . '</a></p>';
 		}
 		echo '</div></div>';
 

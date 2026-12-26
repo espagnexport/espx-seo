@@ -129,7 +129,7 @@ final class Content {
 			self::$faq[ md5( $row['q'] ) ] = $row;
 			$html                         .= '<details><summary><h3>' . esc_html( $row['q'] ) . '</h3></summary><div>' . wp_kses_post( wpautop( $row['a'] ) ) . '</div></details>';
 		}
-		return self::section( 'faq', $atts['title'] ?? __( 'Preguntas frecuentes', 'espx-seo' ), $html );
+		return self::section( 'faq', $atts['title'] ?? __( 'Frequently asked questions', 'espx-seo' ), $html );
 	}
 
 	/**
@@ -151,10 +151,10 @@ final class Content {
 		}
 		$best = (string) Support::meta( 'post', $id, 'bestfor' );
 		if ( '' !== $best ) {
-			/* translators: 1: producto, 2: uso */
-			$html .= '<p>' . esc_html( sprintf( __( '%1$s es una buena opción para %2$s.', 'espx-seo' ), $product->get_name(), rtrim( $best, '.' ) ) ) . '</p>';
+			/* translators: 1: product, 2: use */
+			$html .= '<p>' . esc_html( sprintf( __( '%1$s is a good option for %2$s.', 'espx-seo' ), $product->get_name(), rtrim( $best, '.' ) ) ) . '</p>';
 		}
-		return '' === $html ? '' : self::section( 'summary', $atts['title'] ?? __( 'En resumen', 'espx-seo' ), $html );
+		return '' === $html ? '' : self::section( 'summary', $atts['title'] ?? __( 'In short', 'espx-seo' ), $html );
 	}
 
 	/**
@@ -178,10 +178,10 @@ final class Content {
 			return '';
 		}
 		$labels = array(
-			'price'  => __( 'Precio', 'espx-seo' ),
-			'best'   => __( 'Mejor para', 'espx-seo' ),
-			'stock'  => __( 'Disponibilidad', 'espx-seo' ),
-			'rating' => __( 'Valoración', 'espx-seo' ),
+			'price'  => __( 'Price', 'espx-seo' ),
+			'best'   => __( 'Best for', 'espx-seo' ),
+			'stock'  => __( 'Availability', 'espx-seo' ),
+			'rating' => __( 'Rating', 'espx-seo' ),
 		);
 		$rows   = array();
 		$count  = array();
@@ -192,8 +192,8 @@ final class Content {
 			$rows[ $labels['best'] ][ $i ]  = esc_html( (string) Support::meta( 'post', $product->get_id(), 'bestfor' ) );
 			$rows[ $labels['stock'] ][ $i ] = esc_html( self::stock_label( $product ) );
 			if ( $product->get_rating_count() ) {
-				/* translators: 1: nota media, 2: número de reseñas */
-				$rows[ $labels['rating'] ][ $i ] = esc_html( sprintf( __( '%1$s de 5 (%2$d)', 'espx-seo' ), number_format_i18n( (float) $product->get_average_rating(), 1 ), $product->get_review_count() ) );
+				/* translators: 1: average rating, 2: number of reviews */
+				$rows[ $labels['rating'] ][ $i ] = esc_html( sprintf( __( '%1$s out of 5 (%2$d)', 'espx-seo' ), number_format_i18n( (float) $product->get_average_rating(), 1 ), $product->get_review_count() ) );
 			}
 			foreach ( Schema::attributes( $product ) as $label => $data ) {
 				$rows[ $label ][ $i ] = esc_html( implode( ', ', $data[0] ) );
@@ -213,7 +213,7 @@ final class Content {
 			$body .= '</tr>';
 		}
 		$table = '<div class="espx-scroll" tabindex="0"><table><thead><tr><td></td>' . $head . '</tr></thead><tbody>' . $body . '</tbody></table></div>';
-		return self::section( 'compare', $atts['title'] ?? __( 'Comparativa rápida', 'espx-seo' ), $table );
+		return self::section( 'compare', $atts['title'] ?? __( 'Quick comparison', 'espx-seo' ), $table );
 	}
 
 	/**
@@ -224,10 +224,10 @@ final class Content {
 	 */
 	private static function stock_label( \WC_Product $product ): string {
 		return match ( Support::availability( $product ) ) {
-			'InStock'      => __( 'Disponible', 'espx-seo' ),
-			'BackOrder'    => __( 'Bajo pedido', 'espx-seo' ),
-			'Discontinued' => __( 'Descatalogado', 'espx-seo' ),
-			default        => __( 'Agotado', 'espx-seo' ),
+			'InStock'      => __( 'In stock', 'espx-seo' ),
+			'BackOrder'    => __( 'On backorder', 'espx-seo' ),
+			'Discontinued' => __( 'Discontinued', 'espx-seo' ),
+			default        => __( 'Out of stock', 'espx-seo' ),
 		};
 	}
 
@@ -243,10 +243,10 @@ final class Content {
 		}
 		list( $kind, $id ) = self::target( $atts );
 		$titles            = array(
-			'popularity' => __( 'Los más vendidos', 'espx-seo' ),
-			'rating'     => __( 'Los mejor valorados', 'espx-seo' ),
-			'date'       => __( 'Novedades', 'espx-seo' ),
-			'sale'       => __( 'En oferta', 'espx-seo' ),
+			'popularity' => __( 'Our best sellers', 'espx-seo' ),
+			'rating'     => __( 'Our top rated', 'espx-seo' ),
+			'date'       => __( 'New arrivals', 'espx-seo' ),
+			'sale'       => __( 'On sale', 'espx-seo' ),
 		);
 		$by                = (string) ( $atts['by'] ?? ( 'term' === $kind ? ( Support::either( Support::meta( 'term', $id, 'selection' ), Options::get( 'selection' ) ) ) : 'popularity' ) );
 		if ( ! isset( $titles[ $by ] ) ) {
@@ -371,7 +371,7 @@ final class Content {
 				break;
 			}
 		}
-		return self::section( 'related', $atts['title'] ?? __( 'Categorías relacionadas', 'espx-seo' ), '' === $html ? '' : '<ul class="espx-chips">' . $html . '</ul>' );
+		return self::section( 'related', $atts['title'] ?? __( 'Related categories', 'espx-seo' ), '' === $html ? '' : '<ul class="espx-chips">' . $html . '</ul>' );
 	}
 
 	/**
@@ -401,7 +401,7 @@ final class Content {
 		foreach ( array_filter( $items ) as $url => $label ) {
 			$html .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
 		}
-		return self::section( 'links', $atts['title'] ?? __( 'Búsquedas populares', 'espx-seo' ), '' === $html ? '' : '<ul class="espx-chips">' . $html . '</ul>' );
+		return self::section( 'links', $atts['title'] ?? __( 'Popular searches', 'espx-seo' ), '' === $html ? '' : '<ul class="espx-chips">' . $html . '</ul>' );
 	}
 
 	/**
@@ -432,7 +432,7 @@ final class Content {
 		}
 		list( , $id ) = self::target( $atts );
 		$ids          = Support::product_ids( (string) ( $atts['ids'] ?? Support::meta( 'post', $id, 'products' ) ) );
-		return self::section( 'products', $atts['title'] ?? __( 'Productos recomendados', 'espx-seo' ), self::cards( $ids ) );
+		return self::section( 'products', $atts['title'] ?? __( 'Recommended products', 'espx-seo' ), self::cards( $ids ) );
 	}
 
 	/**
@@ -500,7 +500,7 @@ final class Content {
 			) : '';
 			$html .= $list ? '<h2>' . esc_html( get_taxonomy( $taxonomy )->labels->name ) . '</h2><ul>' . $list . '</ul>' : '';
 		}
-		$skip = array_map( 'intval', (array) Options::get( 'noindex_pages' ) );
+		$skip = Options::noindex_pages();
 		foreach ( Plugin::woo() ? array( 'cart', 'checkout', 'myaccount' ) : array() as $page ) {
 			$skip[] = (int) wc_get_page_id( $page );
 		}
@@ -511,7 +511,7 @@ final class Content {
 				'exclude'  => implode( ',', array_filter( $skip, static fn( $p ) => $p > 0 ) ),
 			)
 		);
-		$html .= $pages ? '<h2>' . esc_html__( 'Páginas', 'espx-seo' ) . '</h2><ul>' . $pages . '</ul>' : '';
+		$html .= $pages ? '<h2>' . esc_html__( 'Pages', 'espx-seo' ) . '</h2><ul>' . $pages . '</ul>' : '';
 		return '<div class="espx-sitemap">' . $html . '</div>';
 	}
 
@@ -567,6 +567,6 @@ final class Content {
 				$html .= '<li><a href="' . esc_url( $row['url'] ) . '">' . esc_html( $row['label'] ? $row['label'] : $row['url'] ) . '</a></li>';
 			}
 		}
-		return $content . $tail . self::section( 'sources', __( 'Fuentes', 'espx-seo' ), '' === $html ? '' : '<ul>' . $html . '</ul>' );
+		return $content . $tail . self::section( 'sources', __( 'Sources', 'espx-seo' ), '' === $html ? '' : '<ul>' . $html . '</ul>' );
 	}
 }

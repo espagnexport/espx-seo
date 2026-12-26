@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Espx SEO
  * Plugin URI:        https://espagnexport.com/
- * Description:       Configuración SEO integral para WordPress y WooCommerce: metadatos, indexación, facetas, datos estructurados, catálogo, contenido citable por IA, auditoría y hoja de ruta de 90 días.
- * Version:           1.2.0
+ * Description:       Complete SEO setup for WordPress and WooCommerce: metadata, indexing, facets, structured data, catalog, AI-quotable content, audit and a 90-day roadmap.
+ * Version:           1.3.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            EspagnExport
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ESPX_SEO_VERSION', '1.2.0' );
+define( 'ESPX_SEO_VERSION', '1.3.0' );
 define( 'ESPX_SEO_FILE', __FILE__ );
 define( 'ESPX_SEO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ESPX_SEO_URL', plugin_dir_url( __FILE__ ) );
@@ -53,4 +53,5 @@ add_action(
 	}
 );
 
-add_action( 'plugins_loaded', array( Espx\SEO\Plugin::class, 'boot' ), 5 );
+// Antes de este momento WordPress todavía no permite cargar traducciones.
+add_action( 'after_setup_theme', array( Espx\SEO\Plugin::class, 'boot' ), 1 );

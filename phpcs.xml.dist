@@ -21,4 +21,6 @@
 			</property>
 		</properties>
 	</rule>
+	<!-- Los genera WP-CLI a partir de los .po. -->
+	<exclude-pattern>*.l10n.php</exclude-pattern>
 </ruleset>

@@ -147,7 +147,7 @@ final class Performance {
 						'in_footer' => true,
 					)
 				);
-				$title = preg_match( '/title=["\']([^"\']+)/', $m[0], $t ) ? html_entity_decode( $t[1], ENT_QUOTES, 'UTF-8' ) : __( 'Ver el vídeo', 'espx-seo' );
+				$title = preg_match( '/title=["\']([^"\']+)/', $m[0], $t ) ? html_entity_decode( $t[1], ENT_QUOTES, 'UTF-8' ) : __( 'Watch the video', 'espx-seo' );
 				return '<a class="espx-video" href="' . esc_url( 'https://www.youtube.com/watch?v=' . $id ) . '" data-id="' . esc_attr( $id ) . '"><img src="' . esc_url( "https://i.ytimg.com/vi/{$id}/hqdefault.jpg" ) . '" alt="' . esc_attr( $title ) . '" width="480" height="360" loading="lazy" decoding="async"></a>';
 			},
 			$html

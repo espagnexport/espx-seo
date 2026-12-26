@@ -82,7 +82,7 @@ final class Metabox {
 		list( $title, $desc ) = Meta::for_object( array( $kind, $id ) );
 		echo '<div class="espx-panel" data-auto-title="' . esc_attr( $title ) . '" data-auto-desc="' . esc_attr( $desc ) . '">';
 		if ( $url ) {
-			echo '<div class="espx-serp" aria-label="Vista previa en el buscador"><span class="espx-serp-url">' . esc_html( rawurldecode( $url ) ) . '</span><span class="espx-serp-title">' . esc_html( $title ) . '</span><span class="espx-serp-desc">' . esc_html( $desc ) . '</span></div>';
+			echo '<div class="espx-serp" aria-label="' . esc_attr__( 'Search result preview', 'espx-seo' ) . '"><span class="espx-serp-url">' . esc_html( rawurldecode( $url ) ) . '</span><span class="espx-serp-title">' . esc_html( $title ) . '</span><span class="espx-serp-desc">' . esc_html( $desc ) . '</span></div>';
 		}
 		$first = true;
 		foreach ( Fields::meta( $kind, $context ) as $group => $fields ) {
@@ -90,13 +90,13 @@ final class Metabox {
 			foreach ( array_keys( $fields ) as $key ) {
 				$filled = $filled || ! in_array( Support::meta( $kind, $id, $key ), array( '', '0', 0, array() ), true );
 			}
-			echo '<details class="espx-group"' . ( $first ? ' open' : '' ) . '><summary>' . esc_html( $group ) . ( $filled && ! $first ? ' <span class="espx-dot">con datos</span>' : '' ) . '</summary>';
+			echo '<details class="espx-group"' . ( $first ? ' open' : '' ) . '><summary>' . esc_html( $group ) . ( $filled && ! $first ? ' <span class="espx-dot">' . esc_html__( 'has data', 'espx-seo' ) . '</span>' : '' ) . '</summary>';
 			foreach ( $fields as $key => $field ) {
 				Form::row( 'espx_meta', $key, $field, Support::meta( $kind, $id, $key ) );
 			}
 			if ( isset( $fields['life'] ) ) {
 				$date = 'discontinued' === Support::meta( 'post', $id, 'life' ) ? Catalog::redirect_date( $id ) : '';
-				echo $date ? '<p class="espx-help">Redirección programada: ' . esc_html( date_i18n( get_option( 'date_format' ), strtotime( $date ) ) ) . '.</p>' : '';
+				echo $date ? '<p class="espx-help">' . esc_html( sprintf( /* translators: %s: date */ __( 'Scheduled redirect: %s.', 'espx-seo' ), date_i18n( get_option( 'date_format' ), strtotime( $date ) ) ) ) . '</p>' : '';
 			}
 			echo '</details>';
 			$first = false;
@@ -180,7 +180,7 @@ final class Metabox {
 	 * @param \WP_User $user Usuario.
 	 */
 	public static function user( \WP_User $user ): void {
-		echo '<h2>Autoría (Espx SEO)</h2><p class="description">Se usa en la caja de autor y en los datos estructurados. La biografía es el campo «Información biográfica».</p><div class="espx-panel">';
+		echo '<h2>' . esc_html__( 'Authorship (Espx SEO)', 'espx-seo' ) . '</h2><p class="description">' . esc_html__( 'Used in the author box and in the structured data. The biography is the “Biographical Info” field.', 'espx-seo' ) . '</p><div class="espx-panel">';
 		wp_nonce_field( 'espx_meta_user' . $user->ID, 'espx_nonce' );
 		foreach ( Fields::user() as $key => $field ) {
 			Form::row( 'espx_meta', $key, $field, Support::meta( 'user', $user->ID, $key ) );

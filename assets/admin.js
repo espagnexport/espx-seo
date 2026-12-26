@@ -1,6 +1,11 @@
 ( () => {
 	'use strict';
 	const conf = window.espxSeo || {};
+	const text = conf.text || {};
+
+	/* Completa las marcas {nombre} de un texto traducido. */
+	const fill = ( message, values ) =>
+		message.replace( /{(\w+)}/g, ( mark, name ) => values[ name ] ?? mark );
 
 	const post = ( data ) =>
 		fetch( conf.ajax, {
@@ -10,9 +15,7 @@
 		} )
 			.then( ( r ) => r.json() )
 			.then( ( r ) =>
-				r.success
-					? r.data
-					: Promise.reject( new Error( 'respuesta no válida' ) )
+				r.success ? r.data : Promise.reject( new Error( text.invalid ) )
 			);
 
 	/* Contadores de longitud y vista previa. Con el campo vacío se cuenta lo que saldrá de la plantilla. */
@@ -24,7 +27,7 @@
 		const max = Number( field.dataset.max );
 		if ( out && out.classList.contains( 'espx-count' ) ) {
 			const own = [ ...field.value ].length;
-			out.textContent = own ? `${ own } / ${ max }` : 'Plantilla';
+			out.textContent = own ? `${ own } / ${ max }` : text.template;
 			out.classList.toggle( 'is-over', own > max );
 		}
 		if ( ! panel || ! panel.contains( field ) ) {
@@ -74,18 +77,23 @@
 		const out = document.getElementById( 'espx-scan-out' );
 		const step = ( offset ) =>
 			post( { action: 'espx_scan', offset } ).then( ( data ) => {
-				out.textContent = `${ data.next } de ${ data.total }`;
+				out.textContent = fill( text.progress, {
+					done: data.next,
+					total: data.total,
+				} );
 				return data.done ? null : step( data.next );
 			} );
 		scan.addEventListener( 'click', () => {
 			scan.disabled = true;
-			out.textContent = 'Preparando…';
+			out.textContent = text.preparing;
 			step( 0 )
 				.then( () =>
 					window.location.assign( 'admin.php?page=espx-seo-audit' )
 				)
 				.catch( ( error ) => {
-					out.textContent = `El análisis se ha detenido (${ error.message }). Vuelve a intentarlo.`;
+					out.textContent = fill( text.scanFailed, {
+						error: error.message,
+					} );
 					scan.disabled = false;
 				} );
 		} );
@@ -96,7 +104,7 @@
 		const out = document.getElementById( 'espx-inspect-out' );
 		inspect.addEventListener( 'submit', ( event ) => {
 			event.preventDefault();
-			out.textContent = 'Descargando la página…';
+			out.textContent = text.downloading;
 			post( {
 				action: 'espx_inspect',
 				url: document.getElementById( 'espx-url' ).value,
@@ -105,7 +113,9 @@
 					out.innerHTML = html;
 				} )
 				.catch( ( error ) => {
-					out.textContent = `No se ha podido inspeccionar (${ error.message }).`;
+					out.textContent = fill( text.inspectFailed, {
+						error: error.message,
+					} );
 				} );
 		} );
 	}
@@ -164,7 +174,7 @@
 
 		const save = ( item, mark ) => {
 			const out = item.querySelector( '.espx-saved' );
-			out.textContent = 'Guardando…';
+			out.textContent = text.saving;
 			post( {
 				action: 'espx_check_save',
 				id: item.id,
@@ -181,7 +191,7 @@
 						data.text;
 					item.querySelector( '.espx-item-date' ).textContent =
 						data.date;
-					out.textContent = 'Guardado';
+					out.textContent = text.saved;
 					buttons.forEach( ( button ) => {
 						const key = button.dataset.filter;
 						button.querySelector( 'span' ).textContent =
@@ -194,8 +204,7 @@
 					} );
 				} )
 				.catch( () => {
-					out.textContent =
-						'No se ha guardado. Recarga la página y vuelve a intentarlo.';
+					out.textContent = text.saveFailed;
 				} );
 		};
 		items.forEach( ( item ) => {
@@ -220,12 +229,17 @@
 			verify.disabled = true;
 			try {
 				for ( const [ i, step ] of steps.entries() ) {
-					out.textContent = `Página ${ i + 1 } de ${ steps.length }…`;
+					out.textContent = fill( text.page, {
+						done: i + 1,
+						total: steps.length,
+					} );
 					await post( { action: 'espx_check_site', step } );
 				}
 				window.location.reload();
 			} catch ( error ) {
-				out.textContent = `La comprobación se ha detenido (${ error.message }). Vuelve a intentarlo.`;
+				out.textContent = fill( text.checkFailed, {
+					error: error.message,
+				} );
 				verify.disabled = false;
 			}
 		} );

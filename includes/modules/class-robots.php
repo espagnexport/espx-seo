@@ -82,7 +82,7 @@ final class Robots {
 			}
 		}
 		if ( $blocked ) {
-			$lines = array_merge( $lines, array( '', '# Bots de IA bloqueados desde Espx SEO' ), $blocked, array( 'Disallow: /' ) );
+			$lines = array_merge( $lines, array( '', __( '# AI bots blocked by Espx SEO', 'espx-seo' ) ), $blocked, array( 'Disallow: /' ) );
 		}
 		return implode( "\n", $lines ) . "\n";
 	}

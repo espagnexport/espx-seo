@@ -4,7 +4,7 @@ Tags: seo, woocommerce, schema, redirects, sitemap
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 
 Configuración SEO integral para WordPress y WooCommerce.
@@ -22,6 +22,13 @@ Aplica las recomendaciones de «Fundamentos de SEO para ecommerce», volúmenes 
 6. Auditoría > Analizar todo el contenido y Checklist > Comprobar la web.
 7. Vacía la caché de página y valida una ficha con la prueba de resultados enriquecidos de Google.
 
+= Idiomas =
+El panel aparece en español, francés o inglés según el idioma del usuario (Usuarios > Perfil) o, si no ha elegido ninguno, el del sitio (Ajustes > Generales). Las variantes regionales usan la traducción general. En los demás idiomas se muestra en inglés.
+Para traducir los textos que ven los visitantes:
+* Bogo: los de los ajustes y los de las categorías, en Idiomas > Terms Translation, con el contexto «Espx SEO»; los de cada página o entrada, en su propia ficha. Los saltos de línea se escriben como « | ».
+* Polylang: Idiomas > Traducciones. WPML: String Translation, dominio espx-seo.
+Los archivos .po y .pot están en la carpeta languages.
+
 = Servicios externos =
 * PageSpeed Insights (Google): solo al pulsar «Medir», envía la URL medida.
 * YouTube: solo con «Vídeos de YouTube con miniatura», el navegador del visitante pide la miniatura a i.ytimg.com.
@@ -30,6 +37,14 @@ Aplica las recomendaciones de «Fundamentos de SEO para ecommerce», volúmenes 
 espx_seo_title, espx_seo_description, espx_seo_canonical, espx_seo_graph, espx_seo_variables, espx_seo_breadcrumbs, espx_seo_main_term, espx_seo_attribute_map, espx_seo_max_variants, espx_seo_bots, espx_seo_stopwords, espx_seo_post_types, espx_seo_taxonomies, espx_seo_tabs, espx_seo_meta_fields, espx_seo_site_checks, espx_seo_checklist, espx_seo_key_pages, espx_seo_capability, espx_seo_conflict.
 
 == Changelog ==
+
+= 1.3.0 =
+* Panel completo en español, francés e inglés, según el idioma de WordPress.
+* Compatible con Bogo: traducción de los ajustes y de los textos de las categorías, hreflang corregido y páginas clave reconocidas en cada idioma.
+* Los textos por defecto que ven los visitantes siguen al idioma del sitio.
+* La auditoría ya no marca como repetidos los contenidos que están en idiomas distintos.
+* Las redirecciones funcionan también en direcciones con prefijo de idioma, como /es/.
+* noindex se aplica también a las traducciones de las páginas legales elegidas.
 
 = 1.2.0 =
 * Nuevo grupo de ajustes Páginas clave: indica la URL de Quiénes somos, Contacto, Privacidad, Devoluciones, Envíos y Preguntas frecuentes si el plugin no las reconoce por su nombre.

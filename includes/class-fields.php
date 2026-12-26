@@ -25,6 +25,18 @@ final class Fields {
 	private static ?array $tabs = null;
 
 	/**
+	 * Ajustes cuyo valor por defecto es un texto y depende del idioma del sitio.
+	 */
+	public const TEXT_DEFAULTS = array( 'desc_product_cat', 'crumbs_home' );
+
+	/**
+	 * Olvida los textos preparados para volver a construirlos en otro idioma.
+	 */
+	public static function flush(): void {
+		self::$tabs = null;
+	}
+
+	/**
 	 * Grupos de ajustes con sus campos.
 	 *
 	 * @return array
@@ -33,16 +45,17 @@ final class Fields {
 		if ( null !== self::$tabs ) {
 			return self::$tabs;
 		}
-		$vars = 'Variables: %title% %term% %sitename% %sep% %category% %brand% %price% %count% %brands% %benefit% %excerpt% %year% %month%. Lo que va entre [corchetes] se omite si alguna variable está vacía.';
+		/* translators: keep the words between % signs as they are. */
+		$vars = __( 'Variables: %title% %term% %sitename% %sep% %category% %brand% %price% %count% %brands% %benefit% %excerpt% %year% %month%. Anything in [square brackets] is left out if one of its variables is empty.', 'espx-seo' ); // phpcs:ignore WordPress.WP.I18n -- Los % rodean variables del plugin, no son marcas de sprintf().
 
 		$tabs       = array(
 			'metas'       => array(
-				'title'  => 'Títulos y metas',
-				'intro'  => 'Plantillas para que ninguna URL salga vacía ni repetida. Lo que escribas en cada ficha, página o categoría siempre manda sobre la plantilla.',
+				'title'  => __( 'Titles and metadata', 'espx-seo' ),
+				'intro'  => __( 'Templates so that no URL ends up empty or duplicated. Whatever you write on each product, page or category always overrides the template.', 'espx-seo' ),
 				'fields' => array(
 					'sep'               => array(
 						'select',
-						'Separador',
+						__( 'Separator', 'espx-seo' ),
 						'',
 						'|',
 						array(
@@ -53,292 +66,292 @@ final class Fields {
 						),
 						'V2 p.64',
 					),
-					'benefit'           => array( 'text', 'Beneficio diferencial', 'Se usa como %benefit%. Ejemplo: «Envío en 24 h». Tiene que ser cierto en toda la tienda.', '', null, 'V2 p.64', true ),
-					'autofit'           => array( 'check', 'Ajustar títulos a 60 caracteres', 'Si la plantilla se pasa, quita primero el beneficio y después la marca del sitio.', 1, null, 'V1 p.75' ),
-					'home_title'        => array( 'text', 'Título de la portada', $vars, '%sitename%[ %sep% %benefit%]', null, 'V1 p.75', true ),
-					'home_desc'         => array( 'area', 'Descripción de la portada', 'Hasta 160 caracteres: qué vendes, a quién y por qué a ti.', '', null, 'V1 p.75', true ),
-					'title_product'     => array( 'text', 'Título de producto', '', '%title%[ %brand%][ – %benefit%] %sep% %sitename%', null, 'V1 p.80', true ),
-					'desc_product'      => array( 'area', 'Descripción de producto', '', '%excerpt%', null, 'V1 p.81', true ),
-					'title_product_cat' => array( 'text', 'Título de categoría de producto', '', '%term%[ – %benefit%] %sep% %sitename%', null, 'V2 p.64', true ),
-					'desc_product_cat'  => array( 'area', 'Descripción de categoría de producto', '', 'Compra %term% online.[ Elige entre %count% productos][ de %brands%].[ %benefit%.]', null, 'V2 p.64', true ),
-					'title_page'        => array( 'text', 'Título de página', '', '%title% %sep% %sitename%', null, '', true ),
-					'desc_page'         => array( 'area', 'Descripción de página', '', '%excerpt%', null, '', true ),
-					'title_post'        => array( 'text', 'Título de entrada', '', '%title% %sep% %sitename%', null, '', true ),
-					'desc_post'         => array( 'area', 'Descripción de entrada', '', '%excerpt%', null, '', true ),
-					'title_tax'         => array( 'text', 'Título del resto de categorías y etiquetas', '', '%term% %sep% %sitename%', null, '', true ),
-					'desc_tax'          => array( 'area', 'Descripción del resto de categorías y etiquetas', '', '%excerpt%', null, '', true ),
-					'og'                => array( 'check', 'Etiquetas para compartir (Open Graph y X)', '', 1, null, 'V1 p.102' ),
-					'og_image'          => array( 'url', 'Imagen social por defecto', 'URL de una imagen de 1200 × 630 px.', '' ),
-					'verify_google'     => array( 'text', 'Verificación de Google Search Console', 'Solo el código del atributo content.', '', null, 'V1 p.65' ),
-					'verify_bing'       => array( 'text', 'Verificación de Bing Webmaster Tools', 'Solo el código.', '', null, 'V2 p.85' ),
+					'benefit'           => array( 'text', __( 'Distinctive benefit', 'espx-seo' ), /* translators: keep %benefit% as it is. */ __( 'Used as %benefit%. Example: “24-hour delivery”. It must be true for the whole store.', 'espx-seo' ), '', null, 'V2 p.64', true ),
+					'autofit'           => array( 'check', __( 'Fit titles to 60 characters', 'espx-seo' ), __( 'If the template is too long, it drops the benefit first and then the site name.', 'espx-seo' ), 1, null, 'V1 p.75' ),
+					'home_title'        => array( 'text', __( 'Home page title', 'espx-seo' ), $vars, '%sitename%[ %sep% %benefit%]', null, 'V1 p.75', true ),
+					'home_desc'         => array( 'area', __( 'Home page description', 'espx-seo' ), __( 'Up to 160 characters: what you sell, to whom and why you.', 'espx-seo' ), '', null, 'V1 p.75', true ),
+					'title_product'     => array( 'text', __( 'Product title', 'espx-seo' ), '', '%title%[ %brand%][ – %benefit%] %sep% %sitename%', null, 'V1 p.80', true ),
+					'desc_product'      => array( 'area', __( 'Product description', 'espx-seo' ), '', '%excerpt%', null, 'V1 p.81', true ),
+					'title_product_cat' => array( 'text', __( 'Product category title', 'espx-seo' ), '', '%term%[ – %benefit%] %sep% %sitename%', null, 'V2 p.64', true ),
+					'desc_product_cat'  => array( 'area', __( 'Product category description', 'espx-seo' ), '', Languages::site_text( /* translators: keep the words between % signs and the square brackets as they are */ __( 'Shop %term% online.[ Choose from %count% products][ by %brands%].[ %benefit%.]', 'espx-seo' ), 'Shop %term% online.[ Choose from %count% products][ by %brands%].[ %benefit%.]' ), null, 'V2 p.64', true ), // phpcs:ignore WordPress.WP.I18n -- Los % rodean variables del plugin, no son marcas de sprintf().
+					'title_page'        => array( 'text', __( 'Page title', 'espx-seo' ), '', '%title% %sep% %sitename%', null, '', true ),
+					'desc_page'         => array( 'area', __( 'Page description', 'espx-seo' ), '', '%excerpt%', null, '', true ),
+					'title_post'        => array( 'text', __( 'Post title', 'espx-seo' ), '', '%title% %sep% %sitename%', null, '', true ),
+					'desc_post'         => array( 'area', __( 'Post description', 'espx-seo' ), '', '%excerpt%', null, '', true ),
+					'title_tax'         => array( 'text', __( 'Title of other categories and tags', 'espx-seo' ), '', '%term% %sep% %sitename%', null, '', true ),
+					'desc_tax'          => array( 'area', __( 'Description of other categories and tags', 'espx-seo' ), '', '%excerpt%', null, '', true ),
+					'og'                => array( 'check', __( 'Sharing tags (Open Graph and X)', 'espx-seo' ), '', 1, null, 'V1 p.102' ),
+					'og_image'          => array( 'url', __( 'Default social image', 'espx-seo' ), __( 'URL of a 1200 × 630 px image.', 'espx-seo' ), '' ),
+					'verify_google'     => array( 'text', __( 'Google Search Console verification', 'espx-seo' ), __( 'Only the code in the content attribute.', 'espx-seo' ), '', null, 'V1 p.65' ),
+					'verify_bing'       => array( 'text', __( 'Bing Webmaster Tools verification', 'espx-seo' ), __( 'Only the code.', 'espx-seo' ), '', null, 'V2 p.85' ),
 				),
 			),
 			'indexing'    => array(
-				'title'  => 'Indexación',
-				'intro'  => 'Qué merece estar en el índice. Lo importante se indexa; lo accesorio lleva noindex y sigue siendo rastreable para que el buscador pueda leer la orden.',
+				'title'  => __( 'Indexing', 'espx-seo' ),
+				'intro'  => __( 'What deserves to be in the index. Important pages are indexed; secondary ones carry noindex and can still be crawled, so that the search engine can read the instruction.', 'espx-seo' ),
 				'fields' => array(
-					'noindex_date'        => array( 'check', 'Noindex en archivos por fecha', '', 1, null, 'V1 p.72' ),
-					'noindex_author'      => array( 'check', 'Noindex en archivos de autor', 'Déjalo desactivado si usas las páginas de autor para reforzar el EEAT.', 0, null, 'V1 p.90' ),
-					'noindex_tag'         => array( 'check', 'Noindex en etiquetas del blog', '', 1, null, 'V1 p.41' ),
-					'noindex_product_tag' => array( 'check', 'Noindex en etiquetas de producto', 'Puedes forzar la indexación de una etiqueta concreta desde su ficha.', 1, null, 'V1 p.41' ),
-					'noindex_paged'       => array( 'check', 'Noindex a partir de la página 2', 'No recomendado por norma: cada página se canonicaliza a sí misma. Actívalo solo si los listados paginados generan ruido.', 0, null, 'V1 p.58 · V2 p.91' ),
-					'min_products'        => array( 'number', 'Mínimo de contenidos para indexar una categoría', 'Las categorías o etiquetas con menos elementos llevan noindex hasta que se llenen.', 1, null, 'V2 p.68' ),
-					'noindex_pages'       => array( 'pages', 'Páginas sin valor de búsqueda', 'Aviso legal, privacidad, cookies, términos. Carrito, pago y cuenta ya los excluye WooCommerce.', array(), null, 'V1 p.72' ),
-					'attachment_redirect' => array( 'check', 'Redirigir las páginas de adjuntos a su contenido', '', 1, null, 'V1 p.72' ),
-					'h_facets'            => array( 'heading', 'Facetas, filtros y parámetros' ),
+					'noindex_date'        => array( 'check', __( 'Noindex date archives', 'espx-seo' ), '', 1, null, 'V1 p.72' ),
+					'noindex_author'      => array( 'check', __( 'Noindex author archives', 'espx-seo' ), __( 'Leave it off if you use author pages to strengthen EEAT.', 'espx-seo' ), 0, null, 'V1 p.90' ),
+					'noindex_tag'         => array( 'check', __( 'Noindex blog tags', 'espx-seo' ), '', 1, null, 'V1 p.41' ),
+					'noindex_product_tag' => array( 'check', __( 'Noindex product tags', 'espx-seo' ), __( 'You can force the indexing of a specific tag from its edit screen.', 'espx-seo' ), 1, null, 'V1 p.41' ),
+					'noindex_paged'       => array( 'check', __( 'Noindex from page 2 onwards', 'espx-seo' ), __( 'Not recommended as a rule: each page has a canonical to itself. Turn it on only if paginated listings create noise.', 'espx-seo' ), 0, null, 'V1 p.58 · V2 p.91' ),
+					'min_products'        => array( 'number', __( 'Minimum items to index a category', 'espx-seo' ), __( 'Categories or tags with fewer items carry noindex until they fill up.', 'espx-seo' ), 1, null, 'V2 p.68' ),
+					'noindex_pages'       => array( 'pages', __( 'Pages with no search value', 'espx-seo' ), __( 'Legal notice, privacy, cookies, terms. WooCommerce already excludes cart, checkout and account.', 'espx-seo' ), array(), null, 'V1 p.72' ),
+					'attachment_redirect' => array( 'check', __( 'Redirect attachment pages to their content', 'espx-seo' ), '', 1, null, 'V1 p.72' ),
+					'h_facets'            => array( 'heading', __( 'Facets, filters and parameters', 'espx-seo' ) ),
 					'facet_policy'        => array(
 						'select',
-						'URL filtradas sin valor SEO',
-						'Se aplica una sola señal, nunca las dos a la vez, para no contradecirse.',
+						__( 'Filtered URLs with no SEO value', 'espx-seo' ),
+						__( 'A single signal is applied, never both at once, to avoid contradictions.', 'espx-seo' ),
 						'noindex',
 						array(
-							'noindex'   => 'noindex, follow',
-							'canonical' => 'canonical a la categoría base',
+							'noindex'   => __( 'noindex, follow', 'espx-seo' ),
+							'canonical' => __( 'canonical to the base category', 'espx-seo' ),
 						),
 						'V1 p.37 · V2 p.91',
 					),
-					'facet_params'        => array( 'area', 'Parámetros de filtro', 'Uno por línea. Termina en * para indicar prefijo. Añade aquí los de tu plugin de filtros.', "filter_*\nquery_type_*\nmin_price\nmax_price\nrating_filter\nstock_status\non_sale", null, 'V2 p.90' ),
-					'cosmetic_params'     => array( 'area', 'Parámetros de orden y vista', 'Siempre apuntan con canonical a la misma página sin el parámetro.', "orderby\norder\nper_page\nview\ndisplay", null, 'V2 p.92' ),
-					'facet_nofollow'      => array( 'check', 'nofollow en los enlaces de filtros no indexables', 'WooCommerce ya lo pone; aquí se retira de las facetas estratégicas.', 1, null, 'V2 p.69' ),
+					'facet_params'        => array( 'area', __( 'Filter parameters', 'espx-seo' ), __( 'One per line. End with * to indicate a prefix. Add those of your filter plugin here.', 'espx-seo' ), "filter_*\nquery_type_*\nmin_price\nmax_price\nrating_filter\nstock_status\non_sale", null, 'V2 p.90' ),
+					'cosmetic_params'     => array( 'area', __( 'Sorting and view parameters', 'espx-seo' ), __( 'They always point with a canonical to the same page without the parameter.', 'espx-seo' ), "orderby\norder\nper_page\nview\ndisplay", null, 'V2 p.92' ),
+					'facet_nofollow'      => array( 'check', __( 'nofollow on non-indexable filter links', 'espx-seo' ), __( 'WooCommerce already adds it; here it is removed from strategic facets.', 'espx-seo' ), 1, null, 'V2 p.69' ),
 					'facets'              => array(
 						'rows',
-						'Facetas estratégicas indexables',
-						'Combinaciones con demanda, stock y contenido propio: tienen título, descripción y canonical propios, y entran en el sitemap. Ejemplo de URL: /categoria/zapatos/?filter_color=rojo',
+						__( 'Indexable strategic facets', 'espx-seo' ),
+						__( 'Combinations with demand, stock and their own content: they have their own title, description and canonical, and are included in the sitemap. Example URL: /category/shoes/?filter_color=red', 'espx-seo' ),
 						array(),
 						array(
-							'url'   => array( 'text', 'URL con el filtro' ),
-							'h1'    => array( 'text', 'Encabezado (H1)' ),
-							'title' => array( 'text', 'Título SEO' ),
-							'desc'  => array( 'area', 'Meta descripción' ),
-							'intro' => array( 'area', 'Texto de la página' ),
+							'url'   => array( 'text', __( 'URL with the filter', 'espx-seo' ) ),
+							'h1'    => array( 'text', __( 'Heading (H1)', 'espx-seo' ) ),
+							'title' => array( 'text', __( 'SEO title', 'espx-seo' ) ),
+							'desc'  => array( 'area', __( 'Meta description', 'espx-seo' ) ),
+							'intro' => array( 'area', __( 'Page text', 'espx-seo' ) ),
 						),
 						'V1 p.57 · V2 p.90',
 					),
-					'facet_min'           => array( 'number', 'Mínimo de productos en una faceta indexable', 'Por debajo vuelve a noindex automáticamente.', 3, null, 'V2 p.91' ),
+					'facet_min'           => array( 'number', __( 'Minimum products in an indexable facet', 'espx-seo' ), __( 'Below that it goes back to noindex automatically.', 'espx-seo' ), 3, null, 'V2 p.91' ),
 				),
 			),
 			'crawl'       => array(
-				'title'  => 'Rastreo y bots',
-				'intro'  => 'robots.txt controla el rastreo, no la indexación. Un bot bloqueado aquí no puede leer un noindex.',
+				'title'  => __( 'Crawling and bots', 'espx-seo' ),
+				'intro'  => __( 'robots.txt controls crawling, not indexing. A bot blocked here can’t read a noindex.', 'espx-seo' ),
 				'fields' => array(
-					'robots_manage'   => array( 'check', 'Gestionar robots.txt desde aquí', 'Solo funciona si no existe un archivo robots.txt físico.', 1, null, 'V1 p.63' ),
-					'robots_params'   => array( 'area', 'Parámetros que no deben rastrearse', 'Reglas concretas, nunca un genérico «?*». No pongas aquí filtros que lleven noindex.', "add-to-cart\nadd_to_wishlist\nremove_item\nreplytocom", null, 'V1 p.64' ),
-					'robots_extra'    => array( 'area', 'Reglas adicionales', 'Se añaden al grupo User-agent: *. Ejemplo: Disallow: /interno/', '', null, 'V1 p.63' ),
-					'h_ai'            => array( 'heading', 'Bots de IA y motores de respuesta' ),
-					'bots_search'     => array( 'check', 'Permitir los bots de búsqueda con IA', 'OAI-SearchBot, Claude-SearchBot, PerplexityBot. Bloquearlos te deja fuera de sus respuestas citadas.', 1, null, 'V2 p.85' ),
-					'bots_user'       => array( 'check', 'Permitir los accesos a petición del usuario', 'ChatGPT-User, Claude-User, Perplexity-User. Algunos operadores avisan de que pueden no seguir robots.txt.', 1, null, 'V2 p.84' ),
-					'bots_training'   => array( 'check', 'Permitir los bots de entrenamiento', 'GPTBot, ClaudeBot, Google-Extended, CCBot y similares. Es una decisión de negocio: no afecta a tu posición en Google.', 1, null, 'V2 p.83' ),
-					'bot_log'         => array( 'check', 'Contar visitas de bots y tráfico desde asistentes de IA', 'Solo totales diarios, sin IP ni datos personales. Con caché de página completa se cuenta de menos.', 1, null, 'V2 p.118' ),
-					'h_sitemap'       => array( 'heading', 'Sitemap' ),
-					'sitemap_on'      => array( 'check', 'Depurar el sitemap de WordPress', 'Solo URL canónicas e indexables: fuera usuarios, noindex, categorías vacías, productos ocultos o retirados.', 1, null, 'V1 p.63 · V2 p.92' ),
-					'sitemap_exclude' => array( 'types', 'Tipos y taxonomías excluidos', '', array( 'post_tag', 'product_tag' ), null, 'V2 p.92' ),
+					'robots_manage'   => array( 'check', __( 'Manage robots.txt from here', 'espx-seo' ), __( 'Only works if there is no physical robots.txt file.', 'espx-seo' ), 1, null, 'V1 p.63' ),
+					'robots_params'   => array( 'area', __( 'Parameters that should not be crawled', 'espx-seo' ), __( 'Specific rules, never a generic “?*”. Don’t enter filters that carry noindex here.', 'espx-seo' ), "add-to-cart\nadd_to_wishlist\nremove_item\nreplytocom", null, 'V1 p.64' ),
+					'robots_extra'    => array( 'area', __( 'Additional rules', 'espx-seo' ), __( 'Added to the User-agent: * group. Example: Disallow: /internal/', 'espx-seo' ), '', null, 'V1 p.63' ),
+					'h_ai'            => array( 'heading', __( 'AI bots and answer engines', 'espx-seo' ) ),
+					'bots_search'     => array( 'check', __( 'Allow AI search bots', 'espx-seo' ), __( 'OAI-SearchBot, Claude-SearchBot, PerplexityBot. Blocking them keeps you out of their cited answers.', 'espx-seo' ), 1, null, 'V2 p.85' ),
+					'bots_user'       => array( 'check', __( 'Allow visits requested by a user', 'espx-seo' ), __( 'ChatGPT-User, Claude-User, Perplexity-User. Some operators warn that they may not follow robots.txt.', 'espx-seo' ), 1, null, 'V2 p.84' ),
+					'bots_training'   => array( 'check', __( 'Allow training bots', 'espx-seo' ), __( 'GPTBot, ClaudeBot, Google-Extended, CCBot and similar. It is a business decision: it does not affect your ranking on Google.', 'espx-seo' ), 1, null, 'V2 p.83' ),
+					'bot_log'         => array( 'check', __( 'Count bot visits and traffic from AI assistants', 'espx-seo' ), __( 'Daily totals only, no IP addresses or personal data. With full-page caching the count is lower than reality.', 'espx-seo' ), 1, null, 'V2 p.118' ),
+					'h_sitemap'       => array( 'heading', __( 'Sitemap', 'espx-seo' ) ),
+					'sitemap_on'      => array( 'check', __( 'Clean up the WordPress sitemap', 'espx-seo' ), __( 'Only canonical, indexable URLs: no users, noindex, empty categories, or hidden or retired products.', 'espx-seo' ), 1, null, 'V1 p.63 · V2 p.92' ),
+					'sitemap_exclude' => array( 'types', __( 'Excluded types and taxonomies', 'espx-seo' ), '', array( 'post_tag', 'product_tag' ), null, 'V2 p.92' ),
 				),
 			),
 			'entity'      => array(
-				'title'  => 'Entidad y confianza',
-				'intro'  => 'Quién está detrás de la web. Estos datos deben coincidir, letra por letra, con tu Perfil de Empresa de Google, LinkedIn y los directorios.',
+				'title'  => __( 'Entity and trust', 'espx-seo' ),
+				'intro'  => __( 'Who is behind the website. These details must match your Google Business Profile, LinkedIn and directories letter for letter.', 'espx-seo' ),
 				'fields' => array(
 					'org_type'         => array(
 						'select',
-						'Tipo de entidad',
+						__( 'Entity type', 'espx-seo' ),
 						'',
 						'Organization',
 						array(
-							'Organization'        => 'Organización',
-							'OnlineStore'         => 'Tienda online',
-							'Store'               => 'Tienda física',
-							'LocalBusiness'       => 'Negocio local',
-							'ProfessionalService' => 'Servicio profesional',
+							'Organization'        => __( 'Organization', 'espx-seo' ),
+							'OnlineStore'         => __( 'Online store', 'espx-seo' ),
+							'Store'               => __( 'Physical store', 'espx-seo' ),
+							'LocalBusiness'       => __( 'Local business', 'espx-seo' ),
+							'ProfessionalService' => __( 'Professional service', 'espx-seo' ),
 						),
 						'V1 p.77',
 					),
-					'org_name'         => array( 'text', 'Nombre comercial', 'Si lo dejas vacío se usa el título del sitio.', '', null, 'V2 p.17' ),
-					'org_legal'        => array( 'text', 'Razón social', '', '', null, 'V2 p.17' ),
-					'org_desc'         => array( 'area', 'Descripción de la empresa', 'Una o dos frases concretas: qué hacéis, para quién y dónde.', '', null, 'V2 p.17', true ),
-					'org_logo'         => array( 'url', 'URL del logotipo', 'Si lo dejas vacío se usa el logotipo del tema.', '', null, 'V2 p.95' ),
-					'org_vat'          => array( 'text', 'NIF-IVA', '', '' ),
-					'org_founded'      => array( 'text', 'Año de fundación', '', '' ),
-					'org_street'       => array( 'text', 'Calle y número', '', '', null, 'V2 p.17' ),
-					'org_zip'          => array( 'text', 'Código postal', '', '' ),
-					'org_city'         => array( 'text', 'Localidad', '', '' ),
-					'org_region'       => array( 'text', 'Provincia o región', '', '' ),
-					'org_country'      => array( 'text', 'País (código de 2 letras)', '', 'ES' ),
-					'org_phone'        => array( 'text', 'Teléfono', 'Con prefijo internacional.', '', null, 'V2 p.17' ),
-					'org_email'        => array( 'text', 'Correo de atención al cliente', '', '' ),
-					'org_langs'        => array( 'text', 'Idiomas de atención', 'Códigos separados por comas: es, fr', '' ),
-					'org_social'       => array( 'area', 'Perfiles oficiales', 'Una URL por línea: LinkedIn, Instagram, YouTube, Perfil de Empresa, directorios.', '', null, 'V1 p.102 · V2 p.115' ),
-					'h_policy'         => array( 'heading', 'Devoluciones y envíos' ),
+					'org_name'         => array( 'text', __( 'Trade name', 'espx-seo' ), __( 'If left empty, the site title is used.', 'espx-seo' ), '', null, 'V2 p.17' ),
+					'org_legal'        => array( 'text', __( 'Legal name', 'espx-seo' ), '', '', null, 'V2 p.17' ),
+					'org_desc'         => array( 'area', __( 'Company description', 'espx-seo' ), __( 'One or two specific sentences: what you do, for whom and where.', 'espx-seo' ), '', null, 'V2 p.17', true ),
+					'org_logo'         => array( 'url', __( 'Logo URL', 'espx-seo' ), __( 'If left empty, the theme logo is used.', 'espx-seo' ), '', null, 'V2 p.95' ),
+					'org_vat'          => array( 'text', __( 'VAT number', 'espx-seo' ), '', '' ),
+					'org_founded'      => array( 'text', __( 'Year founded', 'espx-seo' ), '', '' ),
+					'org_street'       => array( 'text', __( 'Street and number', 'espx-seo' ), '', '', null, 'V2 p.17' ),
+					'org_zip'          => array( 'text', __( 'Postal code', 'espx-seo' ), '', '' ),
+					'org_city'         => array( 'text', __( 'Town or city', 'espx-seo' ), '', '' ),
+					'org_region'       => array( 'text', __( 'Province or region', 'espx-seo' ), '', '' ),
+					'org_country'      => array( 'text', __( 'Country (2-letter code)', 'espx-seo' ), '', 'ES' ),
+					'org_phone'        => array( 'text', __( 'Phone', 'espx-seo' ), __( 'With international prefix.', 'espx-seo' ), '', null, 'V2 p.17' ),
+					'org_email'        => array( 'text', __( 'Customer service email', 'espx-seo' ), '', '' ),
+					'org_langs'        => array( 'text', __( 'Customer service languages', 'espx-seo' ), __( 'Codes separated by commas: es, fr', 'espx-seo' ), '' ),
+					'org_social'       => array( 'area', __( 'Official profiles', 'espx-seo' ), __( 'One URL per line: LinkedIn, Instagram, YouTube, Business Profile, directories.', 'espx-seo' ), '', null, 'V1 p.102 · V2 p.115' ),
+					'h_policy'         => array( 'heading', __( 'Returns and shipping', 'espx-seo' ) ),
 					'return_type'      => array(
 						'select',
-						'Política de devoluciones',
+						__( 'Returns policy', 'espx-seo' ),
 						'',
 						'',
 						array(
-							''          => 'Sin declarar',
-							'finite'    => 'Plazo limitado',
-							'none'      => 'No se admiten',
-							'unlimited' => 'Sin límite de tiempo',
+							''          => __( 'Not declared', 'espx-seo' ),
+							'finite'    => __( 'Limited period', 'espx-seo' ),
+							'none'      => __( 'Not accepted', 'espx-seo' ),
+							'unlimited' => __( 'No time limit', 'espx-seo' ),
 						),
 						'V2 p.108',
 					),
-					'return_days'      => array( 'number', 'Días para devolver', '', 14 ),
+					'return_days'      => array( 'number', __( 'Days to return', 'espx-seo' ), '', 14 ),
 					'return_fees'      => array(
 						'select',
-						'Coste de la devolución',
+						__( 'Return cost', 'espx-seo' ),
 						'',
 						'customer',
 						array(
-							'free'     => 'Gratuita',
-							'customer' => 'A cargo del cliente',
-							'fixed'    => 'Importe fijo',
+							'free'     => __( 'Free', 'espx-seo' ),
+							'customer' => __( 'Paid by the customer', 'espx-seo' ),
+							'fixed'    => __( 'Fixed amount', 'espx-seo' ),
 						),
 					),
-					'return_cost'      => array( 'text', 'Importe fijo de devolución', '', '' ),
-					'return_countries' => array( 'text', 'Países donde se aplica', 'Códigos separados por comas: ES, FR, PT', 'ES' ),
-					'return_url'       => array( 'url', 'Página de la política de devoluciones', '', '' ),
+					'return_cost'      => array( 'text', __( 'Fixed return amount', 'espx-seo' ), '', '' ),
+					'return_countries' => array( 'text', __( 'Countries where it applies', 'espx-seo' ), __( 'Codes separated by commas: ES, FR, PT', 'espx-seo' ), 'ES' ),
+					'return_url'       => array( 'url', __( 'Returns policy page', 'espx-seo' ), '', '' ),
 					'shipping'         => array(
 						'rows',
-						'Tarifas de envío',
-						'Una fila por destino. Deben coincidir con lo que cobra el carrito.',
+						__( 'Shipping rates', 'espx-seo' ),
+						__( 'One row per destination. They must match what the cart charges.', 'espx-seo' ),
 						array(),
 						array(
-							'countries' => array( 'text', 'Países (ES, FR…)' ),
-							'rate'      => array( 'text', 'Coste' ),
-							'free_from' => array( 'text', 'Gratis desde' ),
-							'handling'  => array( 'text', 'Preparación en días (0-1)' ),
-							'transit'   => array( 'text', 'Tránsito en días (2-4)' ),
+							'countries' => array( 'text', __( 'Countries (ES, FR…)', 'espx-seo' ) ),
+							'rate'      => array( 'text', __( 'Cost', 'espx-seo' ) ),
+							'free_from' => array( 'text', __( 'Free from', 'espx-seo' ) ),
+							'handling'  => array( 'text', __( 'Handling in days (0-1)', 'espx-seo' ) ),
+							'transit'   => array( 'text', __( 'Transit in days (2-4)', 'espx-seo' ) ),
 						),
 						'V2 p.94',
 					),
-					'h_eeat'           => array( 'heading', 'Autoría y señales de fiabilidad' ),
-					'author_box'       => array( 'check', 'Caja de autor en las entradas', 'Se completa en Usuarios → Perfil.', 1, null, 'V1 p.90 · V2 p.45' ),
-					'show_updated'     => array( 'check', 'Mostrar la fecha de actualización en las entradas', '', 1, null, 'V2 p.45' ),
-					'trust_lines'      => array( 'area', 'Garantías en la ficha de producto', 'Una por línea, junto al botón de compra: envío, devolución, pago seguro, atención.', '', null, 'V1 p.90', true ),
+					'h_eeat'           => array( 'heading', __( 'Authorship and reliability signals', 'espx-seo' ) ),
+					'author_box'       => array( 'check', __( 'Author box on posts', 'espx-seo' ), __( 'Fill it in under Users → Profile.', 'espx-seo' ), 1, null, 'V1 p.90 · V2 p.45' ),
+					'show_updated'     => array( 'check', __( 'Show the update date on posts', 'espx-seo' ), '', 1, null, 'V2 p.45' ),
+					'trust_lines'      => array( 'area', __( 'Guarantees on the product page', 'espx-seo' ), __( 'One per line, next to the buy button: shipping, returns, secure payment, support.', 'espx-seo' ), '', null, 'V1 p.90', true ),
 				),
 			),
 			'pages'       => array(
-				'title'  => 'Páginas clave',
-				'intro'  => 'Dónde está cada página de confianza de tu web. El plugin intenta reconocerlas por su nombre; si la tuya se llama de otra forma, pega aquí su URL o elígela de la lista. Se usan en el checklist y en los datos estructurados.',
+				'title'  => __( 'Key pages', 'espx-seo' ),
+				'intro'  => __( 'Where each trust page of your website is. The plugin tries to recognize them by name; if yours is called something else, paste its URL here or choose it from the list. They are used in the checklist and in the structured data.', 'espx-seo' ),
 				'fields' => array(
-					'page_about'    => array( 'own_page', 'Quiénes somos', 'Actividad, equipo e historia de la empresa.', '', null, 'V1 p.90 · V2 p.17' ),
-					'page_contact'  => array( 'own_page', 'Contacto', '', '', null, 'V1 p.90' ),
-					'page_privacy'  => array( 'own_page', 'Privacidad', '', '', null, 'V1 p.90' ),
-					'page_returns'  => array( 'own_page', 'Devoluciones', 'También se enlaza en la política de devoluciones si no has indicado otra.', '', null, 'V2 p.108' ),
-					'page_shipping' => array( 'own_page', 'Envíos', '', '', null, 'V1 p.90' ),
-					'page_faq'      => array( 'own_page', 'Preguntas frecuentes', 'La página general, si la tienes.', '', null, 'V1 p.86' ),
+					'page_about'    => array( 'own_page', __( 'About us', 'espx-seo' ), __( 'Activity, team and history of the company.', 'espx-seo' ), '', null, 'V1 p.90 · V2 p.17' ),
+					'page_contact'  => array( 'own_page', __( 'Contact', 'espx-seo' ), '', '', null, 'V1 p.90' ),
+					'page_privacy'  => array( 'own_page', __( 'Privacy', 'espx-seo' ), '', '', null, 'V1 p.90' ),
+					'page_returns'  => array( 'own_page', __( 'Returns', 'espx-seo' ), __( 'It is also linked from the returns policy if you haven’t entered another one.', 'espx-seo' ), '', null, 'V2 p.108' ),
+					'page_shipping' => array( 'own_page', __( 'Shipping', 'espx-seo' ), '', '', null, 'V1 p.90' ),
+					'page_faq'      => array( 'own_page', __( 'Frequently asked questions', 'espx-seo' ), __( 'The general page, if you have one.', 'espx-seo' ), '', null, 'V1 p.86' ),
 				),
 			),
 			'schema'      => array(
-				'title'  => 'Datos estructurados',
-				'intro'  => 'Un único grafo JSON-LD con entidades enlazadas. En las fichas amplía el marcado de WooCommerce en vez de duplicarlo, y toma precio y stock del mismo sitio que la página.',
+				'title'  => __( 'Structured data', 'espx-seo' ),
+				'intro'  => __( 'A single JSON-LD graph with linked entities. On product pages it extends WooCommerce’s markup instead of duplicating it, and takes price and stock from the same place as the page.', 'espx-seo' ),
 				'fields' => array(
-					'schema_site'      => array( 'check', 'Organización, sitio web y página', '', 1, null, 'V1 p.77 · V2 p.95' ),
-					'schema_search'    => array( 'check', 'Incluir el buscador interno (SearchAction)', 'Google retiró la caja de búsqueda en resultados a finales de 2024; sigue siendo válido y útil para otros sistemas.', 1, null, 'V1 p.77' ),
-					'schema_crumbs'    => array( 'check', 'Migas de pan (BreadcrumbList)', '', 1, null, 'V1 p.37 · V2 p.95' ),
-					'schema_article'   => array( 'check', 'Artículo con autor', '', 1, null, 'V2 p.45' ),
-					'schema_list'      => array( 'check', 'Listados de productos (ItemList)', '', 1, null, 'V1 p.79' ),
-					'schema_product'   => array( 'check', 'Ampliar Product de WooCommerce', 'Marca, atributos, política de devolución, envío, vídeo y estado retirado.', 1, null, 'V1 p.82 · V2 p.94' ),
-					'schema_group'     => array( 'check', 'Productos variables como ProductGroup', 'Cada variante con su precio, stock y GTIN. Solo si varía por color, talla, material o estampado.', 1, null, 'V2 p.108' ),
-					'schema_faq'       => array( 'check', 'Preguntas frecuentes (FAQPage)', 'Google dejó de mostrar este resultado enriquecido en mayo de 2026. Se mantiene por claridad semántica, sin prometer visibilidad.', 1, null, 'V2 p.66' ),
-					'brand_attributes' => array( 'text', 'Atributos que contienen la marca', 'Si no usas la taxonomía Marcas de WooCommerce. Ejemplo: marca, brand', 'marca, brand' ),
-					'brand_own'        => array( 'check', 'Usar mi empresa como marca si el producto no tiene', 'Solo para fabricantes o marcas propias.', 0 ),
+					'schema_site'      => array( 'check', __( 'Organization, website and page', 'espx-seo' ), '', 1, null, 'V1 p.77 · V2 p.95' ),
+					'schema_search'    => array( 'check', __( 'Include the site search (SearchAction)', 'espx-seo' ), __( 'Google removed the sitelinks search box at the end of 2024; it is still valid and useful for other systems.', 'espx-seo' ), 1, null, 'V1 p.77' ),
+					'schema_crumbs'    => array( 'check', __( 'Breadcrumbs (BreadcrumbList)', 'espx-seo' ), '', 1, null, 'V1 p.37 · V2 p.95' ),
+					'schema_article'   => array( 'check', __( 'Article with author', 'espx-seo' ), '', 1, null, 'V2 p.45' ),
+					'schema_list'      => array( 'check', __( 'Product listings (ItemList)', 'espx-seo' ), '', 1, null, 'V1 p.79' ),
+					'schema_product'   => array( 'check', __( 'Extend WooCommerce’s Product', 'espx-seo' ), __( 'Brand, attributes, returns policy, shipping, video and retired status.', 'espx-seo' ), 1, null, 'V1 p.82 · V2 p.94' ),
+					'schema_group'     => array( 'check', __( 'Variable products as ProductGroup', 'espx-seo' ), __( 'Each variation with its own price, stock and GTIN. Only if it varies by color, size, material or pattern.', 'espx-seo' ), 1, null, 'V2 p.108' ),
+					'schema_faq'       => array( 'check', __( 'FAQs (FAQPage)', 'espx-seo' ), __( 'Google stopped showing this rich result in May 2026. It is kept for semantic clarity, with no promise of visibility.', 'espx-seo' ), 1, null, 'V2 p.66' ),
+					'brand_attributes' => array( 'text', __( 'Attributes that contain the brand', 'espx-seo' ), __( 'If you don’t use WooCommerce’s Brands taxonomy. Example: brand, maker', 'espx-seo' ), 'marca, marque, brand' ),
+					'brand_own'        => array( 'check', __( 'Use my company as the brand if the product has none', 'espx-seo' ), __( 'Only for manufacturers or own brands.', 'espx-seo' ), 0 ),
 				),
 			),
 			'catalog'     => array(
-				'title'  => 'Catálogo y stock',
-				'intro'  => 'Qué hacer con cada producto cuando se agota o se retira, sin perder la autoridad que ha acumulado su URL.',
+				'title'  => __( 'Catalog and stock', 'espx-seo' ),
+				'intro'  => __( 'What to do with each product when it sells out or is retired, without losing the authority its URL has built up.', 'espx-seo' ),
 				'woo'    => true,
 				'fields' => array(
-					'stock_last'      => array( 'check', 'Productos agotados al final del listado', 'Siguen enlazados, pero ceden el sitio a lo que se puede comprar.', 1, null, 'V1 p.92' ),
-					'stock_notice'    => array( 'check', 'Avisar de la reposición o de la retirada en la ficha', '', 1, null, 'V1 p.92' ),
-					'stock_alt'       => array( 'number', 'Alternativas en fichas sin stock', 'Número de productos disponibles que se proponen. 0 para no mostrar.', 4, null, 'V1 p.93' ),
-					'retire_days'     => array( 'number', 'Días antes de redirigir un producto descatalogado', 'La ficha queda visible con alternativas y después hace un 301 a su destino. 0 para no redirigir nunca.', 180, null, 'V1 p.93' ),
-					'h_modules'       => array( 'heading', 'Módulos en categorías y fichas' ),
-					'auto_modules'    => array( 'check', 'Insertar los módulos automáticamente', 'Si maquetas con Elementor o un tema de bloques, desactívalo y usa los shortcodes.', 1, null, 'V2 p.65' ),
-					'related_cats'    => array( 'number', 'Categorías relacionadas por página', 'Primero las manuales por peso; después subcategorías y categorías hermanas. 0 para no mostrar.', 6, null, 'V2 p.63' ),
+					'stock_last'      => array( 'check', __( 'Out-of-stock products at the end of the listing', 'espx-seo' ), __( 'They are still linked but give way to what can be bought.', 'espx-seo' ), 1, null, 'V1 p.92' ),
+					'stock_notice'    => array( 'check', __( 'Announce restocking or retirement on the product page', 'espx-seo' ), '', 1, null, 'V1 p.92' ),
+					'stock_alt'       => array( 'number', __( 'Alternatives on out-of-stock product pages', 'espx-seo' ), __( 'Number of available products suggested. 0 to show none.', 'espx-seo' ), 4, null, 'V1 p.93' ),
+					'retire_days'     => array( 'number', __( 'Days before redirecting a discontinued product', 'espx-seo' ), __( 'The product page stays visible with alternatives and then sends a 301 to its destination. 0 to never redirect.', 'espx-seo' ), 180, null, 'V1 p.93' ),
+					'h_modules'       => array( 'heading', __( 'Modules on categories and product pages', 'espx-seo' ) ),
+					'auto_modules'    => array( 'check', __( 'Insert the modules automatically', 'espx-seo' ), __( 'If you use Elementor or a block theme, turn it off and use the shortcodes.', 'espx-seo' ), 1, null, 'V2 p.65' ),
+					'related_cats'    => array( 'number', __( 'Related categories per page', 'espx-seo' ), __( 'Manual ones first, by weight; then subcategories and sibling categories. 0 to show none.', 'espx-seo' ), 6, null, 'V2 p.63' ),
 					'selection'       => array(
 						'select',
-						'Bloque de selección por defecto',
-						'Se puede cambiar en cada categoría.',
+						__( 'Default selection block', 'espx-seo' ),
+						__( 'It can be changed on each category.', 'espx-seo' ),
 						'',
 						array(
-							''           => 'Ninguno',
-							'popularity' => 'Más vendidos',
-							'rating'     => 'Mejor valorados',
-							'date'       => 'Novedades',
-							'sale'       => 'En oferta',
+							''           => __( 'None', 'espx-seo' ),
+							'popularity' => __( 'Best sellers', 'espx-seo' ),
+							'rating'     => __( 'Top rated', 'espx-seo' ),
+							'date'       => __( 'New arrivals', 'espx-seo' ),
+							'sale'       => __( 'On sale', 'espx-seo' ),
 						),
 						'V2 p.65',
 					),
-					'product_summary' => array( 'check', 'Bloque «En resumen» en la ficha', 'Qué es, para quién, uso y datos clave: frases con sentido propio que un asistente puede citar.', 1, null, 'V2 p.96' ),
-					'h_feed'          => array( 'heading', 'Feed de productos' ),
-					'feed_on'         => array( 'check', 'Activar el feed para Merchant Center', 'Usa los mismos datos que la ficha y el marcado, así no se contradicen.', 0, null, 'V2 p.108' ),
-					'feed_minutes'    => array( 'number', 'Minutos de caché del feed', '', 60 ),
+					'product_summary' => array( 'check', __( '“In short” block on the product page', 'espx-seo' ), __( 'What it is, who it is for, use and key facts: self-contained sentences an assistant can quote.', 'espx-seo' ), 1, null, 'V2 p.96' ),
+					'h_feed'          => array( 'heading', __( 'Product feed', 'espx-seo' ) ),
+					'feed_on'         => array( 'check', __( 'Turn on the feed for Merchant Center', 'espx-seo' ), __( 'It uses the same data as the product page and the markup, so they don’t contradict each other.', 'espx-seo' ), 0, null, 'V2 p.108' ),
+					'feed_minutes'    => array( 'number', __( 'Feed cache minutes', 'espx-seo' ), '', 60 ),
 				),
 			),
 			'content'     => array(
-				'title'  => 'Contenido y URL',
-				'intro'  => 'Automatismos de higiene: slugs, imágenes, migas y buscador interno.',
+				'title'  => __( 'Content and URLs', 'espx-seo' ),
+				'intro'  => __( 'Automatic housekeeping: slugs, images, breadcrumbs and site search.', 'espx-seo' ),
 				'fields' => array(
-					'crumbs_home'   => array( 'text', 'Texto de inicio en las migas de pan', '', 'Inicio', null, 'V1 p.78', true ),
-					'crumbs_auto'   => array( 'check', 'Mostrar migas en entradas y páginas', 'En la tienda se respeta la miga del tema. También puedes usar [espx_breadcrumbs].', 0, null, 'V1 p.37' ),
-					'slug_clean'    => array( 'check', 'Quitar palabras vacías de los slugs nuevos', 'De, para, con, le, les, pour… Nunca toca una URL ya publicada.', 1, null, 'V1 p.57' ),
-					'slug_redirect' => array( 'check', '301 automático al cambiar una URL publicada', '', 1, null, 'V1 p.69' ),
-					'log_404'       => array( 'check', 'Registrar errores 404', '', 1, null, 'V1 p.73' ),
-					'h_images'      => array( 'heading', 'Imágenes' ),
-					'img_alt'       => array( 'check', 'Completar el texto alternativo vacío', 'Con el nombre del producto o del contenido. No sustituye a un buen alt escrito a mano.', 1, null, 'V1 p.81' ),
-					'img_rename'    => array( 'check', 'Limpiar el nombre de los archivos al subirlos', '', 1, null, 'V1 p.81' ),
-					'img_webp'      => array( 'check', 'Generar los tamaños nuevos en WebP', 'Solo afecta a las imágenes que subas a partir de ahora.', 0, null, 'V1 p.50 · V2 p.100' ),
-					'img_max'       => array( 'number', 'Ancho máximo de imagen (px)', 'WordPress reduce lo que supere este tamaño. 0 para mantener el valor de WordPress (2560).', 0, null, 'V1 p.51' ),
-					'h_search'      => array( 'heading', 'Buscador interno' ),
-					'search_log'    => array( 'check', 'Registrar búsquedas y búsquedas sin resultados', 'Sin IP ni usuario. Se descartan textos que parezcan correos o teléfonos.', 1, null, 'V1 p.38' ),
-					'synonyms'      => array( 'area', 'Sinónimos y erratas', 'Una regla por línea: lo que escriben = lo que hay en el catálogo. Ejemplo: playera = camiseta', '', null, 'V1 p.38' ),
+					'crumbs_home'   => array( 'text', __( 'Text of the first breadcrumb', 'espx-seo' ), '', Languages::site_text( /* translators: first item of the breadcrumbs */ __( 'Home', 'espx-seo' ), 'Home' ), null, 'V1 p.78', true ),
+					'crumbs_auto'   => array( 'check', __( 'Show breadcrumbs on posts and pages', 'espx-seo' ), __( 'In the store, the theme’s breadcrumbs are kept. You can also use [espx_breadcrumbs].', 'espx-seo' ), 0, null, 'V1 p.37' ),
+					'slug_clean'    => array( 'check', __( 'Remove stop words from new slugs', 'espx-seo' ), __( 'Of, for, with, de, para, le, pour… It never touches a URL that is already published.', 'espx-seo' ), 1, null, 'V1 p.57' ),
+					'slug_redirect' => array( 'check', __( 'Automatic 301 when a published URL changes', 'espx-seo' ), '', 1, null, 'V1 p.69' ),
+					'log_404'       => array( 'check', __( 'Log 404 errors', 'espx-seo' ), '', 1, null, 'V1 p.73' ),
+					'h_images'      => array( 'heading', __( 'Images', 'espx-seo' ) ),
+					'img_alt'       => array( 'check', __( 'Fill in empty alt text', 'espx-seo' ), __( 'With the name of the product or content. It is no substitute for a good handwritten alt text.', 'espx-seo' ), 1, null, 'V1 p.81' ),
+					'img_rename'    => array( 'check', __( 'Clean up file names on upload', 'espx-seo' ), '', 1, null, 'V1 p.81' ),
+					'img_webp'      => array( 'check', __( 'Generate new sizes in WebP', 'espx-seo' ), __( 'Only affects images you upload from now on.', 'espx-seo' ), 0, null, 'V1 p.50 · V2 p.100' ),
+					'img_max'       => array( 'number', __( 'Maximum image width (px)', 'espx-seo' ), __( 'WordPress scales down anything above this size. 0 to keep the WordPress value (2560).', 'espx-seo' ), 0, null, 'V1 p.51' ),
+					'h_search'      => array( 'heading', __( 'Site search', 'espx-seo' ) ),
+					'search_log'    => array( 'check', __( 'Log searches and searches with no results', 'espx-seo' ), __( 'No IP address or user. Texts that look like emails or phone numbers are discarded.', 'espx-seo' ), 1, null, 'V1 p.38' ),
+					'synonyms'      => array( 'area', __( 'Synonyms and typos', 'espx-seo' ), __( 'One rule per line: what people type = what is in the catalog. Example: jumper = sweater', 'espx-seo' ), '', null, 'V1 p.38' ),
 				),
 			),
 			'performance' => array(
-				'title'  => 'Rendimiento',
-				'intro'  => 'Recortes seguros. No sustituye a tu plugin de caché: complétalo y mide antes y después.',
+				'title'  => __( 'Performance', 'espx-seo' ),
+				'intro'  => __( 'Safe trims. They don’t replace your cache plugin: use both, and measure before and after.', 'espx-seo' ),
 				'fields' => array(
-					'perf_emojis'    => array( 'check', 'Quitar el script de emojis', '', 1, null, 'V1 p.52' ),
-					'perf_embeds'    => array( 'check', 'Quitar el script de incrustados de WordPress', '', 0, null, 'V1 p.52' ),
-					'perf_youtube'   => array( 'check', 'Vídeos de YouTube con miniatura', 'El reproductor se carga al pulsar.', 0, null, 'V1 p.53' ),
-					'perf_fragments' => array( 'check', 'Scripts de WooCommerce solo donde hacen falta', 'Los retira de páginas sin tienda. Compruébalo si tienes un minicarrito en la cabecera.', 0, null, 'V1 p.52' ),
-					'perf_fonts'     => array( 'check', 'No cargar Google Fonts externas', 'Actívalo solo si las alojas en local; si no, se usará la fuente del sistema.', 0, null, 'V1 p.53' ),
-					'perf_defer'     => array( 'area', 'Scripts que se cargan en diferido', 'Un identificador o parte de la URL por línea.', '', null, 'V2 p.101' ),
+					'perf_emojis'    => array( 'check', __( 'Remove the emoji script', 'espx-seo' ), '', 1, null, 'V1 p.52' ),
+					'perf_embeds'    => array( 'check', __( 'Remove the WordPress embed script', 'espx-seo' ), '', 0, null, 'V1 p.52' ),
+					'perf_youtube'   => array( 'check', __( 'YouTube videos with a thumbnail', 'espx-seo' ), __( 'The player loads on click.', 'espx-seo' ), 0, null, 'V1 p.53' ),
+					'perf_fragments' => array( 'check', __( 'WooCommerce scripts only where needed', 'espx-seo' ), __( 'Removes them from pages without a store. Check it if you have a mini cart in the header.', 'espx-seo' ), 0, null, 'V1 p.52' ),
+					'perf_fonts'     => array( 'check', __( 'Don’t load external Google Fonts', 'espx-seo' ), __( 'Turn it on only if you host them locally; otherwise the system font will be used.', 'espx-seo' ), 0, null, 'V1 p.53' ),
+					'perf_defer'     => array( 'area', __( 'Deferred scripts', 'espx-seo' ), __( 'One handle or part of the URL per line.', 'espx-seo' ), '', null, 'V2 p.101' ),
 					'perf_rules'     => array(
 						'rows',
-						'Scripts de terceros por página',
-						'Píxeles, chats y mapas solo donde aportan. Funciona con scripts encolados por el tema o los plugins.',
+						__( 'Third-party scripts by page', 'espx-seo' ),
+						__( 'Pixels, chats and maps only where they are useful. Works with scripts enqueued by the theme or plugins.', 'espx-seo' ),
 						array(),
 						array(
-							'match' => array( 'text', 'Identificador o parte de la URL' ),
+							'match' => array( 'text', __( 'Handle or part of the URL', 'espx-seo' ) ),
 							'where' => array(
 								'select',
-								'Cargar solo en',
+								__( 'Load only on', 'espx-seo' ),
 								array(
-									'checkout' => 'Carrito y pago',
-									'shop'     => 'Tienda y fichas',
-									'front'    => 'Portada',
-									'pages'    => 'Páginas concretas (IDs)',
-									'never'    => 'Nunca',
+									'checkout' => __( 'Cart and checkout', 'espx-seo' ),
+									'shop'     => __( 'Store and product pages', 'espx-seo' ),
+									'front'    => __( 'Home page', 'espx-seo' ),
+									'pages'    => __( 'Specific pages (IDs)', 'espx-seo' ),
+									'never'    => __( 'Never', 'espx-seo' ),
 								),
 							),
 							'ids'   => array( 'text', 'IDs' ),
 						),
 						'V1 p.53',
 					),
-					'h_db'           => array( 'heading', 'Base de datos' ),
-					'db_revisions'   => array( 'number', 'Revisiones que se conservan por contenido', '-1 mantiene el valor de WordPress.', -1, null, 'V1 p.52' ),
-					'db_weekly'      => array( 'check', 'Limpieza semanal automática', 'Transitorios caducados, spam, borradores automáticos y revisiones sobrantes. Haz copia de seguridad antes de activarla.', 0, null, 'V1 p.52' ),
-					'psi_key'        => array( 'text', 'Clave de la API de PageSpeed Insights', 'Para medir LCP, CLS e INP desde Mediciones. Es gratuita en Google Cloud.', '', null, 'V2 p.99' ),
+					'h_db'           => array( 'heading', __( 'Database', 'espx-seo' ) ),
+					'db_revisions'   => array( 'number', __( 'Revisions kept per item', 'espx-seo' ), __( '-1 keeps the WordPress value.', 'espx-seo' ), -1, null, 'V1 p.52' ),
+					'db_weekly'      => array( 'check', __( 'Automatic weekly cleanup', 'espx-seo' ), __( 'Expired transients, spam, auto-drafts and surplus revisions. Make a backup before turning it on.', 'espx-seo' ), 0, null, 'V1 p.52' ),
+					'psi_key'        => array( 'text', __( 'PageSpeed Insights API key', 'espx-seo' ), __( 'To measure LCP, CLS and INP from Measurements. It is free on Google Cloud.', 'espx-seo' ), '', null, 'V2 p.99' ),
 				),
 			),
 			'advanced'    => array(
-				'title'  => 'Avanzado',
-				'intro'  => 'Compatibilidad y datos.',
+				'title'  => __( 'Advanced', 'espx-seo' ),
+				'intro'  => __( 'Compatibility and data.', 'espx-seo' ),
 				'fields' => array(
-					'force_head'  => array( 'check', 'Emitir metas y marcado aunque haya otro plugin SEO', 'Duplica etiquetas. Úsalo solo durante una migración controlada.', 0 ),
-					'delete_data' => array( 'check', 'Borrar todos los datos al desinstalar', 'Incluye títulos, preguntas frecuentes y redirecciones.', 0 ),
+					'force_head'  => array( 'check', __( 'Output metadata and markup even if there is another SEO plugin', 'espx-seo' ), __( 'It duplicates tags. Use it only during a controlled migration.', 'espx-seo' ), 0 ),
+					'delete_data' => array( 'check', __( 'Delete all data on uninstall', 'espx-seo' ), __( 'Includes titles, FAQs and redirects.', 'espx-seo' ), 0 ),
 				),
 			),
 		);
@@ -411,96 +424,96 @@ final class Fields {
 		$product = 'product' === $context;
 		$groups  = array();
 
-		$groups['Buscadores'] = array(
-			'title'     => array( 'counted', 'Título SEO', 'Vacío: se usa la plantilla. Palabra clave al principio, 50-60 caracteres.', '', array( 'max' => 60 ), 'V1 p.75' ),
-			'desc'      => array( 'countedarea', 'Meta descripción', 'Vacía: se usa la plantilla. 120-160 caracteres, con un beneficio y una llamada a la acción.', '', array( 'max' => 160 ), 'V1 p.75' ),
-			'kw'        => array( 'text', 'Palabra clave principal', 'Una por URL. Si la repites en otra página te avisaremos de la canibalización.', '', null, 'V1 p.38' ),
-			'intent'    => array( 'select', 'Intención de búsqueda', '', '', self::intents(), 'V2 p.37' ),
-			'phase'     => array( 'select', 'Fase del cliente', '', '', self::phases(), 'V2 p.57' ),
+		$groups[ __( 'Search engines', 'espx-seo' ) ] = array(
+			'title'     => array( 'counted', __( 'SEO title', 'espx-seo' ), __( 'Empty: the template is used. Keyword at the beginning, 50-60 characters.', 'espx-seo' ), '', array( 'max' => 60 ), 'V1 p.75' ),
+			'desc'      => array( 'countedarea', __( 'Meta description', 'espx-seo' ), __( 'Empty: the template is used. 120-160 characters, with a benefit and a call to action.', 'espx-seo' ), '', array( 'max' => 160 ), 'V1 p.75' ),
+			'kw'        => array( 'text', __( 'Main keyword', 'espx-seo' ), __( 'One per URL. If you repeat it on another page we will warn you about cannibalization.', 'espx-seo' ), '', null, 'V1 p.38' ),
+			'intent'    => array( 'select', __( 'Search intent', 'espx-seo' ), '', '', self::intents(), 'V2 p.37' ),
+			'phase'     => array( 'select', __( 'Customer stage', 'espx-seo' ), '', '', self::phases(), 'V2 p.57' ),
 			'robots'    => array(
 				'select',
-				'Indexación',
+				__( 'Indexing', 'espx-seo' ),
 				'',
 				'',
 				array(
-					''        => 'Según las reglas generales',
-					'index'   => 'Indexar siempre',
-					'noindex' => 'No indexar',
+					''        => __( 'According to the general rules', 'espx-seo' ),
+					'index'   => __( 'Always index', 'espx-seo' ),
+					'noindex' => __( 'Do not index', 'espx-seo' ),
 				),
 				'V1 p.62',
 			),
-			'canonical' => array( 'url', 'URL canónica', 'Solo si este contenido es un duplicado de otra URL.', '', null, 'V2 p.92' ),
-			'og_image'  => array( 'url', 'Imagen al compartir', 'Vacía: se usa la imagen destacada.', '' ),
+			'canonical' => array( 'url', __( 'Canonical URL', 'espx-seo' ), __( 'Only if this content is a duplicate of another URL.', 'espx-seo' ), '', null, 'V2 p.92' ),
+			'og_image'  => array( 'url', __( 'Sharing image', 'espx-seo' ), __( 'Empty: the featured image is used.', 'espx-seo' ), '' ),
 		);
 
 		if ( $product ) {
-			$groups['Resumen citable']       = array(
-				'what'    => array( 'area', 'Qué es', 'Nombre, categoría y uso principal en una frase completa. Ejemplo: «X es una zapatilla de running para asfalto con drop de 8 mm».', '', null, 'V2 p.96' ),
-				'who'     => array( 'area', 'Para quién es', 'Usuario, necesidad y beneficio.', '', null, 'V2 p.97' ),
-				'bestfor' => array( 'text', 'Mejor para…', 'Aparece en las comparativas. Ejemplo: «empezar a correr».', '', null, 'V2 p.66' ),
-				'compare' => array( 'text', 'Comparar con', 'IDs o SKU separados por comas.', '', null, 'V2 p.73' ),
+			$groups[ __( 'Quotable summary', 'espx-seo' ) ]     = array(
+				'what'    => array( 'area', __( 'What it is', 'espx-seo' ), __( 'Name, category and main use in one full sentence. Example: “X is a road running shoe with an 8 mm drop”.', 'espx-seo' ), '', null, 'V2 p.96' ),
+				'who'     => array( 'area', __( 'Who it is for', 'espx-seo' ), __( 'User, need and benefit.', 'espx-seo' ), '', null, 'V2 p.97' ),
+				'bestfor' => array( 'text', __( 'Best for…', 'espx-seo' ), __( 'Appears in comparisons. Example: “starting to run”.', 'espx-seo' ), '', null, 'V2 p.66' ),
+				'compare' => array( 'text', __( 'Compare with', 'espx-seo' ), __( 'IDs or SKUs separated by commas.', 'espx-seo' ), '', null, 'V2 p.73' ),
 			);
-			$groups['Stock y ciclo de vida'] = array(
+			$groups[ __( 'Stock and life cycle', 'espx-seo' ) ] = array(
 				'life'         => array(
 					'select',
-					'Situación',
+					__( 'Status', 'espx-seo' ),
 					'',
 					'',
 					array(
-						''             => 'Normal',
-						'restock'      => 'Agotado, se repondrá',
-						'discontinued' => 'Descatalogado: mantener y ofrecer alternativas',
-						'gone'         => 'Retirado sin sustituto (410)',
+						''             => __( 'Normal', 'espx-seo' ),
+						'restock'      => __( 'Out of stock, will be restocked', 'espx-seo' ),
+						'discontinued' => __( 'Discontinued: keep and offer alternatives', 'espx-seo' ),
+						'gone'         => __( 'Removed with no replacement (410)', 'espx-seo' ),
 					),
 					'V1 p.91',
 				),
-				'restock_date' => array( 'date', 'Fecha prevista de reposición', '', '', null, 'V1 p.92' ),
-				'alternatives' => array( 'text', 'Alternativas', 'IDs o SKU. Vacío: se eligen de la misma categoría con stock.', '', null, 'V1 p.93' ),
-				'redirect_to'  => array( 'url', 'Destino de la redirección', 'Vacío: la categoría principal. Se aplica pasado el plazo general desde que lo marcas como descatalogado.', '', null, 'V1 p.93' ),
+				'restock_date' => array( 'date', __( 'Expected restock date', 'espx-seo' ), '', '', null, 'V1 p.92' ),
+				'alternatives' => array( 'text', __( 'Alternatives', 'espx-seo' ), __( 'IDs or SKUs. Empty: chosen from the same category, in stock.', 'espx-seo' ), '', null, 'V1 p.93' ),
+				'redirect_to'  => array( 'url', __( 'Redirect destination', 'espx-seo' ), __( 'Empty: the main category. Applied once the general period has passed since you mark it as discontinued.', 'espx-seo' ), '', null, 'V1 p.93' ),
 			);
-			$groups['Vídeo']                 = array(
-				'video_url'      => array( 'url', 'URL del vídeo', 'YouTube, Vimeo o archivo.', '', null, 'V1 p.81' ),
-				'video_name'     => array( 'text', 'Título del vídeo', '', '' ),
-				'video_date'     => array( 'date', 'Fecha de publicación', 'Google la exige.', '' ),
-				'video_thumb'    => array( 'url', 'Miniatura', 'Vacía: la de YouTube o la imagen del producto.', '' ),
-				'video_duration' => array( 'text', 'Duración (minutos:segundos)', '', '' ),
+			$groups[ __( 'Video', 'espx-seo' ) ]                = array(
+				'video_url'      => array( 'url', __( 'Video URL', 'espx-seo' ), __( 'YouTube, Vimeo or a file.', 'espx-seo' ), '', null, 'V1 p.81' ),
+				'video_name'     => array( 'text', __( 'Video title', 'espx-seo' ), '', '' ),
+				'video_date'     => array( 'date', __( 'Publication date', 'espx-seo' ), __( 'Google requires it.', 'espx-seo' ), '' ),
+				'video_thumb'    => array( 'url', __( 'Thumbnail', 'espx-seo' ), __( 'Empty: the YouTube one or the product image.', 'espx-seo' ), '' ),
+				'video_duration' => array( 'text', __( 'Length (minutes:seconds)', 'espx-seo' ), '', '' ),
 			);
 		}
 
 		if ( 'term' === $kind ) {
 			$modules = array(
-				'intro' => array( 'area', 'Introducción sobre el listado', 'Dos o tres frases que ayuden a elegir. Admite HTML básico.', '', null, 'V1 p.80' ),
-				'guide' => array( 'html', 'Guía bajo el listado', 'Criterios de compra, glosario, tabla de decisión. Nada de relleno.', '', null, 'V2 p.62' ),
+				'intro' => array( 'area', __( 'Introduction above the listing', 'espx-seo' ), __( 'Two or three sentences that help people choose. Basic HTML allowed.', 'espx-seo' ), '', null, 'V1 p.80' ),
+				'guide' => array( 'html', __( 'Guide below the listing', 'espx-seo' ), __( 'Buying criteria, glossary, decision table. No filler.', 'espx-seo' ), '', null, 'V2 p.62' ),
 			);
 			if ( 'product_cat' === $context ) {
 				$modules += array(
 					'selection' => array(
 						'select',
-						'Bloque de selección',
+						__( 'Selection block', 'espx-seo' ),
 						'',
 						'',
 						array(
-							''           => 'El general',
-							'none'       => 'Ninguno',
-							'popularity' => 'Más vendidos',
-							'rating'     => 'Mejor valorados',
-							'date'       => 'Novedades',
-							'sale'       => 'En oferta',
+							''           => __( 'The general one', 'espx-seo' ),
+							'none'       => __( 'None', 'espx-seo' ),
+							'popularity' => __( 'Best sellers', 'espx-seo' ),
+							'rating'     => __( 'Top rated', 'espx-seo' ),
+							'date'       => __( 'New arrivals', 'espx-seo' ),
+							'sale'       => __( 'On sale', 'espx-seo' ),
 						),
 						'V2 p.65',
 					),
-					'compare'   => array( 'text', 'Comparativa rápida', 'IDs o SKU de 2 a 4 productos.', '', null, 'V2 p.66' ),
+					'compare'   => array( 'text', __( 'Quick comparison', 'espx-seo' ), __( 'IDs or SKUs of 2 to 4 products.', 'espx-seo' ), '', null, 'V2 p.66' ),
 					'related'   => array(
 						'rows',
-						'Categorías relacionadas',
-						'Peso: 0,9 relación directa · 0,7 complemento · 0,5 afinidad · 0,3 débil.',
+						__( 'Related categories', 'espx-seo' ),
+						__( 'Weight: 0.9 direct relation · 0.7 complement · 0.5 affinity · 0.3 weak.', 'espx-seo' ),
 						array(),
 						array(
-							'term'   => array( 'term', 'Categoría' ),
-							'anchor' => array( 'text', 'Texto del enlace' ),
+							'term'   => array( 'term', __( 'Category', 'espx-seo' ) ),
+							'anchor' => array( 'text', __( 'Link text', 'espx-seo' ) ),
 							'weight' => array(
 								'select',
-								'Peso',
+								__( 'Weight', 'espx-seo' ),
 								array(
 									'0.9' => '0,9',
 									'0.7' => '0,7',
@@ -513,80 +526,80 @@ final class Fields {
 					),
 				);
 			}
-			$modules['links']               = array(
+			$modules['links']                           = array(
 				'rows',
-				'Búsquedas populares y guías',
-				'Enlaces HTML visibles a filtros estratégicos, subcategorías o artículos.',
+				__( 'Popular searches and guides', 'espx-seo' ),
+				__( 'Visible HTML links to strategic filters, subcategories or articles.', 'espx-seo' ),
 				array(),
 				array(
-					'label' => array( 'text', 'Texto del enlace' ),
+					'label' => array( 'text', __( 'Link text', 'espx-seo' ) ),
 					'url'   => array( 'url', 'URL' ),
 				),
 				'V2 p.68',
 			);
-			$groups['Módulos de la página'] = $modules;
+			$groups[ __( 'Page modules', 'espx-seo' ) ] = $modules;
 		} else {
 			$links = array(
 				'sources' => array(
 					'rows',
-					'Fuentes',
-					'Se muestran al final del contenido.',
+					__( 'Sources', 'espx-seo' ),
+					__( 'Shown at the end of the content.', 'espx-seo' ),
 					array(),
 					array(
-						'label' => array( 'text', 'Nombre' ),
+						'label' => array( 'text', __( 'Name', 'espx-seo' ) ),
 						'url'   => array( 'url', 'URL' ),
 					),
 					'V2 p.45',
 				),
 			);
 			if ( ! $product && Plugin::woo() ) {
-				$links = array( 'products' => array( 'text', 'Productos recomendados', 'IDs o SKU. Aparecen al final del artículo con precio y enlace.', '', null, 'V1 p.38' ) ) + $links;
+				$links = array( 'products' => array( 'text', __( 'Recommended products', 'espx-seo' ), __( 'IDs or SKUs. They appear at the end of the article with price and link.', 'espx-seo' ), '', null, 'V1 p.38' ) ) + $links;
 			}
 			if ( ! $product ) {
-				$groups['Enlazado y fuentes'] = $links;
+				$groups[ __( 'Links and sources', 'espx-seo' ) ] = $links;
 			}
 		}
 
-		$groups['Preguntas frecuentes'] = array(
+		$groups[ __( 'Frequently asked questions', 'espx-seo' ) ] = array(
 			'faq' => array(
 				'rows',
-				'Preguntas y respuestas',
-				'Dudas reales de clientes, con respuesta directa en la primera frase. Se muestran en la página y en el marcado.',
+				__( 'Questions and answers', 'espx-seo' ),
+				__( 'Real customer questions, with a direct answer in the first sentence. Shown on the page and in the markup.', 'espx-seo' ),
 				array(),
 				array(
-					'q' => array( 'text', 'Pregunta' ),
-					'a' => array( 'area', 'Respuesta' ),
+					'q' => array( 'text', __( 'Question', 'espx-seo' ) ),
+					'a' => array( 'area', __( 'Response', 'espx-seo' ) ),
 				),
 				'V1 p.86 · V2 p.67',
 			),
 		);
 
-		$groups['Campañas'] = array(
-			'is_campaign' => array( 'check', 'Es una página de campaña recurrente', 'Mantén la misma URL todos los años. Quedará enlazada en [espx_campaigns].', 0, null, 'V1 p.95' ),
+		$groups[ __( 'Campaigns', 'espx-seo' ) ] = array(
+			'is_campaign' => array( 'check', __( 'This is a recurring campaign page', 'espx-seo' ), __( 'Keep the same URL every year. It will be linked in [espx_campaigns].', 'espx-seo' ), 0, null, 'V1 p.95' ),
 			'campaign'    => array(
 				'rows',
-				'Título y descripción por fechas',
-				'Se repite cada año. Fuera de esas fechas vuelve el texto normal. Puedes usar %year%.',
+				__( 'Title and description by date', 'espx-seo' ),
+				__( 'Repeats every year. Outside those dates the normal text returns. You can use %year%.', 'espx-seo' ),
 				array(),
 				array(
-					'from'  => array( 'text', 'Desde (DD-MM)' ),
-					'to'    => array( 'text', 'Hasta (DD-MM)' ),
-					'title' => array( 'text', 'Título' ),
-					'desc'  => array( 'area', 'Descripción' ),
+					'from'  => array( 'text', __( 'From (DD-MM)', 'espx-seo' ) ),
+					'to'    => array( 'text', __( 'To (DD-MM)', 'espx-seo' ) ),
+					'title' => array( 'text', __( 'Title', 'espx-seo' ) ),
+					'desc'  => array( 'area', __( 'Description', 'espx-seo' ) ),
 				),
 				'V1 p.97',
 			),
 		);
 
-		if ( ! defined( 'POLYLANG_VERSION' ) && ! defined( 'ICL_SITEPRESS_VERSION' ) ) {
-			$groups['Idiomas'] = array(
+		if ( '' === Languages::plugin() ) {
+			$groups[ __( 'Languages', 'espx-seo' ) ] = array(
 				'hreflang' => array(
 					'rows',
-					'Versiones en otros idiomas',
-					'Incluye las URL de cada versión; la de esta página se añade sola. Las otras deben enlazar de vuelta.',
+					__( 'Versions in other languages', 'espx-seo' ),
+					__( 'Include the URL of each version; this page’s own is added automatically. The others must link back.', 'espx-seo' ),
 					array(),
 					array(
-						'lang' => array( 'text', 'Código (fr, fr-BE, x-default)' ),
+						'lang' => array( 'text', __( 'Code (fr, fr-BE, x-default)', 'espx-seo' ) ),
 						'url'  => array( 'url', 'URL' ),
 					),
 					'V1 p.44',
@@ -603,10 +616,10 @@ final class Fields {
 	 */
 	public static function user(): array {
 		return array(
-			'job'      => array( 'text', 'Cargo', 'Ejemplo: Consultor de comercio exterior', '' ),
-			'expert'   => array( 'text', 'Temas en los que es especialista', 'Separados por comas.', '' ),
-			'proof'    => array( 'area', 'Experiencia y credenciales', 'Años, certificaciones, proyectos. Hechos comprobables.', '' ),
-			'profiles' => array( 'area', 'Perfiles profesionales', 'Una URL por línea.', '' ),
+			'job'      => array( 'text', __( 'Position', 'espx-seo' ), __( 'Example: Foreign trade consultant', 'espx-seo' ), '' ),
+			'expert'   => array( 'text', __( 'Areas of expertise', 'espx-seo' ), __( 'Separated by commas.', 'espx-seo' ), '' ),
+			'proof'    => array( 'area', __( 'Experience and credentials', 'espx-seo' ), __( 'Years, certifications, projects. Verifiable facts.', 'espx-seo' ), '' ),
+			'profiles' => array( 'area', __( 'Professional profiles', 'espx-seo' ), __( 'One URL per line.', 'espx-seo' ), '' ),
 		);
 	}
 
@@ -618,11 +631,11 @@ final class Fields {
 	public static function intents(): array {
 		return array(
 			''        => '—',
-			'know'    => 'Saber (informativa)',
-			'compare' => 'Investigación comercial',
-			'do'      => 'Comprar o hacer',
-			'visit'   => 'Ir en persona',
-			'go'      => 'Ir a un sitio web',
+			'know'    => __( 'Know (informational)', 'espx-seo' ),
+			'compare' => __( 'Commercial research', 'espx-seo' ),
+			'do'      => __( 'Buy or do', 'espx-seo' ),
+			'visit'   => __( 'Visit in person', 'espx-seo' ),
+			'go'      => __( 'Go to a website', 'espx-seo' ),
 		);
 	}
 
@@ -634,10 +647,10 @@ final class Fields {
 	public static function phases(): array {
 		return array(
 			''     => '—',
-			'tofu' => 'Descubrimiento (TOFU)',
-			'mofu' => 'Consideración (MOFU)',
-			'bofu' => 'Decisión (BOFU)',
-			'post' => 'Fidelización',
+			'tofu' => __( 'Awareness (TOFU)', 'espx-seo' ),
+			'mofu' => __( 'Consideration (MOFU)', 'espx-seo' ),
+			'bofu' => __( 'Decision (BOFU)', 'espx-seo' ),
+			'post' => __( 'Loyalty', 'espx-seo' ),
 		);
 	}
 
@@ -668,7 +681,7 @@ final class Fields {
 			$bare  = preg_replace( '/^www\./', '', $first );
 			$value = preg_replace( '/^www\./', '', $host ) === $bare
 				? wp_parse_url( home_url(), PHP_URL_SCHEME ) . '://' . ltrim( $value, '/' )
-				: home_url( '/' . ltrim( $value, '/' ) );
+				: Languages::home( $value );
 		}
 		$url = esc_url_raw( $value, array( 'http', 'https' ) );
 		return '' === Support::path( $url ) ? '' : $url;

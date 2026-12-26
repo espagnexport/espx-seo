@@ -85,7 +85,7 @@ final class Sitemap {
 	public static function posts( array $args, string $post_type ): array {
 		$meta = self::indexable();
 		if ( 'page' === $post_type ) {
-			$args['post__not_in'] = array_merge( (array) ( $args['post__not_in'] ?? array() ), array_map( 'intval', (array) Options::get( 'noindex_pages' ) ) );
+			$args['post__not_in'] = array_merge( (array) ( $args['post__not_in'] ?? array() ), Options::noindex_pages() );
 		}
 		if ( 'product' === $post_type && Plugin::woo() ) {
 			$hidden = wc_get_product_visibility_term_ids()['exclude-from-catalog'] ?? 0;

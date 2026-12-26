@@ -51,14 +51,14 @@ final class Meta {
 			$desc  = $facet['desc'] ? $facet['desc'] : Support::cut( Support::plain( $facet['intro'] ), 155 );
 		} elseif ( is_search() ) {
 			/* translators: %s: texto buscado */
-			$title = sprintf( __( 'Resultados para «%s»', 'espx-seo' ), get_search_query( false ) ) . ' ' . Options::get( 'sep' ) . ' ' . get_bloginfo( 'name' );
+			$title = sprintf( __( 'Results for “%s”', 'espx-seo' ), get_search_query( false ) ) . ' ' . Options::get( 'sep' ) . ' ' . get_bloginfo( 'name' );
 		} elseif ( ! is_404() ) {
 			list( $title, $desc ) = self::for_object( Support::current(), is_front_page() );
 		}
 
 		if ( '' !== $title && ! is_404() && Support::page_number() > 1 ) {
 			/* translators: %d: número de página */
-			$title .= ' ' . Options::get( 'sep' ) . ' ' . sprintf( __( 'Página %d', 'espx-seo' ), Support::page_number() );
+			$title .= ' ' . Options::get( 'sep' ) . ' ' . sprintf( __( 'Page %d', 'espx-seo' ), Support::page_number() );
 			$desc   = '';
 		}
 		self::$memo = array(
@@ -169,7 +169,7 @@ final class Meta {
 				return 'noindex' === $choice ? 'manual' : '';
 			}
 		}
-		if ( 'post' === $kind && in_array( $id, array_map( 'intval', (array) Options::get( 'noindex_pages' ) ), true ) ) {
+		if ( 'post' === $kind && in_array( $id, Options::noindex_pages(), true ) ) {
 			return 'page';
 		}
 		if ( 'term' === $kind ) {

@@ -7,6 +7,7 @@
 
 namespace Espx\SEO\Modules;
 
+use Espx\SEO\Languages;
 use Espx\SEO\Options;
 use Espx\SEO\Support;
 
@@ -155,7 +156,7 @@ final class Facets {
 				}
 				$row['path']   = $path;
 				$row['active'] = $active;
-				$row['url']    = home_url( user_trailingslashit( $path ) ) . '?' . str_replace( '%2C', ',', http_build_query( $active ) );
+				$row['url']    = Languages::home( user_trailingslashit( $path ) ) . '?' . str_replace( '%2C', ',', http_build_query( $active ) );
 				$rules[]       = $row;
 			}
 		}

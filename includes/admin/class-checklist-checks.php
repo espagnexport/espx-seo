@@ -105,15 +105,14 @@ final class Checklist_Checks {
 	}
 
 	/**
-	 * Cantidad con su nombre en singular o plural.
+	 * Completa una frase traducida con cantidades en el formato del idioma.
 	 *
-	 * @param int    $n    Cantidad.
-	 * @param string $one  Nombre en singular.
-	 * @param string $many Nombre en plural.
+	 * @param string $text       Frase con marcas.
+	 * @param int    ...$numbers Cantidades.
 	 * @return string
 	 */
-	private static function n( int $n, string $one, string $many ): string {
-		return number_format_i18n( $n ) . ' ' . ( 1 === $n ? $one : $many );
+	private static function fmt( string $text, int ...$numbers ): string {
+		return vsprintf( $text, array_map( 'number_format_i18n', $numbers ) );
 	}
 
 	/* ---------- Datos del análisis de contenido ---------- */
@@ -133,7 +132,7 @@ final class Checklist_Checks {
 	 * @return array
 	 */
 	private static function no_scan(): array {
-		return self::wait( 'Falta el dato: analiza antes el contenido en Auditoría.' );
+		return self::wait( __( 'No data yet: analyze the content in Audit first.', 'espx-seo' ) );
 	}
 
 	/**
@@ -190,12 +189,12 @@ final class Checklist_Checks {
 			return self::no_scan();
 		}
 		if ( 0 === $total ) {
-			return self::review( 'Todavía no hay contenidos de este tipo.' );
+			return self::review( __( 'There is no content of this type yet.', 'espx-seo' ) );
 		}
 		if ( 0 === $bad ) {
 			return self::ok( $good );
 		}
-		$text = number_format_i18n( $bad ) . ' de ' . number_format_i18n( $total ) . ' ' . $text;
+		$text = self::fmt( $text, $bad, $total );
 		return $bad / $total >= $limit ? self::fail( $text ) : self::review( $text );
 	}
 
@@ -327,7 +326,7 @@ final class Checklist_Checks {
 		if ( ! $page || ! is_array( $fact ) || $fact[0] !== $page['url'] || (int) $fact[1] < 400 ) {
 			return '';
 		}
-		return '«' . $page['title'] . '» responde con un error ' . (int) $fact[1] . '.';
+		return sprintf( /* translators: 1: page title, 2: HTTP status code */ __( '“%1$s” responds with an error %2$d.', 'espx-seo' ), $page['title'], (int) $fact[1] );
 	}
 
 	/**
@@ -393,8 +392,8 @@ final class Checklist_Checks {
 		}
 		$markup = array();
 		foreach ( Audit::inspect_html( $r['body'], $url ) as $check ) {
-			if ( 'error' === $check['status'] ) {
-				$markup[] = $check['title'] . ': ' . $check['detail'];
+			if ( 'error' === $check['status'] && '' !== $check['id'] ) {
+				$markup[] = array( $check['id'], $check['args'] ); // Sin texto: se redacta al mostrarlo, en el idioma de quien lo lee.
 			}
 		}
 		$external = array();
@@ -455,11 +454,11 @@ final class Checklist_Checks {
 	private static function page( string $key, ?array &$answer ): array {
 		$fact = ( (array) get_option( self::FACTS, array() ) )[ $key ] ?? null;
 		if ( ! is_array( $fact ) ) {
-			$answer = self::wait( 'Falta el dato: pulsa «Comprobar la web».' );
+			$answer = self::wait( __( 'No data yet: press “Check the website”.', 'espx-seo' ) );
 			return array();
 		}
 		if ( 200 !== (int) ( $fact['code'] ?? 0 ) ) {
-			$answer = self::review( 'No se pudo descargar ' . wp_make_link_relative( (string) $fact['url'] ) . ( $fact['error'] ? ': ' . $fact['error'] : ' (código ' . (int) $fact['code'] . ').' ) );
+			$answer = self::review( sprintf( /* translators: 1: page path, 2: error or HTTP status code */ __( 'Could not download %1$s: %2$s', 'espx-seo' ), wp_make_link_relative( (string) $fact['url'] ), $fact['error'] ? $fact['error'] : (int) $fact['code'] ) );
 			return array();
 		}
 		return $fact;
@@ -494,10 +493,10 @@ final class Checklist_Checks {
 		$c   = self::counts();
 		$dup = self::issue( 'kw_dup' );
 		if ( $dup ) {
-			return self::fail( self::n( $dup, 'URL comparte', 'URL comparten' ) . ' palabra clave con otra: compiten entre sí.' );
+			return self::fail( self::fmt( /* translators: %s: number of items */ _n( '%s URL shares a keyword with another: they compete with each other.', '%s URLs share a keyword with another: they compete with each other.', $dup, 'espx-seo' ), $dup ) );
 		}
-		$text = number_format_i18n( $c['kw'] ) . ' de ' . number_format_i18n( $c['all'] ) . ' URL tienen palabra clave.';
-		return 0 === $c['kw'] ? self::fail( 'Ninguna URL tiene palabra clave asignada.' ) : ( $c['kw'] < $c['all'] / 2 ? self::review( $text ) : self::ok( $text ) );
+		$text = self::fmt( /* translators: 1: number of URLs, 2: total URLs */ __( '%1$s of %2$s URLs have a keyword.', 'espx-seo' ), $c['kw'], $c['all'] );
+		return 0 === $c['kw'] ? self::fail( __( 'No URL has a keyword assigned.', 'espx-seo' ) ) : ( $c['kw'] < $c['all'] / 2 ? self::review( $text ) : self::ok( $text ) );
 	}
 
 	/**
@@ -511,10 +510,10 @@ final class Checklist_Checks {
 			return $no;
 		}
 		if ( ! $fact['nav'] ) {
-			return self::review( 'No se reconoce ningún menú de navegación en la portada.' );
+			return self::review( __( 'No navigation menu was recognized on the home page.', 'espx-seo' ) );
 		}
 		$vague = array_intersect( array_map( static fn( $t ) => remove_accents( mb_strtolower( $t ) ), $fact['nav'] ), array( 'productos', 'catalogo', 'products', 'produits', 'catalogue', 'uncategorized', 'sin categorizar', 'sin categoria', 'sample page', 'pagina de ejemplo' ) );
-		return $vague ? self::review( 'Hay nombres poco descriptivos en el menú: ' . implode( ', ', $vague ) . '.' ) : self::review( 'El menú tiene ' . self::n( count( $fact['nav'] ), 'enlace', 'enlaces' ) . ': ' . Support::cut( implode( ', ', $fact['nav'] ), 140 ) . ' ¿Los llamaría así tu cliente?' );
+		return $vague ? self::review( sprintf( /* translators: %s: list of menu items */ __( 'Some menu names are not very descriptive: %s.', 'espx-seo' ), implode( ', ', $vague ) ) ) : self::review( sprintf( /* translators: 1: number of links, 2: list of menu items */ _n( 'The menu has %1$s link: %2$s Is that what your customer would call it?', 'The menu has %1$s links: %2$s Is that what your customer would call them?', count( $fact['nav'] ), 'espx-seo' ), number_format_i18n( count( $fact['nav'] ) ), Support::cut( implode( ', ', $fact['nav'] ), 140 ) ) );
 	}
 
 	/**
@@ -524,7 +523,7 @@ final class Checklist_Checks {
 	 */
 	private static function c_orphans(): array {
 		$total = ( self::counts()['type']['page'] ?? 0 ) + ( self::counts()['type']['post'] ?? 0 );
-		return self::ratio( self::issue( 'orphan' ), $total, 'Todas las páginas y entradas reciben enlaces internos.', 'páginas y entradas no reciben enlaces desde contenidos ni menús.' );
+		return self::ratio( self::issue( 'orphan' ), $total, __( 'All pages and posts receive internal links.', 'espx-seo' ), /* translators: 1: number of affected items, 2: total items */ __( '%1$s of %2$s pages and posts receive no links from content or menus.', 'espx-seo' ) );
 	}
 
 	/**
@@ -533,7 +532,7 @@ final class Checklist_Checks {
 	 * @return array
 	 */
 	private static function c_anchors(): array {
-		return self::ratio( self::issue( 'anchor' ), self::counts()['all'], 'No hay enlaces con texto genérico.', 'contenidos tienen enlaces como «haz clic aquí» o «ver más».', 0.2 );
+		return self::ratio( self::issue( 'anchor' ), self::counts()['all'], __( 'There are no links with generic text.', 'espx-seo' ), /* translators: 1: number of affected items, 2: total items */ __( '%1$s of %2$s items have links such as “click here” or “see more”.', 'espx-seo' ), 0.2 );
 	}
 
 	/**
@@ -544,14 +543,14 @@ final class Checklist_Checks {
 	private static function c_facets(): array {
 		$rules = Facets::rules();
 		if ( ! $rules ) {
-			return self::review( 'No has declarado ninguna. Ahora mismo ningún filtro se indexa: correcto si ya lo has valorado.' );
+			return self::review( __( 'You haven’t declared any. Right now no filter is indexed: that is fine if you have already considered it.', 'espx-seo' ) );
 		}
 		$poor = array_filter( $rules, static fn( $r ) => ! $r['title'] || ! $r['desc'] || ! $r['intro'] );
 		if ( $poor ) {
-			return self::fail( self::n( count( $poor ), 'faceta no tiene', 'facetas no tienen' ) . ' título, descripción o texto propio.' );
+			return self::fail( self::fmt( /* translators: %s: number of items */ _n( '%s facet has no title, description or text of its own.', '%s facets have no title, description or text of their own.', count( $poor ), 'espx-seo' ), count( $poor ) ) );
 		}
 		$low = count( $rules ) - count( Facets::live() );
-		return $low ? self::review( self::n( $low, 'faceta tiene', 'facetas tienen' ) . ' menos productos que el mínimo.' ) : self::ok( self::n( count( $rules ), 'faceta completa', 'facetas completas' ) . ' y con productos.' );
+		return $low ? self::review( self::fmt( /* translators: %s: number of items */ _n( '%s facet has fewer products than the minimum.', '%s facets have fewer products than the minimum.', $low, 'espx-seo' ), $low ) ) : self::ok( self::fmt( /* translators: %s: number of items */ _n( '%s facet complete and with products.', '%s facets complete and with products.', count( $rules ), 'espx-seo' ), count( $rules ) ) );
 	}
 
 	/**
@@ -576,9 +575,9 @@ final class Checklist_Checks {
 			}
 		}
 		if ( ! $all ) {
-			return self::ok( 'No hay etiquetas.' );
+			return self::ok( __( 'There are no tags.', 'espx-seo' ) );
 		}
-		return $thin ? self::review( number_format_i18n( $thin ) . ' de ' . number_format_i18n( $all ) . ' etiquetas tienen un contenido o ninguno.' ) : self::ok( 'Todas las etiquetas agrupan varios contenidos.' );
+		return $thin ? self::review( self::fmt( /* translators: 1: number of tags, 2: total tags */ __( '%1$s of %2$s tags have one item or none.', 'espx-seo' ), $thin, $all ) ) : self::ok( __( 'Every tag groups several items.', 'espx-seo' ) );
 	}
 
 	/**
@@ -589,10 +588,10 @@ final class Checklist_Checks {
 	private static function c_audit(): array {
 		$time = (int) ( ( (array) get_option( 'espx_seo_audit', array() ) )['finished'] ?? 0 );
 		if ( ! $time ) {
-			return self::fail( 'Todavía no se ha analizado el contenido.' );
+			return self::fail( __( 'The content has not been analyzed yet.', 'espx-seo' ) );
 		}
-		$text = 'Último análisis: ' . wp_date( get_option( 'date_format' ), $time ) . '.';
-		return $time < time() - 45 * DAY_IN_SECONDS ? self::review( $text . ' Repítelo.' ) : self::ok( $text );
+		$text = sprintf( /* translators: %s: date */ __( 'Last analysis: %s.', 'espx-seo' ), wp_date( get_option( 'date_format' ), $time ) );
+		return $time < time() - 45 * DAY_IN_SECONDS ? self::review( $text . ' ' . __( 'Run it again.', 'espx-seo' ) ) : self::ok( $text );
 	}
 
 	/**
@@ -609,7 +608,7 @@ final class Checklist_Checks {
 				)
 			)
 		);
-		return 2 === count( $have ) ? self::ok( 'La web lleva los códigos de Google y Bing.' ) : self::review( ( $have ? 'Solo está el código de ' . $have[0] . '.' : 'No hay códigos de verificación en la web.' ) . ' Si verificaste por DNS o por archivo, márcala como hecha.' );
+		return 2 === count( $have ) ? self::ok( __( 'The website has the Google and Bing codes.', 'espx-seo' ) ) : self::review( ( $have ? sprintf( /* translators: %s: search engine */ __( 'Only the %s code is present.', 'espx-seo' ), $have[0] ) : __( 'There are no verification codes on the website.', 'espx-seo' ) ) . ' ' . __( 'If you verified by DNS or file, mark it as done.', 'espx-seo' ) );
 	}
 
 	/**
@@ -619,17 +618,17 @@ final class Checklist_Checks {
 	 */
 	private static function c_robots(): array {
 		if ( ! get_option( 'blog_public' ) ) {
-			return self::fail( 'WordPress pide a los buscadores que no indexen el sitio (Ajustes → Lectura).' );
+			return self::fail( __( 'WordPress is asking search engines not to index the site (Settings → Reading).', 'espx-seo' ) );
 		}
 		foreach ( Audit::site_checks() as $check ) {
-			if ( 'Señales de rastreo e indexación' === $check['title'] && 'ok' !== $check['status'] ) {
+			if ( 'crawl_signals' === ( $check['id'] ?? '' ) && 'ok' !== $check['status'] ) {
 				return self::fail( $check['detail'] );
 			}
 		}
 		if ( Robots::physical() ) {
-			return self::review( 'Hay un robots.txt físico que anula los ajustes del plugin: revísalo a mano.' );
+			return self::review( __( 'A physical robots.txt overrides the plugin settings: check it by hand.', 'espx-seo' ) );
 		}
-		return Options::on( 'bots_search' ) ? self::ok( 'Sin bloqueos contradictorios y con acceso para los bots de búsqueda con IA.' ) : self::review( 'Los bots de búsqueda con IA están bloqueados: no podrán citarte.' );
+		return Options::on( 'bots_search' ) ? self::ok( __( 'No contradictory blocks, and AI search bots have access.', 'espx-seo' ) ) : self::review( __( 'AI search bots are blocked: they won’t be able to cite you.', 'espx-seo' ) );
 	}
 
 	/**
@@ -638,7 +637,7 @@ final class Checklist_Checks {
 	 * @return array
 	 */
 	private static function c_legal(): array {
-		return array_filter( (array) Options::get( 'noindex_pages' ) ) ? self::ok( 'Hay páginas legales fuera del índice.' ) : self::fail( 'Ninguna página lleva noindex.' );
+		return array_filter( (array) Options::get( 'noindex_pages' ) ) ? self::ok( __( 'There are legal pages out of the index.', 'espx-seo' ) ) : self::fail( __( 'No page carries noindex.', 'espx-seo' ) );
 	}
 
 	/**
@@ -649,29 +648,29 @@ final class Checklist_Checks {
 	private static function c_domain(): array {
 		$fact = ( (array) get_option( self::FACTS, array() ) )['domain'] ?? null;
 		if ( 'https' !== wp_parse_url( home_url(), PHP_URL_SCHEME ) && 'local' !== wp_get_environment_type() ) {
-			return self::fail( 'La dirección del sitio usa http://.' );
+			return self::fail( __( 'The site address uses http://.', 'espx-seo' ) );
 		}
 		if ( ! is_array( $fact ) ) {
-			return self::wait( 'Falta el dato: pulsa «Comprobar la web».' );
+			return self::wait( __( 'No data yet: press “Check the website”.', 'espx-seo' ) );
 		}
 		if ( ! empty( $fact['skip'] ) ) {
-			return self::review( 'No se puede comprobar en un entorno local.' );
+			return self::review( __( 'It can’t be checked in a local environment.', 'espx-seo' ) );
 		}
 		$bad   = array();
 		$maybe = array();
 		$path  = home_url( '/' );
 		foreach ( $fact['tests'] as $url => $r ) {
 			if ( 0 === $r[0] || $r[0] >= 400 ) {
-				$maybe[] = $url . ' no responde bien';
+				$maybe[] = sprintf( /* translators: %s: URL */ __( '%s does not respond properly', 'espx-seo' ), $url );
 			} elseif ( $r[0] < 300 ) {
-				$bad[] = $url . ' muestra la web sin redirigir';
+				$bad[] = sprintf( /* translators: %s: URL */ __( '%s shows the website without redirecting', 'espx-seo' ), $url );
 			} elseif ( in_array( $r[0], array( 302, 303, 307 ), true ) ) {
-				$bad[] = $url . ' redirige con un código temporal (' . $r[0] . ')';
+				$bad[] = sprintf( /* translators: 1: URL, 2: HTTP status code */ __( '%1$s redirects with a temporary code (%2$d)', 'espx-seo' ), $url, $r[0] );
 			} elseif ( untrailingslashit( $r[1] ) !== untrailingslashit( $path ) ) {
-				$maybe[] = $url . ' llega en más de un salto';
+				$maybe[] = sprintf( /* translators: %s: URL */ __( '%s takes more than one hop', 'espx-seo' ), $url );
 			}
 		}
-		return $bad ? self::fail( implode( '; ', $bad ) . '.' ) : ( $maybe ? self::review( implode( '; ', $maybe ) . '.' ) : self::ok( 'Todas las variantes llevan a ' . $path . ' en un salto permanente.' ) );
+		return $bad ? self::fail( implode( '; ', $bad ) . '.' ) : ( $maybe ? self::review( implode( '; ', $maybe ) . '.' ) : self::ok( sprintf( /* translators: %s: URL */ __( 'All variants lead to %s in a single permanent hop.', 'espx-seo' ), $path ) ) );
 	}
 
 	/**
@@ -681,14 +680,14 @@ final class Checklist_Checks {
 	 */
 	private static function c_slugs(): array {
 		if ( '' === get_option( 'permalink_structure' ) ) {
-			return self::fail( 'Las URL usan ?p=123.' );
+			return self::fail( __( 'URLs use ?p=123.', 'espx-seo' ) );
 		}
 		if ( ! self::scanned() ) {
 			return self::no_scan();
 		}
 		$n = self::issue( 'slug_chars' );
 		$l = self::issue( 'slug_long' );
-		return $n || $l ? self::review( self::n( $n, 'URL con guiones bajos o caracteres raros', 'URL con guiones bajos o caracteres raros' ) . ' y ' . self::n( $l, 'demasiado larga', 'demasiado largas' ) . '.' ) : self::ok( 'Las URL son cortas y legibles.' );
+		return $n || $l ? self::review( self::fmt( /* translators: 1: number of URLs with odd characters, 2: number of long URLs */ __( 'URLs with underscores or odd characters: %1$s. Too long: %2$s.', 'espx-seo' ), $n, $l ) ) : self::ok( __( 'URLs are short and readable.', 'espx-seo' ) );
 	}
 
 	/**
@@ -699,7 +698,7 @@ final class Checklist_Checks {
 	private static function c_notfound(): array {
 		global $wpdb;
 		if ( ! Options::on( 'log_404' ) ) {
-			return self::review( 'El registro de errores 404 está desactivado.' );
+			return self::review( __( 'The 404 error log is turned off.', 'espx-seo' ) );
 		}
 		$table = Support::table( 'notfound' );
 		$n     = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE hits > 1', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- No hay función de WordPress para esta consulta.
@@ -708,9 +707,9 @@ final class Checklist_Checks {
 			$home += '/' === Support::path( $target ) ? 1 : 0;
 		}
 		if ( $home ) {
-			return self::fail( self::n( $home, 'redirección lleva', 'redirecciones llevan' ) . ' a la portada.' );
+			return self::fail( self::fmt( /* translators: %s: number of items */ _n( '%s redirect leads to the home page.', '%s redirects lead to the home page.', $home, 'espx-seo' ), $home ) );
 		}
-		return $n ? self::review( self::n( $n, 'URL rota ha recibido', 'URL rotas han recibido' ) . ' más de una visita.' ) : self::ok( 'No hay errores 404 repetidos.' );
+		return $n ? self::review( self::fmt( /* translators: %s: number of items */ _n( '%s broken URL has had more than one visit.', '%s broken URLs have had more than one visit.', $n, 'espx-seo' ), $n ) ) : self::ok( __( 'There are no repeated 404 errors.', 'espx-seo' ) );
 	}
 
 	/**
@@ -724,25 +723,25 @@ final class Checklist_Checks {
 			if ( $no ) {
 				return $no;
 			}
-			return $fact['words'] < 80 ? self::fail( 'La portada solo tiene ' . $fact['words'] . ' palabras sin ejecutar scripts.' ) : self::ok( 'El texto de la portada está en el HTML inicial.' );
+			return $fact['words'] < 80 ? self::fail( self::fmt( /* translators: %s: number of words */ __( 'The home page has only %s words without running scripts.', 'espx-seo' ), $fact['words'] ) ) : self::ok( __( 'The home page text is in the initial HTML.', 'espx-seo' ) );
 		}
 		$fact = self::page( 'product', $no );
 		if ( $no ) {
 			return $no;
 		}
 		if ( ! isset( $fact['has_name'] ) ) {
-			return self::review( 'No se ha podido leer el producto de muestra.' );
+			return self::review( __( 'The sample product could not be read.', 'espx-seo' ) );
 		}
 		$lost = array_keys(
 			array_filter(
 				array(
-					'el nombre'      => ! $fact['has_name'],
-					'el precio'      => ! $fact['has_price'],
-					'la descripción' => ! $fact['has_text'],
+					__( 'name', 'espx-seo' )        => ! $fact['has_name'],
+					__( 'price', 'espx-seo' )       => ! $fact['has_price'],
+					__( 'description', 'espx-seo' ) => ! $fact['has_text'],
 				)
 			)
 		);
-		return $lost ? self::fail( 'En la ficha de muestra no aparece ' . implode( ' ni ', $lost ) . ' en el HTML inicial.' ) : self::ok( 'Nombre, precio y descripción están en el HTML inicial de la ficha de muestra.' );
+		return $lost ? self::fail( sprintf( /* translators: %s: list of missing data */ __( 'Missing from the initial HTML of the sample product page: %s.', 'espx-seo' ), implode( ', ', $lost ) ) ) : self::ok( __( 'Name, price and description are in the initial HTML of the sample product page.', 'espx-seo' ) );
 	}
 
 	/**
@@ -758,17 +757,15 @@ final class Checklist_Checks {
 			$fact = self::page( $key, $no );
 			if ( ! $no ) {
 				++$seen;
-				foreach ( $fact['markup'] as $text ) {
-					if ( preg_match( '/^(Datos estructurados|Tipos de marcado|Precio coherente|Canonical)/', $text ) ) {
-						$bad[] = wp_make_link_relative( $fact['url'] ) . ' → ' . $text;
-					}
+				foreach ( array_filter( $fact['markup'], 'is_array' ) as $problem ) {
+					$bad[] = wp_make_link_relative( $fact['url'] ) . ' → ' . Audit::problem( ...$problem );
 				}
 			}
 		}
 		if ( ! $seen ) {
-			return self::wait( 'Falta el dato: pulsa «Comprobar la web».' );
+			return self::wait( __( 'No data yet: press “Check the website”.', 'espx-seo' ) );
 		}
-		return $bad ? self::fail( implode( ' ', array_slice( $bad, 0, 3 ) ) ) : self::ok( 'Sin errores en ' . self::n( $seen, 'página de muestra', 'páginas de muestra' ) . '. Falta la validación en Google.' );
+		return $bad ? self::fail( implode( ' ', array_slice( $bad, 0, 3 ) ) ) : self::ok( self::fmt( /* translators: %s: number of items */ _n( 'No errors on %s sample page. Google validation is still needed.', 'No errors on %s sample pages. Google validation is still needed.', $seen, 'espx-seo' ), $seen ) );
 	}
 
 	/**
@@ -779,10 +776,10 @@ final class Checklist_Checks {
 	private static function c_languages(): array {
 		$by = Hreflang::handled();
 		if ( $by ) {
-			return self::review( $by . ' gestiona las etiquetas. Falta comprobar que las equivalencias son correctas.' );
+			return self::review( sprintf( /* translators: %s: multilingual plugin */ __( '%s manages the tags. You still need to check that the pages match correctly.', 'espx-seo' ), $by ) );
 		}
 		$n = self::meta_count( 'hreflang' ) + self::meta_count( 'hreflang', 'term' );
-		return $n ? self::review( self::n( $n, 'contenido indica', 'contenidos indican' ) . ' versiones en otros idiomas. Comprueba que enlazan de vuelta.' ) : self::review( 'No se detectan versiones en otros idiomas.' );
+		return $n ? self::review( self::fmt( /* translators: %s: number of items */ _n( '%s item lists versions in other languages. Check that they link back.', '%s items list versions in other languages. Check that they link back.', $n, 'espx-seo' ), $n ) ) : self::review( __( 'No versions in other languages were detected.', 'espx-seo' ) );
 	}
 
 	/**
@@ -792,14 +789,14 @@ final class Checklist_Checks {
 	 */
 	private static function c_hosting(): array {
 		if ( version_compare( PHP_VERSION, '8.2', '<' ) ) {
-			return self::fail( 'PHP ' . PHP_VERSION . ' es antiguo.' );
+			return self::fail( sprintf( /* translators: %s: PHP version */ __( 'PHP %s is outdated.', 'espx-seo' ), PHP_VERSION ) );
 		}
 		$fact = self::page( 'home', $no );
 		if ( $no ) {
 			return $no;
 		}
-		$text = 'PHP ' . PHP_VERSION . '; la portada se generó en ' . number_format_i18n( $fact['time'], 2 ) . ' s, medida desde el propio servidor.';
-		return $fact['time'] > 1 ? self::review( $text . ' Es lento.' ) : self::ok( $text );
+		$text = sprintf( /* translators: 1: PHP version, 2: seconds */ __( 'PHP %1$s; the home page was generated in %2$s s, measured from the server itself.', 'espx-seo' ), PHP_VERSION, number_format_i18n( $fact['time'], 2 ) );
+		return $fact['time'] > 1 ? self::review( $text . ' ' . __( 'It is slow.', 'espx-seo' ) ) : self::ok( $text );
 	}
 
 	/**
@@ -810,7 +807,7 @@ final class Checklist_Checks {
 	private static function c_vitals(): array {
 		$rows = (array) get_option( 'espx_seo_vitals', array() );
 		if ( ! $rows ) {
-			return self::fail( 'Todavía no hay ninguna medición.' );
+			return self::fail( __( 'There are no measurements yet.', 'espx-seo' ) );
 		}
 		$last = array();
 		foreach ( $rows as $row ) {
@@ -832,9 +829,9 @@ final class Checklist_Checks {
 			}
 		}
 		if ( $bad ) {
-			return self::fail( 'Fuera de objetivo: ' . implode( '; ', array_slice( $bad, 0, 4 ) ) . '.' );
+			return self::fail( sprintf( /* translators: %s: list of pages and metrics */ __( 'Off target: %s.', 'espx-seo' ), implode( '; ', array_slice( $bad, 0, 4 ) ) ) );
 		}
-		return max( array_column( $rows, 'time' ) ) < time() - 60 * DAY_IN_SECONDS ? self::review( 'La última medición tiene más de dos meses.' ) : self::ok( 'Las últimas mediciones están dentro de los objetivos.' );
+		return max( array_column( $rows, 'time' ) ) < time() - 60 * DAY_IN_SECONDS ? self::review( __( 'The last measurement is more than two months old.', 'espx-seo' ) ) : self::ok( __( 'The latest measurements are within the targets.', 'espx-seo' ) );
 	}
 
 	/**
@@ -860,10 +857,10 @@ final class Checklist_Checks {
 			}
 		}
 		if ( ! $seen ) {
-			return self::review( 'No hay imágenes que medir.' );
+			return self::review( __( 'There are no images to measure.', 'espx-seo' ) );
 		}
-		$text = number_format_i18n( $heavy ) . ' de las últimas ' . number_format_i18n( $seen ) . ' imágenes pesan más de 400 KB.';
-		return ! $heavy ? self::ok( 'Ninguna de las últimas ' . number_format_i18n( $seen ) . ' imágenes pasa de 400 KB.' ) : ( $heavy > $seen / 4 ? self::fail( $text ) : self::review( $text ) );
+		$text = self::fmt( /* translators: 1: number of heavy images, 2: images checked */ __( '%1$s of the last %2$s images are over 400 KB.', 'espx-seo' ), $heavy, $seen );
+		return ! $heavy ? self::ok( self::fmt( /* translators: %s: images checked */ __( 'None of the last %s images is over 400 KB.', 'espx-seo' ), $seen ) ) : ( $heavy > $seen / 4 ? self::fail( $text ) : self::review( $text ) );
 	}
 
 	/**
@@ -878,10 +875,10 @@ final class Checklist_Checks {
 		}
 		$fonts = array_filter( $fact['hosts'], static fn( $h ) => str_contains( $h, 'fonts.g' ) );
 		if ( $fonts ) {
-			return self::fail( 'La portada carga Google Fonts desde los servidores de Google.' );
+			return self::fail( __( 'The home page loads Google Fonts from Google’s servers.', 'espx-seo' ) );
 		}
 		$n = count( $fact['hosts'] );
-		return $n ? ( $n > 5 ? self::fail( 'La portada carga recursos de ' . $n . ' servidores ajenos: ' . implode( ', ', array_slice( $fact['hosts'], 0, 6 ) ) . '.' ) : self::review( 'La portada carga recursos de ' . implode( ', ', $fact['hosts'] ) . '. Confirma que hacen falta.' ) ) : self::ok( 'La portada no carga recursos de terceros en el HTML inicial.' );
+		return $n ? ( $n > 5 ? self::fail( sprintf( /* translators: 1: number of hosts, 2: list of hosts */ __( 'The home page loads resources from %1$d external servers: %2$s.', 'espx-seo' ), $n, implode( ', ', array_slice( $fact['hosts'], 0, 6 ) ) ) ) : self::review( sprintf( /* translators: %s: list of hosts */ __( 'The home page loads resources from %s. Confirm that they are needed.', 'espx-seo' ), implode( ', ', $fact['hosts'] ) ) ) ) : self::ok( __( 'The home page loads no third-party resources in the initial HTML.', 'espx-seo' ) );
 	}
 
 	/**
@@ -893,7 +890,7 @@ final class Checklist_Checks {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		$active = count( (array) get_option( 'active_plugins', array() ) );
 		$idle   = count( get_plugins() ) - $active - count( (array) get_site_option( 'active_sitewide_plugins', array() ) );
-		return $idle > 0 ? self::fail( self::n( $idle, 'plugin inactivo', 'plugins inactivos' ) . ' por borrar.' ) : ( $active > 30 ? self::review( 'Hay ' . $active . ' plugins activos.' ) : self::ok( self::n( $active, 'plugin activo', 'plugins activos' ) . ' y ninguno inactivo.' ) );
+		return $idle > 0 ? self::fail( self::fmt( /* translators: %s: number of items */ _n( '%s inactive plugin to delete.', '%s inactive plugins to delete.', $idle, 'espx-seo' ), $idle ) ) : ( $active > 30 ? self::review( self::fmt( /* translators: %s: number of plugins */ __( 'There are %s active plugins.', 'espx-seo' ), $active ) ) : self::ok( self::fmt( /* translators: %s: number of items */ _n( '%s active plugin and none inactive.', '%s active plugins and none inactive.', $active, 'espx-seo' ), $active ) ) );
 	}
 
 	/**
@@ -906,7 +903,7 @@ final class Checklist_Checks {
 		if ( $no ) {
 			return $no;
 		}
-		return $fact['viewport'] ? self::review( 'La web se declara adaptada al móvil. La experiencia hay que probarla a mano.' ) : self::fail( 'La web no declara la adaptación al móvil (viewport).' );
+		return $fact['viewport'] ? self::review( __( 'The website declares itself mobile-friendly. The experience has to be tested by hand.', 'espx-seo' ) ) : self::fail( __( 'The website does not declare mobile support (viewport).', 'espx-seo' ) );
 	}
 
 	/**
@@ -918,10 +915,10 @@ final class Checklist_Checks {
 		if ( '' === Options::get( 'home_desc' ) ) {
 			$id = (int) get_option( 'page_on_front' );
 			if ( ! $id || '' === Support::meta( 'post', $id, 'desc' ) ) {
-				return self::fail( 'La portada no tiene descripción propia.' );
+				return self::fail( __( 'The home page has no description of its own.', 'espx-seo' ) );
 			}
 		}
-		return self::ok( 'La portada tiene descripción propia.' );
+		return self::ok( __( 'The home page has its own description.', 'espx-seo' ) );
 	}
 
 	/**
@@ -935,9 +932,9 @@ final class Checklist_Checks {
 			return $no;
 		}
 		if ( 1 !== $fact['h1'] ) {
-			return self::fail( $fact['h1'] ? 'La portada tiene ' . $fact['h1'] . ' H1.' : 'La portada no tiene H1.' );
+			return self::fail( $fact['h1'] ? self::fmt( /* translators: %s: number of H1 headings */ __( 'The home page has %s H1 headings.', 'espx-seo' ), $fact['h1'] ) : __( 'The home page has no H1.', 'espx-seo' ) );
 		}
-		return $fact['words'] < 150 ? self::review( 'La portada tiene un H1, pero solo ' . $fact['words'] . ' palabras contando menús y pie.' ) : self::ok( 'Hay un único H1 y texto suficiente. Lee si explica lo que vendes.' );
+		return $fact['words'] < 150 ? self::review( self::fmt( /* translators: %s: number of words */ __( 'The home page has one H1 but only %s words including menus and footer.', 'espx-seo' ), $fact['words'] ) ) : self::ok( __( 'There is a single H1 and enough text. Read it to see whether it explains what you sell.', 'espx-seo' ) );
 	}
 
 	/**
@@ -960,14 +957,14 @@ final class Checklist_Checks {
 			)
 		);
 		if ( ! is_array( $terms ) || ! $terms ) {
-			return self::review( 'Todavía no hay categorías con contenido.' );
+			return self::review( __( 'There are no categories with content yet.', 'espx-seo' ) );
 		}
 		$out = array_filter( $terms, static fn( $t ) => ! in_array( Support::path( (string) get_term_link( $t ) ), $fact['links'], true ) );
 		if ( ! $out ) {
-			return self::ok( 'La portada enlaza todas las categorías principales.' );
+			return self::ok( __( 'The home page links to all the main categories.', 'espx-seo' ) );
 		}
-		$text = 'La portada no enlaza: ' . implode( ', ', array_slice( wp_list_pluck( $out, 'name' ), 0, 6 ) ) . '.';
-		return count( $out ) === count( $terms ) ? self::fail( 'La portada no enlaza ninguna categoría principal.' ) : self::review( $text );
+		$text = sprintf( /* translators: %s: list of categories */ __( 'The home page does not link to: %s.', 'espx-seo' ), implode( ', ', array_slice( wp_list_pluck( $out, 'name' ), 0, 6 ) ) );
+		return count( $out ) === count( $terms ) ? self::fail( __( 'The home page does not link to any main category.', 'espx-seo' ) ) : self::review( $text );
 	}
 
 	/**
@@ -979,17 +976,17 @@ final class Checklist_Checks {
 		global $wpdb;
 		$fact = self::page( 'home', $no );
 		if ( ! $no && ! $fact['search'] ) {
-			return self::review( 'No se reconoce ningún buscador en la portada.' );
+			return self::review( __( 'No search box was recognized on the home page.', 'espx-seo' ) );
 		}
 		$table = Support::table( 'searches' );
 		$rows  = $wpdb->get_col( $wpdb->prepare( 'SELECT term FROM %i WHERE results = 0 ORDER BY hits DESC LIMIT 5', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- No hay función de WordPress para esta consulta.
 		if ( $rows ) {
-			return self::review( 'Se buscan sin encontrar nada: ' . implode( ', ', $rows ) . '.' );
+			return self::review( sprintf( /* translators: %s: list of search terms */ __( 'Searched for with no results: %s.', 'espx-seo' ), implode( ', ', $rows ) ) );
 		}
 		if ( $no ) {
 			return $no;
 		}
-		return self::ok( 'Hay buscador en la portada y no constan búsquedas sin resultados.' );
+		return self::ok( __( 'There is a search box on the home page and no searches without results on record.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1003,9 +1000,9 @@ final class Checklist_Checks {
 			return $no;
 		}
 		if ( ! $fact['cards'] ) {
-			return self::review( 'No se reconocen las tarjetas de producto de tu tema.' );
+			return self::review( __( 'Your theme’s product cards were not recognized.', 'espx-seo' ) );
 		}
-		return $fact['prices'] < $fact['cards'] || $fact['images'] < $fact['cards'] ? self::review( 'En ' . wp_make_link_relative( $fact['url'] ) . ' hay tarjetas sin precio o sin imagen.' ) : self::review( 'Todas las tarjetas de muestra tienen imagen y precio. Comprueba valoración, stock y botón.' );
+		return $fact['prices'] < $fact['cards'] || $fact['images'] < $fact['cards'] ? self::review( sprintf( /* translators: %s: page path */ __( 'On %s there are cards without a price or an image.', 'espx-seo' ), wp_make_link_relative( $fact['url'] ) ) ) : self::review( __( 'All sample cards have an image and a price. Check rating, stock and button.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1019,9 +1016,9 @@ final class Checklist_Checks {
 			return $no;
 		}
 		if ( ! $fact['cards'] || $fact['total'] <= $fact['cards'] ) {
-			return self::ok( 'La categoría más grande cabe en una página.' );
+			return self::ok( __( 'The largest category fits on one page.', 'espx-seo' ) );
 		}
-		return $fact['paged'] ? self::ok( 'La categoría más grande enlaza su segunda página en el HTML.' ) : self::fail( 'La categoría más grande muestra ' . $fact['cards'] . ' de ' . $fact['total'] . ' productos y no enlaza la segunda página en el HTML.' );
+		return $fact['paged'] ? self::ok( __( 'The largest category links to its second page in the HTML.', 'espx-seo' ) ) : self::fail( self::fmt( /* translators: 1: products shown, 2: total products */ __( 'The largest category shows %1$s of %2$s products and does not link to the second page in the HTML.', 'espx-seo' ), $fact['cards'], $fact['total'] ) );
 	}
 
 	/**
@@ -1030,7 +1027,7 @@ final class Checklist_Checks {
 	 * @return array
 	 */
 	private static function c_cats(): array {
-		return self::ratio( self::issue( 'term_empty', 'product_cat' ), (int) ( self::counts()['type']['product_cat'] ?? 0 ), 'Todas las categorías tienen texto propio.', 'categorías con productos tienen menos de 30 palabras de texto propio.' );
+		return self::ratio( self::issue( 'term_empty', 'product_cat' ), (int) ( self::counts()['type']['product_cat'] ?? 0 ), __( 'All categories have their own text.', 'espx-seo' ), /* translators: 1: number of affected items, 2: total items */ __( '%1$s of %2$s categories with products have fewer than 30 words of their own.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1040,7 +1037,7 @@ final class Checklist_Checks {
 	 */
 	private static function c_relations(): array {
 		$n = self::meta_count( 'related', 'term' );
-		return $n ? self::review( self::n( $n, 'categoría tiene', 'categorías tienen' ) . ' relaciones elegidas a mano.' ) : self::review( 'Ninguna categoría tiene relaciones propias: solo se enlazan subcategorías y hermanas.' );
+		return $n ? self::review( self::fmt( /* translators: %s: number of items */ _n( '%s category has hand-picked relations.', '%s categories have hand-picked relations.', $n, 'espx-seo' ), $n ) ) : self::review( __( 'No category has relations of its own: only subcategories and siblings are linked.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1053,7 +1050,7 @@ final class Checklist_Checks {
 		if ( ! self::scanned() ) {
 			return self::no_scan();
 		}
-		return $n ? self::fail( self::n( $n, 'producto repite', 'productos repiten' ) . ' el texto de otro.' ) : self::review( 'No hay textos repetidos dentro de la tienda. No se puede saber desde aquí si están copiados de otra web.' );
+		return $n ? self::fail( self::fmt( /* translators: %s: number of items */ _n( '%s product repeats another one’s text.', '%s products repeat another one’s text.', $n, 'espx-seo' ), $n ) ) : self::review( __( 'There are no repeated texts within the store. It is not possible to tell from here whether they are copied from another website.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1062,7 +1059,7 @@ final class Checklist_Checks {
 	 * @return array
 	 */
 	private static function c_products(): array {
-		return self::ratio( self::issue( 'p_what' ), (int) ( self::counts()['type']['product'] ?? 0 ), 'Todos los productos tienen resumen.', 'productos no tienen «Qué es». Empieza por los que más vendes.', 1 );
+		return self::ratio( self::issue( 'p_what' ), (int) ( self::counts()['type']['product'] ?? 0 ), __( 'All products have a summary.', 'espx-seo' ), /* translators: 1: number of affected items, 2: total items */ __( '%1$s of %2$s products have no “What it is”. Start with your best sellers.', 'espx-seo' ), 1 );
 	}
 
 	/**
@@ -1071,7 +1068,7 @@ final class Checklist_Checks {
 	 * @return array
 	 */
 	private static function c_attributes(): array {
-		return self::ratio( self::issue( 'p_attrs' ), (int) ( self::counts()['type']['product'] ?? 0 ), 'Todos los productos tienen dos o más atributos visibles.', 'productos tienen menos de dos atributos visibles.' );
+		return self::ratio( self::issue( 'p_attrs' ), (int) ( self::counts()['type']['product'] ?? 0 ), __( 'All products have two or more visible attributes.', 'espx-seo' ), /* translators: 1: number of affected items, 2: total items */ __( '%1$s of %2$s products have fewer than two visible attributes.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1080,7 +1077,7 @@ final class Checklist_Checks {
 	 * @return array
 	 */
 	private static function c_identifiers(): array {
-		return self::ratio( self::issue( 'p_ids' ), (int) ( self::counts()['type']['product'] ?? 0 ), 'Todos los productos tienen GTIN o MPN.', 'productos no tienen GTIN ni MPN. Si son artesanales o propios, puede ser correcto.', 2 );
+		return self::ratio( self::issue( 'p_ids' ), (int) ( self::counts()['type']['product'] ?? 0 ), __( 'All products have a GTIN or MPN.', 'espx-seo' ), /* translators: 1: number of affected items, 2: total items */ __( '%1$s of %2$s products have no GTIN or MPN. If they are handmade or your own, that may be correct.', 'espx-seo' ), 2 );
 	}
 
 	/**
@@ -1091,9 +1088,9 @@ final class Checklist_Checks {
 	private static function c_photos(): array {
 		$n = self::issue( 'p_image' );
 		if ( self::scanned() && $n ) {
-			return self::fail( self::n( $n, 'producto no tiene', 'productos no tienen' ) . ' ninguna imagen.' );
+			return self::fail( self::fmt( /* translators: %s: number of items */ _n( '%s product has no image.', '%s products have no image.', $n, 'espx-seo' ), $n ) );
 		}
-		return self::ratio( self::issue( 'p_gallery' ), (int) ( self::counts()['type']['product'] ?? 0 ), 'Todos los productos tienen varias fotos.', 'productos tienen una sola foto.' );
+		return self::ratio( self::issue( 'p_gallery' ), (int) ( self::counts()['type']['product'] ?? 0 ), __( 'All products have several photos.', 'espx-seo' ), /* translators: 1: number of affected items, 2: total items */ __( '%1$s of %2$s products have only one photo.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1103,7 +1100,7 @@ final class Checklist_Checks {
 	 */
 	private static function c_compare(): array {
 		$n = self::meta_count( 'compare' ) + self::meta_count( 'compare', 'term' );
-		return $n ? self::review( self::n( $n, 'comparativa preparada', 'comparativas preparadas' ) . '. Comprueba que ayudan a decidir.' ) : self::review( 'No hay ninguna comparativa.' );
+		return $n ? self::review( self::fmt( /* translators: %s: number of items */ _n( '%s comparison ready. Check that it helps people decide.', '%s comparisons ready. Check that they help people decide.', $n, 'espx-seo' ), $n ) ) : self::review( __( 'There are no comparisons.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1114,7 +1111,7 @@ final class Checklist_Checks {
 	private static function c_cross(): array {
 		global $wpdb;
 		$n = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(DISTINCT post_id) FROM %i WHERE meta_key IN ('_upsell_ids','_crosssell_ids') AND meta_value NOT IN ('','a:0:{}')", $wpdb->postmeta ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- No hay función de WordPress para esta consulta.
-		return $n ? self::review( self::n( $n, 'producto tiene', 'productos tienen' ) . ' artículos vinculados.' ) : self::review( 'Ningún producto tiene ventas cruzadas ni dirigidas.' );
+		return $n ? self::review( self::fmt( /* translators: %s: number of items */ _n( '%s product has linked items.', '%s products have linked items.', $n, 'espx-seo' ), $n ) ) : self::review( __( 'No product has cross-sells or upsells.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1127,7 +1124,7 @@ final class Checklist_Checks {
 			return self::no_scan();
 		}
 		$n = self::issue( 'p_oos' );
-		return $n ? self::fail( self::n( $n, 'producto agotado no indica', 'productos agotados no indican' ) . ' si se repone o se retira.' ) : self::ok( 'Todos los productos agotados tienen una decisión tomada.' );
+		return $n ? self::fail( self::fmt( /* translators: %s: number of items */ _n( '%s out-of-stock product does not say whether it will be restocked or retired.', '%s out-of-stock products do not say whether they will be restocked or retired.', $n, 'espx-seo' ), $n ) ) : self::ok( __( 'A decision has been made for every out-of-stock product.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1141,15 +1138,15 @@ final class Checklist_Checks {
 		}
 		$n = self::issue( 'p_price' );
 		if ( $n ) {
-			return self::fail( self::n( $n, 'producto no tiene', 'productos no tienen' ) . ' precio.' );
+			return self::fail( self::fmt( /* translators: %s: number of items */ _n( '%s product has no price.', '%s products have no price.', $n, 'espx-seo' ), $n ) );
 		}
 		$fact = self::page( 'product', $no );
-		foreach ( $no ? array() : $fact['markup'] as $text ) {
-			if ( str_starts_with( $text, 'Precio coherente' ) ) {
-				return self::fail( $text );
+		foreach ( $no ? array() : array_filter( $fact['markup'], 'is_array' ) as $problem ) {
+			if ( 'price' === $problem[0] ) {
+				return self::fail( Audit::problem( ...$problem ) );
 			}
 		}
-		return self::review( 'Dentro de la web no se ven contradicciones. Los demás canales hay que mirarlos a mano.' );
+		return self::review( __( 'No contradictions were found within the website. The other channels have to be checked by hand.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1166,14 +1163,14 @@ final class Checklist_Checks {
 		foreach ( array( 'category', 'product', 'post' ) as $key ) {
 			$fact = self::page( $key, $no );
 			if ( $fact && 1 !== $fact['h1'] ) {
-				return self::fail( wp_make_link_relative( $fact['url'] ) . ( $fact['h1'] ? ' tiene ' . $fact['h1'] . ' H1.' : ' no tiene H1.' ) );
+				return self::fail( sprintf( /* translators: 1: page path, 2: number of H1 headings */ __( '%1$s: %2$d H1 headings found. There should be one.', 'espx-seo' ), wp_make_link_relative( $fact['url'] ), $fact['h1'] ) );
 			}
 		}
 		if ( $bad ) {
-			return self::fail( self::n( $bad, 'contenido añade otro H1 o deja', 'contenidos añaden otro H1 o dejan' ) . ' encabezados vacíos.' );
+			return self::fail( self::fmt( /* translators: %s: number of items */ _n( '%s item adds another H1 or leaves empty headings.', '%s items add another H1 or leave empty headings.', $bad, 'espx-seo' ), $bad ) );
 		}
 		$n = self::issue( 'h_jump' );
-		return $n ? self::review( self::n( $n, 'contenido se salta', 'contenidos se saltan' ) . ' niveles.' ) : self::ok( 'Sin H1 duplicados, títulos vacíos ni saltos.' );
+		return $n ? self::review( self::fmt( /* translators: %s: number of items */ _n( '%s item skips levels.', '%s items skip levels.', $n, 'espx-seo' ), $n ) ) : self::ok( __( 'No duplicate H1s, empty headings or jumps.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1188,7 +1185,7 @@ final class Checklist_Checks {
 		$long  = self::issue( 'para_long' );
 		$none  = self::issue( 'h_none' );
 		$vague = self::issue( 'vague' );
-		return $long + $none + $vague ? self::review( self::n( $long, 'contenido con párrafos muy largos', 'contenidos con párrafos muy largos' ) . ', ' . $none . ' sin encabezados y ' . $vague . ' con frases vagas.' ) : self::review( 'No hay párrafos demasiado largos ni frases vagas. Falta leerlo con ojos de cliente.' );
+		return $long + $none + $vague ? self::review( self::fmt( /* translators: 1: with long paragraphs, 2: without headings, 3: with vague phrases */ __( 'Items with very long paragraphs: %1$s; without headings: %2$s; with vague phrases: %3$s.', 'espx-seo' ), $long, $none, $vague ) ) : self::review( __( 'There are no overly long paragraphs or vague phrases. You still need to read it through a customer’s eyes.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1204,9 +1201,9 @@ final class Checklist_Checks {
 			return self::fail( $down );
 		}
 		if ( ! $n && $page ) {
-			return self::review( 'Hay una página general, «' . $page['title'] . '». Falta añadir preguntas propias en categorías y productos.' );
+			return self::review( sprintf( /* translators: %s: page title */ __( 'There is a general page, “%s”. Specific questions still need to be added to categories and products.', 'espx-seo' ), $page['title'] ) );
 		}
-		return $n ? self::ok( self::n( $n, 'página tiene', 'páginas tienen' ) . ' preguntas frecuentes.' ) : self::review( 'Ninguna página usa el apartado de preguntas frecuentes del plugin. Si las has maquetado de otra forma, márcala como hecha.' );
+		return $n ? self::ok( self::fmt( /* translators: %s: number of items */ _n( '%s page has FAQs.', '%s pages have FAQs.', $n, 'espx-seo' ), $n ) ) : self::review( __( 'No page uses the plugin’s FAQ section. If you have built them another way, mark it as done.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1217,10 +1214,10 @@ final class Checklist_Checks {
 	private static function c_blog(): array {
 		$last = get_posts( array( 'numberposts' => 1 ) );
 		if ( ! $last ) {
-			return self::fail( 'No hay ninguna entrada publicada.' );
+			return self::fail( __( 'There are no published posts.', 'espx-seo' ) );
 		}
 		$days = (int) floor( ( time() - (int) get_post_time( 'U', true, $last[0] ) ) / DAY_IN_SECONDS );
-		return $days > 90 ? self::fail( 'La última entrada tiene ' . $days . ' días.' ) : self::ok( 'La última entrada es de hace ' . self::n( $days, 'día', 'días' ) . '.' );
+		return $days > 90 ? self::fail( self::fmt( /* translators: %s: number of days */ __( 'The latest post is %s days old.', 'espx-seo' ), $days ) ) : self::ok( self::fmt( /* translators: %s: number of items */ _n( 'The latest post was published %s day ago.', 'The latest post was published %s days ago.', $days, 'espx-seo' ), $days ) );
 	}
 
 	/**
@@ -1241,7 +1238,7 @@ final class Checklist_Checks {
 			$linked = array_filter( explode( ',', $row->links ), static fn( $key ) => isset( $shop[ $key ] ) );
 			$bad   += $linked || Support::meta( 'post', (int) $row->oid, 'products' ) ? 0 : 1;
 		}
-		return self::ratio( $bad, count( $posts ), 'Todas las entradas enlazan con la tienda.', 'entradas no enlazan a ningún producto ni categoría.' );
+		return self::ratio( $bad, count( $posts ), __( 'All posts link to the store.', 'espx-seo' ), /* translators: 1: number of affected items, 2: total items */ __( '%1$s of %2$s posts do not link to any product or category.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1250,7 +1247,7 @@ final class Checklist_Checks {
 	 * @return array
 	 */
 	private static function c_legacy(): array {
-		return self::ratio( self::issue( 'old' ), (int) ( self::counts()['type']['post'] ?? 0 ), 'Todas las entradas se han actualizado en el último año.', 'entradas llevan más de un año sin tocarse.', 0.75 );
+		return self::ratio( self::issue( 'old' ), (int) ( self::counts()['type']['post'] ?? 0 ), __( 'All posts have been updated in the last year.', 'espx-seo' ), /* translators: 1: number of affected items, 2: total items */ __( '%1$s of %2$s posts have not been touched for more than a year.', 'espx-seo' ), 0.75 );
 	}
 
 	/**
@@ -1261,10 +1258,10 @@ final class Checklist_Checks {
 	private static function c_campaigns(): array {
 		$year = self::issue( 'slug_year' );
 		if ( self::scanned() && $year ) {
-			return self::fail( self::n( $year, 'URL lleva', 'URL llevan' ) . ' el año: cada edición empezaría de cero.' );
+			return self::fail( self::fmt( /* translators: %s: number of items */ _n( '%s URL contains the year: each edition would start from scratch.', '%s URLs contain the year: each edition would start from scratch.', $year, 'espx-seo' ), $year ) );
 		}
 		$n = self::meta_count( 'is_campaign' ) + self::meta_count( 'is_campaign', 'term' );
-		return $n ? self::ok( self::n( $n, 'página de campaña', 'páginas de campaña' ) . ' con URL permanente.' ) : self::review( 'No hay ninguna página marcada como campaña recurrente.' );
+		return $n ? self::ok( self::fmt( /* translators: %s: number of items */ _n( '%s campaign page with a permanent URL.', '%s campaign pages with a permanent URL.', $n, 'espx-seo' ), $n ) ) : self::review( __( 'No page is marked as a recurring campaign.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1278,8 +1275,8 @@ final class Checklist_Checks {
 		}
 		$total = (int) ( self::counts()['type']['product'] ?? 0 );
 		$bad   = max( self::issue( 'p_attrs' ), self::issue( 'p_price' ), self::issue( 'p_image' ) );
-		$text  = $bad ? 'Hasta ' . number_format_i18n( $bad ) . ' de ' . number_format_i18n( $total ) . ' fichas tienen huecos en atributos, precio o imagen.' : 'Las fichas tienen los datos básicos.';
-		return ! Schema::return_policy() ? self::review( $text . ' Falta declarar las devoluciones.' ) : ( $bad ? self::review( $text ) : self::ok( $text ) );
+		$text  = $bad ? self::fmt( /* translators: 1: number of products, 2: total products */ __( 'Up to %1$s of %2$s products have gaps in attributes, price or image.', 'espx-seo' ), $bad, $total ) : __( 'Product pages have the basic data.', 'espx-seo' );
+		return ! Schema::return_policy() ? self::review( $text . ' ' . __( 'Returns still need to be declared.', 'espx-seo' ) ) : ( $bad ? self::review( $text ) : self::ok( $text ) );
 	}
 
 	/**
@@ -1288,7 +1285,7 @@ final class Checklist_Checks {
 	 * @return array
 	 */
 	private static function c_feed(): array {
-		return Options::on( 'feed_on' ) ? self::review( 'El feed está activo. Márcala como hecha cuando Merchant Center lo acepte.' ) : self::fail( 'El feed está desactivado.' );
+		return Options::on( 'feed_on' ) ? self::review( __( 'The feed is on. Mark it as done when Merchant Center accepts it.', 'espx-seo' ) ) : self::fail( __( 'The feed is off.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1300,15 +1297,15 @@ final class Checklist_Checks {
 		$lost = array_keys(
 			array_filter(
 				array(
-					'descripción'       => ! Options::get( 'org_desc' ),
-					'localidad'         => ! Options::get( 'org_city' ),
-					'teléfono o correo' => ! Options::get( 'org_phone' ) && ! Options::get( 'org_email' ),
-					'perfiles'          => ! Options::get( 'org_social' ),
-					'logotipo'          => ! Options::get( 'org_logo' ) && ! get_theme_mod( 'custom_logo' ) && ! get_site_icon_url(),
+					__( 'description', 'espx-seo' )       => ! Options::get( 'org_desc' ),
+					__( 'town or city', 'espx-seo' )      => ! Options::get( 'org_city' ),
+					__( 'phone or email', 'espx-seo' )    => ! Options::get( 'org_phone' ) && ! Options::get( 'org_email' ),
+					__( 'official profiles', 'espx-seo' ) => ! Options::get( 'org_social' ),
+					__( 'logo', 'espx-seo' )              => ! Options::get( 'org_logo' ) && ! get_theme_mod( 'custom_logo' ) && ! get_site_icon_url(),
 				)
 			)
 		);
-		return $lost ? self::fail( 'Falta: ' . implode( ', ', $lost ) . '.' ) : self::ok( 'Los datos de la empresa están completos.' );
+		return $lost ? self::fail( sprintf( /* translators: %s: list of missing data */ __( 'Missing: %s.', 'espx-seo' ), implode( ', ', $lost ) ) ) : self::ok( __( 'The company details are complete.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1321,12 +1318,12 @@ final class Checklist_Checks {
 		$lost  = array_keys(
 			array_filter(
 				array(
-					'las devoluciones' => ! Schema::return_policy(),
-					'los envíos'       => ! Options::get( 'shipping' ) && ! $zones,
+					__( 'returns', 'espx-seo' )  => ! Schema::return_policy(),
+					__( 'shipping', 'espx-seo' ) => ! Options::get( 'shipping' ) && ! $zones,
 				)
 			)
 		);
-		return $lost ? self::fail( 'Falta declarar ' . implode( ' y ', $lost ) . '.' ) : self::ok( 'Devoluciones y envíos están declarados.' );
+		return $lost ? self::fail( sprintf( /* translators: %s: list of missing data */ __( 'Missing: %s.', 'espx-seo' ), implode( ', ', $lost ) ) ) : self::ok( __( 'Returns and shipping are declared.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1337,18 +1334,18 @@ final class Checklist_Checks {
 	private static function c_about(): array {
 		$page = Key_Pages::get( 'about' );
 		if ( ! $page ) {
-			return self::review( 'No se reconoce una página «Quiénes somos». Si existe, indica su URL en Ajustes → Páginas clave.' );
+			return self::review( __( 'No “About us” page was recognized. If there is one, enter its URL in Settings → Key pages.', 'espx-seo' ) );
 		}
 		$down = self::page_down( 'about' );
 		if ( '' !== $down ) {
 			return self::fail( $down );
 		}
 		if ( ! $page['post'] ) {
-			return self::review( 'Has indicado ' . $page['title'] . ', que no es un contenido de WordPress: revísala a mano.' );
+			return self::review( sprintf( /* translators: %s: page path */ __( 'You entered %s, which is not WordPress content: check it by hand.', 'espx-seo' ), $page['title'] ) );
 		}
 		$words = str_word_count( remove_accents( Support::plain( $page['post']->post_content ) ) );
-		$text  = '«' . $page['title'] . '» tiene ' . $words . ' palabras';
-		return $words < 200 ? self::review( $text . ': parece corta para explicar quién eres.' ) : self::ok( $text . '.' );
+		$text  = sprintf( /* translators: 1: page title, 2: number of words */ __( '“%1$s” has %2$s words.', 'espx-seo' ), $page['title'], number_format_i18n( $words ) );
+		return $words < 200 ? self::review( $text . ' ' . __( 'It seems too short to explain who you are.', 'espx-seo' ) ) : self::ok( $text );
 	}
 
 	/**
@@ -1368,7 +1365,7 @@ final class Checklist_Checks {
 				$bad[] = $user->display_name;
 			}
 		}
-		return $bad ? self::fail( 'Perfil incompleto: ' . implode( ', ', array_slice( $bad, 0, 5 ) ) . '.' ) : self::ok( 'Quienes firman entradas tienen biografía y cargo.' );
+		return $bad ? self::fail( sprintf( /* translators: %s: list of authors */ __( 'Incomplete profile: %s.', 'espx-seo' ), implode( ', ', array_slice( $bad, 0, 5 ) ) ) ) : self::ok( __( 'Post authors have a biography and a position.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1389,19 +1386,18 @@ final class Checklist_Checks {
 			$page = Key_Pages::get( $key );
 			$down = self::page_down( $key );
 			if ( ! $page ) {
-				$review[] = 'no se reconoce la página «' . $name . '»: indica su URL en Ajustes → Páginas clave';
+				$review[] = sprintf( /* translators: %s: page name */ __( 'The page “%s” was not recognized: enter its URL in Settings → Key pages.', 'espx-seo' ), $name );
 			} elseif ( '' !== $down ) {
-				$fail[] = rtrim( $down, '.' );
+				$fail[] = $down;
 			} elseif ( ! in_array( Support::path( $page['url'] ), $fact['links'], true ) ) {
-				$fail[] = 'la portada no enlaza «' . $page['title'] . '»';
+				$fail[] = sprintf( /* translators: %s: page title */ __( 'The home page does not link to “%s”.', 'espx-seo' ), $page['title'] );
 			}
 		}
 		if ( $fail || $review ) {
-			$text = implode( '; ', array_merge( $fail, $review ) ) . '.';
-			$text = mb_strtoupper( mb_substr( $text, 0, 1 ) ) . mb_substr( $text, 1 );
+			$text = implode( ' ', array_merge( $fail, $review ) );
 			return $fail ? self::fail( $text ) : self::review( $text );
 		}
-		return $fact['contact'] ? self::ok( 'La portada enlaza las páginas de confianza y muestra un contacto.' ) : self::review( 'Los enlaces están, pero no hay teléfono ni correo a la vista.' );
+		return $fact['contact'] ? self::ok( __( 'The home page links to the trust pages and shows a contact.', 'espx-seo' ) ) : self::review( __( 'The links are there, but no phone or email is visible.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1413,9 +1409,9 @@ final class Checklist_Checks {
 		$ways  = count( WC()->payment_gateways()->get_available_payment_gateways() );
 		$guest = 'yes' === get_option( 'woocommerce_enable_guest_checkout' );
 		if ( ! $ways ) {
-			return self::fail( 'No hay ningún método de pago activo.' );
+			return self::fail( __( 'There are no active payment methods.', 'espx-seo' ) );
 		}
-		return 1 === $ways || ! $guest ? self::review( ( 1 === $ways ? 'Solo hay un método de pago. ' : '' ) . ( $guest ? '' : 'Obliga a crear una cuenta.' ) ) : self::ok( $ways . ' métodos de pago y compra como invitado.' );
+		return 1 === $ways || ! $guest ? self::review( trim( ( 1 === $ways ? __( 'There is only one payment method.', 'espx-seo' ) : '' ) . ' ' . ( $guest ? '' : __( 'It forces customers to create an account.', 'espx-seo' ) ) ) ) : self::ok( self::fmt( /* translators: %s: number of payment methods */ __( '%s payment methods and guest checkout.', 'espx-seo' ), $ways ) );
 	}
 
 	/**
@@ -1425,7 +1421,7 @@ final class Checklist_Checks {
 	 */
 	private static function c_reviews(): array {
 		if ( 'yes' !== get_option( 'woocommerce_enable_reviews' ) ) {
-			return self::fail( 'Las reseñas están desactivadas en WooCommerce.' );
+			return self::fail( __( 'Reviews are turned off in WooCommerce.', 'espx-seo' ) );
 		}
 		$all  = (int) get_comments(
 			array(
@@ -1443,9 +1439,9 @@ final class Checklist_Checks {
 			)
 		);
 		if ( ! $all ) {
-			return self::fail( 'La tienda no tiene ninguna reseña.' );
+			return self::fail( __( 'The store has no reviews.', 'espx-seo' ) );
 		}
-		$text = self::n( $all, 'reseña', 'reseñas' ) . ', ' . $last . ' en los últimos 90 días.';
+		$text = self::fmt( /* translators: 1: total reviews, 2: recent reviews */ __( 'Reviews: %1$s in total, %2$s in the last 90 days.', 'espx-seo' ), $all, $last );
 		return $last ? self::ok( $text ) : self::review( $text );
 	}
 
@@ -1456,7 +1452,7 @@ final class Checklist_Checks {
 	 */
 	private static function c_nap(): array {
 		if ( ! Options::get( 'org_city' ) || ! Options::get( 'org_phone' ) ) {
-			return self::fail( 'Faltan la localidad o el teléfono en los ajustes: no hay con qué comparar.' );
+			return self::fail( __( 'The city or phone is missing in the settings: there is nothing to compare with.', 'espx-seo' ) );
 		}
 		$fact = self::page( 'home', $no );
 		if ( $no ) {
@@ -1465,12 +1461,12 @@ final class Checklist_Checks {
 		$lost = array_keys(
 			array_filter(
 				array(
-					'el teléfono'  => ! $fact['phone'],
-					'la localidad' => ! $fact['city'],
+					__( 'phone', 'espx-seo' )        => ! $fact['phone'],
+					__( 'town or city', 'espx-seo' ) => ! $fact['city'],
 				)
 			)
 		);
-		return $lost ? self::review( 'En la portada no aparece ' . implode( ' ni ', $lost ) . ' que has declarado. Puedes mostrarlos con [espx_nap].' ) : self::review( 'La portada coincide con los ajustes. Los perfiles externos hay que compararlos a mano.' );
+		return $lost ? self::review( sprintf( /* translators: %s: list of missing data */ __( 'The home page is missing details you have declared: %s. You can show them with [espx_nap].', 'espx-seo' ), implode( ', ', $lost ) ) ) : self::review( __( 'The home page matches the settings. External profiles have to be compared by hand.', 'espx-seo' ) );
 	}
 
 	/**
@@ -1481,13 +1477,13 @@ final class Checklist_Checks {
 	private static function c_profiles(): array {
 		$n = count( Options::lines( 'org_social' ) );
 		if ( ! $n ) {
-			return self::fail( 'No has indicado ningún perfil oficial.' );
+			return self::fail( __( 'You haven’t entered any official profile.', 'espx-seo' ) );
 		}
 		$fact = self::page( 'home', $no );
 		if ( $no ) {
 			return $no;
 		}
-		return $fact['social'] ? self::review( self::n( $n, 'perfil declarado', 'perfiles declarados' ) . ' y ' . $fact['social'] . ' en la portada. Falta revisarlos por fuera.' ) : self::review( self::n( $n, 'perfil declarado', 'perfiles declarados' ) . ', pero la portada no enlaza ninguno.' );
+		return $fact['social'] ? self::review( self::fmt( /* translators: 1: declared profiles, 2: profiles linked from the home page */ __( 'Profiles declared: %1$s; linked from the home page: %2$s. They still need to be checked externally.', 'espx-seo' ), $n, $fact['social'] ) ) : self::review( self::fmt( /* translators: %s: number of items */ _n( '%s profile declared, but the home page does not link to it.', '%s profiles declared, but the home page does not link to any of them.', $n, 'espx-seo' ), $n ) );
 	}
 
 	/**
@@ -1500,6 +1496,6 @@ final class Checklist_Checks {
 		foreach ( Bots::totals() as $row ) {
 			$n += 'referral' === $row['kind'] ? (int) $row['hits'] : 0;
 		}
-		return self::review( $n ? self::n( $n, 'visita', 'visitas' ) . ' desde asistentes en 30 días. Lo que dicen de ti hay que preguntarlo.' : 'Sin visitas registradas desde asistentes en 30 días.' );
+		return self::review( $n ? self::fmt( /* translators: %s: number of items */ _n( '%s visit from assistants in 30 days. You have to ask them what they say about you.', '%s visits from assistants in 30 days. You have to ask them what they say about you.', $n, 'espx-seo' ), $n ) : __( 'No visits from assistants recorded in 30 days.', 'espx-seo' ) );
 	}
 }

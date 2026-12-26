@@ -62,12 +62,12 @@ final class Checklist {
 	 */
 	public static function labels(): array {
 		return array(
-			'fail'    => 'No cumple',
-			'review'  => 'Revisar',
-			'pending' => 'Pendiente',
-			'ok'      => 'Cumple, falta tu visto bueno',
-			'done'    => 'Hecha',
-			'na'      => 'No aplica',
+			'fail'    => __( 'Not met', 'espx-seo' ),
+			'review'  => __( 'Review', 'espx-seo' ),
+			'pending' => __( 'Pending', 'espx-seo' ),
+			'ok'      => __( 'Met, awaiting your approval', 'espx-seo' ),
+			'done'    => __( 'Done', 'espx-seo' ),
+			'na'      => __( 'Not applicable', 'espx-seo' ),
 		);
 	}
 
@@ -93,12 +93,12 @@ final class Checklist {
 			$status = 'fail';
 		} elseif ( 'ok' === $result && $item['auto'] ) {
 			$status = 'done';
-			$label  = 'Cumple';
+			$label  = __( 'Met', 'espx-seo' );
 		} elseif ( 'done' === $state ) {
 			$status = 'done';
 			if ( $item['every'] && $date && $date < time() - $item['every'] * DAY_IN_SECONDS ) {
 				$status = 'review';
-				$text   = trim( 'Toca repasarla: la marcaste el ' . wp_date( get_option( 'date_format' ), $date ) . '. ' . $text );
+				$text   = trim( sprintf( /* translators: %s: date */ __( 'Time to review it: you marked it on %s.', 'espx-seo' ), wp_date( get_option( 'date_format' ), $date ) ) . ' ' . $text );
 			}
 		} else {
 			$status = $result ? $result : 'pending';
@@ -142,7 +142,7 @@ final class Checklist {
 			'pending' => 3,
 		);
 		$url   = admin_url( 'admin.php?page=espx-seo-checklist' );
-		echo '<h2>Hoja de ruta de 90 días</h2><p class="espx-lead">Las acciones del checklist, en el orden recomendado: cada fase sostiene a la siguiente. <a href="' . esc_url( $url ) . '">Abrir el checklist completo</a></p><div class="espx-phases">';
+		echo '<h2>' . esc_html__( '90-day roadmap', 'espx-seo' ) . '</h2><p class="espx-lead">' . esc_html__( 'The checklist actions in the recommended order: each phase supports the next.', 'espx-seo' ) . '</p><p><a href="' . esc_url( $url ) . '">' . esc_html__( 'Open the full checklist', 'espx-seo' ) . '</a></p><div class="espx-phases">';
 		foreach ( Checklist_Items::phases() as $n => $title ) {
 			$ids  = array_keys( array_filter( $items, static fn( $item ) => $n === $item['phase'] ) );
 			$ids  = array_filter( $ids, static fn( $id ) => 'na' !== $eval[ $id ]['status'] );
@@ -150,11 +150,11 @@ final class Checklist {
 			usort( $open, static fn( $a, $b ) => $order[ $eval[ $a ]['status'] ] <=> $order[ $eval[ $b ]['status'] ] );
 			$total = count( $ids );
 			$done  = $total - count( $open );
-			echo '<section><h3>' . esc_html( $title ) . '</h3><p class="espx-progress"><progress max="' . (int) max( 1, $total ) . '" value="' . (int) $done . '"></progress> ' . (int) $done . ' de ' . (int) $total . '</p><ul class="espx-next">';
+			echo '<section><h3>' . esc_html( $title ) . '</h3><p class="espx-progress"><progress max="' . (int) max( 1, $total ) . '" value="' . (int) $done . '"></progress> ' . esc_html( sprintf( /* translators: 1: completed actions, 2: total actions */ __( '%1$d of %2$d', 'espx-seo' ), $done, $total ) ) . '</p><ul class="espx-next">';
 			foreach ( array_slice( $open, 0, 5 ) as $id ) {
 				echo '<li>' . self::pill( $eval[ $id ] ) . ' <a href="' . esc_url( $url . '#' . $id ) . '">' . esc_html( $items[ $id ]['title'] ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput -- pill() escapa.
 			}
-			echo '</ul>' . ( $open ? ( count( $open ) > 5 ? '<p><a href="' . esc_url( $url . '&phase=' . $n ) . '">Ver las ' . count( $open ) . ' pendientes</a></p>' : '' ) : '<p>Fase completada.</p>' ) . '</section>';
+			echo '</ul>' . ( $open ? ( count( $open ) > 5 ? '<p><a href="' . esc_url( $url . '&phase=' . $n ) . '">' . esc_html( sprintf( /* translators: %d: number of actions */ __( 'See the %d pending ones', 'espx-seo' ), count( $open ) ) ) . '</a></p>' : '' ) : '<p>' . esc_html__( 'Phase completed.', 'espx-seo' ) . '</p>' ) . '</section>';
 		}
 		echo '</div>';
 	}
@@ -181,18 +181,18 @@ final class Checklist {
 		$counts = array_count_values( array_column( $eval, 'status' ) );
 		$facts  = (int) ( ( (array) get_option( Checklist_Checks::FACTS, array() ) )['time'] ?? 0 );
 
-		Menu::open( 'espx-seo-checklist', 'Checklist', 'Lo que el plugin no puede hacer por ti, explicado para trabajar sin abrir los ebooks. Cuando la web permite comprobarlo, verás «No cumple» o «Revisar» con el motivo.' );
-		echo '<section class="espx-card espx-verify"><div><strong>Validación con la web</strong><p>Descarga la portada, una categoría, una ficha y una entrada como lo haría un buscador. ' . ( $facts ? 'Última comprobación: ' . esc_html( wp_date( 'j M Y, H:i', $facts ) ) . '.' : 'Todavía no se ha hecho.' ) . '</p></div><div><button type="button" class="button button-primary" id="espx-verify" data-steps="' . esc_attr( implode( ',', array_keys( Checklist_Checks::targets() ) ) ) . '">Comprobar la web</button> <span id="espx-verify-out" aria-live="polite"></span></div></section>';
+		Menu::open( 'espx-seo-checklist', __( 'Checklist', 'espx-seo' ), __( 'What the plugin can’t do for you, explained so you can work without opening the ebooks. When the website allows it to be checked, you will see “Not met” or “Review” with the reason.', 'espx-seo' ) );
+		echo '<section class="espx-card espx-verify"><div><strong>' . esc_html__( 'Validation against the website', 'espx-seo' ) . '</strong><p>' . esc_html__( 'Downloads the home page, a category, a product page and a post as a search engine would.', 'espx-seo' ) . '</p><p>' . esc_html( $facts ? sprintf( /* translators: %s: date and time */ __( 'Last check: %s.', 'espx-seo' ), wp_date( 'j M Y, H:i', $facts ) ) : __( 'Not done yet.', 'espx-seo' ) ) . '</p></div><div><button type="button" class="button button-primary" id="espx-verify" data-steps="' . esc_attr( implode( ',', array_keys( Checklist_Checks::targets() ) ) ) . '">' . esc_html__( 'Check the website', 'espx-seo' ) . '</button> <span id="espx-verify-out" aria-live="polite"></span></div></section>';
 
-		echo '<div class="espx-filters" role="group" aria-label="Filtrar por estado"><button type="button" class="button" data-filter="" aria-pressed="true">Todas <span>' . count( $items ) . '</span></button>';
+		echo '<div class="espx-filters" role="group" aria-label="' . esc_attr__( 'Filter by status', 'espx-seo' ) . '"><button type="button" class="button" data-filter="" aria-pressed="true">' . esc_html__( 'All', 'espx-seo' ) . ' <span>' . count( $items ) . '</span></button>';
 		foreach ( self::labels() as $status => $label ) {
-			printf( '<button type="button" class="button" data-filter="%s" aria-pressed="false">%s <span>%d</span></button>', esc_attr( $status ), esc_html( 'ok' === $status ? 'Por confirmar' : $label ), (int) ( $counts[ $status ] ?? 0 ) );
+			printf( '<button type="button" class="button" data-filter="%s" aria-pressed="false">%s <span>%d</span></button>', esc_attr( $status ), esc_html( 'ok' === $status ? __( 'To confirm', 'espx-seo' ) : $label ), (int) ( $counts[ $status ] ?? 0 ) );
 		}
-		echo '<label for="espx-phase" class="screen-reader-text">Fase</label><select id="espx-phase"><option value="">Todas las fases</option>';
+		echo '<label for="espx-phase" class="screen-reader-text">' . esc_html__( 'Phase', 'espx-seo' ) . '</label><select id="espx-phase"><option value="">' . esc_html__( 'All phases', 'espx-seo' ) . '</option>';
 		foreach ( Checklist_Items::phases() as $n => $title ) {
 			printf( '<option value="%d" %s>%s</option>', (int) $n, selected( $n, $phase, false ), esc_html( $title ) );
 		}
-		echo '</select></div><p id="espx-empty" hidden>No hay acciones con ese filtro.</p>';
+		echo '</select></div><p id="espx-empty" hidden>' . esc_html__( 'There are no actions with that filter.', 'espx-seo' ) . '</p>';
 
 		foreach ( Checklist_Items::areas() as $area => $title ) {
 			$group = array_filter( $items, static fn( $item ) => $area === $item['area'] );
@@ -206,7 +206,7 @@ final class Checklist {
 			echo '</section>';
 		}
 		Menu::form( 'espx_checklist_csv' );
-		echo '<p><button class="button">Descargar en CSV</button></p></form>';
+		echo '<p><button class="button">' . esc_html__( 'Download as CSV', 'espx-seo' ) . '</button></p></form>';
 		Menu::close();
 	}
 
@@ -224,16 +224,16 @@ final class Checklist {
 		foreach ( $item['steps'] as $step ) {
 			echo '<li>' . esc_html( $step ) . '</li>';
 		}
-		echo '</ol><p class="espx-item-meta">' . ( $item['link'] ? '<a href="' . esc_url( admin_url( $item['link'] ) ) . '">Ir a hacerlo</a>' : '' ) . '<span>Fase ' . (int) $item['phase'] . '</span>' . ( $item['every'] ? '<span>Repasar cada ' . (int) $item['every'] . ' días</span>' : '' ) . ( $item['check'] ? '' : '<span>No se puede comprobar desde la web</span>' ) . '<span class="espx-ref" title="Volumen y página del ebook">' . esc_html( $item['ref'] ) . '</span></p>';
-		echo '<fieldset><legend class="screen-reader-text">Estado de «' . esc_html( $item['title'] ) . '»</legend>';
+		echo '</ol><p class="espx-item-meta">' . ( $item['link'] ? '<a href="' . esc_url( admin_url( $item['link'] ) ) . '">' . esc_html__( 'Go and do it', 'espx-seo' ) . '</a>' : '' ) . '<span>' . esc_html( sprintf( /* translators: %d: phase number */ __( 'Phase %d', 'espx-seo' ), $item['phase'] ) ) . '</span>' . ( $item['every'] ? '<span>' . esc_html( sprintf( /* translators: %d: number of days */ __( 'Review every %d days', 'espx-seo' ), $item['every'] ) ) . '</span>' : '' ) . ( $item['check'] ? '' : '<span>' . esc_html__( 'It can’t be checked from the website', 'espx-seo' ) . '</span>' ) . '<span class="espx-ref" title="' . esc_attr__( 'Ebook volume and page', 'espx-seo' ) . '">' . esc_html( $item['ref'] ) . '</span></p>';
+		echo '<fieldset><legend class="screen-reader-text">' . esc_html( sprintf( /* translators: %s: action title */ __( 'Status of “%s”', 'espx-seo' ), $item['title'] ) ) . '</legend>';
 		foreach ( array(
-			''     => 'Pendiente',
-			'done' => 'Hecha',
-			'na'   => 'No aplica',
+			''     => __( 'Pending', 'espx-seo' ),
+			'done' => __( 'Done', 'espx-seo' ),
+			'na'   => __( 'Not applicable', 'espx-seo' ),
 		) as $value => $label ) {
 			printf( '<label><input type="radio" name="state-%s" value="%s" %s> %s</label>', $e, esc_attr( $value ), checked( $value, $result['state'], false ), esc_html( $label ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- Los atributos ya están escapados.
 		}
-		echo '<span class="espx-item-date">' . esc_html( self::date_text( $result ) ) . '</span></fieldset><label for="note-' . $e . '">Notas</label><textarea id="note-' . $e . '" rows="2" class="large-text" maxlength="2000">' . esc_textarea( $result['note'] ) . '</textarea><span class="espx-saved" aria-live="polite"></span></div></details>'; // phpcs:ignore WordPress.Security.EscapeOutput -- Los atributos ya están escapados.
+		echo '<span class="espx-item-date">' . esc_html( self::date_text( $result ) ) . '</span></fieldset><label for="note-' . $e . '">' . esc_html__( 'Notes', 'espx-seo' ) . '</label><textarea id="note-' . $e . '" rows="2" class="large-text" maxlength="2000">' . esc_textarea( $result['note'] ) . '</textarea><span class="espx-saved" aria-live="polite"></span></div></details>'; // phpcs:ignore WordPress.Security.EscapeOutput -- Los atributos ya están escapados.
 	}
 
 	/**
@@ -243,7 +243,7 @@ final class Checklist {
 	 * @return string
 	 */
 	private static function date_text( array $result ): string {
-		return $result['state'] && $result['date'] ? 'Marcada el ' . wp_date( get_option( 'date_format' ), $result['date'] ) : '';
+		return $result['state'] && $result['date'] ? sprintf( /* translators: %s: date */ __( 'Marked on %s', 'espx-seo' ), wp_date( get_option( 'date_format' ), $result['date'] ) ) : '';
 	}
 
 	/* ---------- Acciones ---------- */
@@ -319,7 +319,7 @@ final class Checklist {
 		$put  = static fn( array $row ) => fputcsv( $out, array_map( static fn( $v ) => preg_match( '/^[=+\-@\t\r]/', (string) $v ) ? "'" . $v : (string) $v, $row ), ';', '"', '' );
 		$eval = self::evaluate_all();
 		$area = Checklist_Items::areas();
-		$put( array( 'Fase', 'Área', 'Acción', 'Estado', 'Resultado de la comprobación', 'Pasos', 'Notas', 'Fecha', 'Ebook' ) );
+		$put( array( __( 'Phase', 'espx-seo' ), __( 'Area', 'espx-seo' ), __( 'Action', 'espx-seo' ), __( 'State', 'espx-seo' ), __( 'Check result', 'espx-seo' ), __( 'Steps', 'espx-seo' ), __( 'Notes', 'espx-seo' ), __( 'Date', 'espx-seo' ), __( 'Ebook', 'espx-seo' ) ) );
 		foreach ( Checklist_Items::all() as $id => $item ) {
 			$r = $eval[ $id ];
 			$put( array( $item['phase'], $area[ $item['area'] ], $item['title'], $r['label'], $r['text'], implode( "\n", $item['steps'] ), $r['note'], $r['date'] ? wp_date( 'Y-m-d', $r['date'] ) : '', $item['ref'] ) );

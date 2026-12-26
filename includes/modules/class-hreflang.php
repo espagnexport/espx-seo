@@ -7,6 +7,7 @@
 
 namespace Espx\SEO\Modules;
 
+use Espx\SEO\Languages;
 use Espx\SEO\Support;
 
 defined( 'ABSPATH' ) || exit;
@@ -27,13 +28,7 @@ final class Hreflang {
 	 * @return string
 	 */
 	public static function handled(): string {
-		if ( defined( 'POLYLANG_VERSION' ) ) {
-			return 'Polylang';
-		}
-		if ( defined( 'ICL_SITEPRESS_VERSION' ) ) {
-			return 'WPML';
-		}
-		return defined( 'TRP_PLUGIN_VERSION' ) ? 'TranslatePress' : '';
+		return Languages::plugin();
 	}
 
 	/**

@@ -16,7 +16,7 @@ final class Plugin {
 	 * Carga los módulos.
 	 */
 	public static function boot(): void {
-		add_action( 'init', static fn() => load_plugin_textdomain( 'espx-seo', false, dirname( plugin_basename( ESPX_SEO_FILE ) ) . '/languages' ), 1 );
+		Languages::register();
 		add_action( 'init', array( Installer::class, 'maybe_upgrade' ), 5 );
 
 		$head = ! self::conflict() || Options::on( 'force_head' );

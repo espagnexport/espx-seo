@@ -41,7 +41,7 @@ final class Form {
 		if ( $f['help'] || $f['ref'] ) {
 			echo '<p class="espx-help" id="' . esc_attr( $id ) . '-help">' . esc_html( $f['help'] );
 			if ( $f['ref'] ) {
-				echo ' <span class="espx-ref" title="Volumen y página del ebook">' . esc_html( $f['ref'] ) . '</span>';
+				echo ' <span class="espx-ref" title="' . esc_attr__( 'Ebook volume and page', 'espx-seo' ) . '">' . esc_html( $f['ref'] ) . '</span>';
 			}
 			echo '</p>';
 		}
@@ -161,7 +161,7 @@ final class Form {
 		}
 		echo '</div><template>';
 		self::one_row( $name, $id, $f, '__i__', array() );
-		echo '</template><button type="button" class="button espx-add">Añadir</button></div>';
+		echo '</template><button type="button" class="button espx-add">' . esc_html__( 'Add', 'espx-seo' ) . '</button></div>';
 	}
 
 	/**
@@ -187,7 +187,7 @@ final class Form {
 			self::control( $name . '[' . $i . '][' . $key . ']', $cid, $def, $row[ $key ] ?? '' );
 			echo '</div>';
 		}
-		echo '</div><button type="button" class="button-link espx-remove">Quitar</button></div>';
+		echo '</div><button type="button" class="button-link espx-remove">' . esc_html__( 'Remove', 'espx-seo' ) . '</button></div>';
 	}
 
 	/**

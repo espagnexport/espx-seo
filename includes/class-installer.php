@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /** Tablas propias, tareas programadas y actualización de esquema. */
 final class Installer {
 
-	private const DB = '1';
+	private const DB = '2';
 
 	/**
 	 * Crea las tablas y programa las tareas.
@@ -42,6 +42,7 @@ final class Installer {
 	public static function maybe_upgrade(): void {
 		if ( self::DB !== get_option( 'espx_seo_db' ) ) {
 			self::tables();
+			self::release_texts();
 		}
 		if ( get_option( 'espx_seo_flush' ) ) {
 			add_action(
@@ -51,6 +52,22 @@ final class Installer {
 					delete_option( 'espx_seo_flush' );
 				}
 			);
+		}
+	}
+
+	/**
+	 * Hasta la versión 1.2.0 los textos por defecto se guardaban en español. Si no se han modificado, pasan a seguir el idioma del sitio.
+	 */
+	private static function release_texts(): void {
+		$saved = (array) get_option( Options::KEY, array() );
+		$old   = array(
+			'desc_product_cat' => 'Compra %term% online.[ Elige entre %count% productos][ de %brands%].[ %benefit%.]',
+			'crumbs_home'      => 'Inicio',
+		);
+		$clean = array_diff_key( $saved, array_intersect_assoc( array_intersect_key( $saved, $old ), $old ) );
+		if ( count( $clean ) < count( $saved ) ) {
+			update_option( Options::KEY, $clean, true );
+			Options::flush();
 		}
 	}
 
@@ -99,6 +116,7 @@ CREATE TABLE {$p}audit (
   otype varchar(32) NOT NULL,
   oid bigint(20) unsigned NOT NULL,
   label varchar(191) NOT NULL DEFAULT '',
+  lang varchar(20) NOT NULL DEFAULT '',
   url_key char(32) NOT NULL DEFAULT '',
   title_key char(32) NOT NULL DEFAULT '',
   desc_key char(32) NOT NULL DEFAULT '',

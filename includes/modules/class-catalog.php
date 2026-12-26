@@ -133,14 +133,14 @@ final class Catalog {
 		$text = '';
 		$life = self::life( $product->get_id() );
 		if ( 'discontinued' === $life ) {
-			$text = __( 'Este producto ya no se fabrica o ha dejado de venderse. Más abajo tienes alternativas disponibles.', 'espx-seo' );
+			$text = __( 'This product is no longer made or sold. You will find available alternatives below.', 'espx-seo' );
 		} elseif ( ! $product->is_in_stock() ) {
 			$date = (string) Support::meta( 'post', $product->get_id(), 'restock_date' );
 			if ( $date && $date >= wp_date( 'Y-m-d' ) ) {
-				/* translators: %s: fecha */
-				$text = sprintf( __( 'Agotado temporalmente. Reposición prevista: %s.', 'espx-seo' ), wp_date( get_option( 'date_format' ), strtotime( $date . ' 12:00' ) ) );
+				/* translators: %s: date */
+				$text = sprintf( __( 'Temporarily out of stock. Expected back: %s.', 'espx-seo' ), wp_date( get_option( 'date_format' ), strtotime( $date . ' 12:00' ) ) );
 			} elseif ( 'restock' === $life ) {
-				$text = __( 'Agotado temporalmente. Volverá a estar disponible.', 'espx-seo' );
+				$text = __( 'Temporarily out of stock. It will be available again.', 'espx-seo' );
 			}
 		}
 		if ( '' !== $text ) {
@@ -183,6 +183,6 @@ final class Catalog {
 			return '';
 		}
 		Content::styles();
-		return '<section class="espx-block espx-alternatives alignwide"><h2>' . esc_html__( 'Alternativas disponibles', 'espx-seo' ) . '</h2>' . $cards . '</section>';
+		return '<section class="espx-block espx-alternatives alignwide"><h2>' . esc_html__( 'Available alternatives', 'espx-seo' ) . '</h2>' . $cards . '</section>';
 	}
 }

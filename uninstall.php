@@ -22,3 +22,6 @@ foreach ( array( $wpdb->postmeta, $wpdb->termmeta, $wpdb->usermeta ) as $espx_ta
 foreach ( array( 'espx_seo', 'espx_seo_db', 'espx_seo_flush', 'espx_seo_audit', 'espx_seo_roadmap', 'espx_seo_checklist', 'espx_seo_facts', 'espx_seo_vitals' ) as $espx_option ) {
 	delete_option( $espx_option );
 }
+foreach ( array( '_transient_espx_', '_transient_timeout_espx_' ) as $espx_prefix ) {
+	$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE option_name LIKE %s', $wpdb->options, $wpdb->esc_like( $espx_prefix ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- No hay función de WordPress para esta consulta.
+}
