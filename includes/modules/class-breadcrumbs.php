@@ -21,6 +21,10 @@ final class Breadcrumbs {
 	 */
 	public static function register(): void {
 		add_shortcode( 'espx_breadcrumbs', array( self::class, 'html' ) );
+		add_filter( 'post_link_category', array( self::class, 'link' ), 20, 3 );
+		add_filter( 'wc_product_post_type_link_product_cat', array( self::class, 'link' ), 20, 3 );
+		add_filter( 'woocommerce_breadcrumb_main_term', array( self::class, 'store' ), 20 );
+		add_filter( 'block_core_breadcrumbs_post_type_settings', array( self::class, 'core' ), 20, 3 );
 		if ( Options::on( 'crumbs_auto' ) ) {
 			add_filter( 'the_content', array( self::class, 'prepend' ), 5 );
 		}
@@ -69,7 +73,67 @@ final class Breadcrumbs {
 	}
 
 	/**
-	 * Categoría principal: la más profunda, o la que marque el filtro del tema.
+	 * Categoría principal elegida en la ficha, si el contenido sigue en ella.
+	 *
+	 * @param int    $id       Identificador.
+	 * @param string $taxonomy Taxonomía.
+	 * @return \WP_Term|null
+	 */
+	public static function chosen( int $id, string $taxonomy ): ?\WP_Term {
+		$term  = (int) Support::meta( 'post', $id, 'main_cat' );
+		$terms = $term ? get_the_terms( $id, $taxonomy ) : array();
+		foreach ( is_array( $terms ) ? $terms : array() as $one ) {
+			if ( $one->term_id === $term ) {
+				return $one;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Usa la categoría elegida en los enlaces permanentes que la incluyen.
+	 *
+	 * @param mixed $term  Categoría que usaría WordPress o WooCommerce.
+	 * @param mixed $terms Categorías del contenido.
+	 * @param mixed $post  Contenido.
+	 * @return mixed
+	 */
+	public static function link( mixed $term, mixed $terms, mixed $post ): mixed {
+		$post = get_post( $post );
+		return $post ? Support::either( self::chosen( $post->ID, 'product' === $post->post_type ? 'product_cat' : 'category' ), $term ) : $term;
+	}
+
+	/**
+	 * Usa la categoría elegida en las migas de WooCommerce, que no indican el producto.
+	 *
+	 * @param mixed $term Categoría que usaría WooCommerce.
+	 * @return mixed
+	 */
+	public static function store( mixed $term ): mixed {
+		return is_singular( 'product' ) ? Support::either( self::chosen( get_queried_object_id(), 'product_cat' ), $term ) : $term;
+	}
+
+	/**
+	 * Usa la categoría elegida en el bloque Migas de WordPress.
+	 *
+	 * @param mixed $settings Ajustes del bloque.
+	 * @param mixed $type     Tipo de contenido.
+	 * @param mixed $id       Identificador.
+	 * @return mixed
+	 */
+	public static function core( mixed $settings, mixed $type, mixed $id ): mixed {
+		$term = 'post' === $type ? self::chosen( (int) $id, 'category' ) : null;
+		return $term ? array_merge(
+			(array) $settings,
+			array(
+				'taxonomy' => 'category',
+				'term'     => $term->slug,
+			)
+		) : $settings;
+	}
+
+	/**
+	 * Categoría principal: la elegida en la ficha, la más profunda, o la que marque el filtro del tema.
 	 *
 	 * @param int    $id       Identificador.
 	 * @param string $taxonomy Taxonomía.
@@ -81,7 +145,7 @@ final class Breadcrumbs {
 			return null;
 		}
 		usort( $terms, static fn( $a, $b ) => count( get_ancestors( $b->term_id, $taxonomy, 'taxonomy' ) ) <=> count( get_ancestors( $a->term_id, $taxonomy, 'taxonomy' ) ) );
-		return apply_filters( 'espx_seo_main_term', $terms[0], $terms, $id );
+		return apply_filters( 'espx_seo_main_term', Support::either( self::chosen( $id, $taxonomy ), $terms[0] ), $terms, $id );
 	}
 
 	/**
@@ -126,7 +190,7 @@ final class Breadcrumbs {
 	 * @return string
 	 */
 	public static function prepend( string $content ): string {
-		return is_singular( array( 'post', 'page' ) ) && in_the_loop() && is_main_query() && ! is_front_page() ? self::html() . $content : $content;
+		return is_singular( array( 'post', 'page' ) ) && ! is_front_page() && Support::in_main() && ! Support::placed( 'espx_breadcrumbs' ) ? self::html() . $content : $content;
 	}
 
 	/**

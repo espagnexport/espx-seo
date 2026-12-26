@@ -15,6 +15,11 @@ defined( 'ABSPATH' ) || exit;
 final class Robots {
 
 	/**
+	 * Nombre reservado que expresa el uso, no un bot (borrador del IETF draft-kelley-aipref-training-preference-signal).
+	 */
+	private const NO_TRAINING = '__usage_ai-training';
+
+	/**
 	 * Conecta el módulo con WordPress.
 	 */
 	public static function register(): void {
@@ -83,6 +88,10 @@ final class Robots {
 		}
 		if ( $blocked ) {
 			$lines = array_merge( $lines, array( '', __( '# AI bots blocked by Espx SEO', 'espx-seo' ) ), $blocked, array( 'Disallow: /' ) );
+		}
+		// Preferencia común de OpenAI, Google, Microsoft y Anthropic. El grupo «*» no la activa: necesita el suyo.
+		if ( ! Options::on( 'bots_training' ) && false === stripos( $output, self::NO_TRAINING ) ) {
+			$lines = array_merge( $lines, array( '', 'User-agent: ' . self::NO_TRAINING, 'Disallow: /' ) );
 		}
 		return implode( "\n", $lines ) . "\n";
 	}

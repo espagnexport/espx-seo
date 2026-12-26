@@ -140,7 +140,7 @@ final class Fields {
 					'h_ai'            => array( 'heading', __( 'AI bots and answer engines', 'espx-seo' ) ),
 					'bots_search'     => array( 'check', __( 'Allow AI search bots', 'espx-seo' ), __( 'OAI-SearchBot, Claude-SearchBot, PerplexityBot. Blocking them keeps you out of their cited answers.', 'espx-seo' ), 1, null, 'V2 p.85' ),
 					'bots_user'       => array( 'check', __( 'Allow visits requested by a user', 'espx-seo' ), __( 'ChatGPT-User, Claude-User, Perplexity-User. Some operators warn that they may not follow robots.txt.', 'espx-seo' ), 1, null, 'V2 p.84' ),
-					'bots_training'   => array( 'check', __( 'Allow training bots', 'espx-seo' ), __( 'GPTBot, ClaudeBot, Google-Extended, CCBot and similar. It is a business decision: it does not affect your ranking on Google.', 'espx-seo' ), 1, null, 'V2 p.83' ),
+					'bots_training'   => array( 'check', __( 'Allow training bots', 'espx-seo' ), __( 'GPTBot, ClaudeBot, Google-Extended, CCBot and similar. It is a business decision: it does not affect your ranking on Google. When off, robots.txt also carries the shared signal of OpenAI, Google, Microsoft and Anthropic.', 'espx-seo' ), 1, null, 'V2 p.83' ),
 					'bot_log'         => array( 'check', __( 'Count bot visits and traffic from AI assistants', 'espx-seo' ), __( 'Daily totals only, no IP addresses or personal data. With full-page caching the count is lower than reality.', 'espx-seo' ), 1, null, 'V2 p.118' ),
 					'h_indexnow'      => array( 'heading', 'IndexNow' ),
 					'indexnow_on'     => array( 'check', __( 'Notify Bing and other search engines of changes', 'espx-seo' ), __( 'Sends the addresses of published, modified or removed pages to IndexNow a few minutes after the change. Google does not take part. Leave it off if another plugin already does it.', 'espx-seo' ), 0 ),
@@ -254,7 +254,7 @@ final class Fields {
 					'schema_list'      => array( 'check', __( 'Product listings (ItemList)', 'espx-seo' ), '', 1, null, 'V1 p.79' ),
 					'schema_product'   => array( 'check', __( 'Extend WooCommerce’s Product', 'espx-seo' ), __( 'Brand, attributes, returns policy, shipping, video and retired status.', 'espx-seo' ), 1, null, 'V1 p.82 · V2 p.94' ),
 					'schema_group'     => array( 'check', __( 'Variable products as ProductGroup', 'espx-seo' ), __( 'Each variation with its own price, stock and GTIN. Only if it varies by color, size, material or pattern.', 'espx-seo' ), 1, null, 'V2 p.108' ),
-					'schema_faq'       => array( 'check', __( 'FAQs (FAQPage)', 'espx-seo' ), __( 'Google stopped showing this rich result in May 2026. It is kept for semantic clarity, with no promise of visibility.', 'espx-seo' ), 1, null, 'V2 p.66' ),
+					'schema_faq'       => array( 'check', __( 'FAQs (FAQPage)', 'espx-seo' ), __( 'Google stopped showing this rich result in May 2026. It is kept for semantic clarity, with no promise of visibility. Questions written with the Details and Accordion blocks are included if they end with a question mark.', 'espx-seo' ), 1, null, 'V2 p.66' ),
 					'brand_attributes' => array( 'text', __( 'Attributes that contain the brand', 'espx-seo' ), __( 'If you don’t use WooCommerce’s Brands taxonomy. Example: brand, maker', 'espx-seo' ), 'marca, marque, brand' ),
 					'brand_own'        => array( 'check', __( 'Use my company as the brand if the product has none', 'espx-seo' ), __( 'Only for manufacturers or own brands.', 'espx-seo' ), 0 ),
 				),
@@ -269,7 +269,7 @@ final class Fields {
 					'stock_alt'       => array( 'number', __( 'Alternatives on out-of-stock product pages', 'espx-seo' ), __( 'Number of available products suggested. 0 to show none.', 'espx-seo' ), 4, null, 'V1 p.93' ),
 					'retire_days'     => array( 'number', __( 'Days before redirecting a discontinued product', 'espx-seo' ), __( 'The product page stays visible with alternatives and then sends a 301 to its destination. 0 to never redirect.', 'espx-seo' ), 180, null, 'V1 p.93' ),
 					'h_modules'       => array( 'heading', __( 'Modules on categories and product pages', 'espx-seo' ) ),
-					'auto_modules'    => array( 'check', __( 'Insert the modules automatically', 'espx-seo' ), __( 'If you use Elementor or a block theme, turn it off and use the shortcodes.', 'espx-seo' ), 1, null, 'V2 p.65' ),
+					'auto_modules'    => array( 'check', __( 'Insert the modules automatically', 'espx-seo' ), __( 'Works with classic and block themes. A module placed by hand with its shortcode is not repeated. If you use Elementor, turn this off.', 'espx-seo' ), 1, null, 'V2 p.65' ),
 					'related_cats'    => array( 'number', __( 'Related categories per page', 'espx-seo' ), __( 'Manual ones first, by weight; then subcategories and sibling categories. 0 to show none.', 'espx-seo' ), 6, null, 'V2 p.63' ),
 					'selection'       => array(
 						'select',
@@ -447,6 +447,9 @@ final class Fields {
 			'canonical' => array( 'url', __( 'Canonical URL', 'espx-seo' ), __( 'Only if this content is a duplicate of another URL.', 'espx-seo' ), '', null, 'V2 p.92' ),
 			'og_image'  => array( 'url', __( 'Sharing image', 'espx-seo' ), __( 'Empty: the featured image is used.', 'espx-seo' ), '' ),
 		);
+		if ( 'post' === $kind && ( $product || 'post' === $context ) ) {
+			$groups[ array_key_first( $groups ) ]['main_cat'] = array( 'term', __( 'Main category', 'espx-seo' ), __( 'For breadcrumbs, titles and, if your permalinks include the category, the address. It must also be ticked in this content. Empty: chosen automatically.', 'espx-seo' ), 0, array( 'taxonomy' => $product ? 'product_cat' : 'category' ) );
+		}
 
 		if ( $product ) {
 			$groups[ __( 'Quotable summary', 'espx-seo' ) ]     = array(

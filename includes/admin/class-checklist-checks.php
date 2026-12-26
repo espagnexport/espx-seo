@@ -1195,7 +1195,9 @@ final class Checklist_Checks {
 	 * @return array
 	 */
 	private static function c_faq(): array {
+		global $wpdb;
 		$n    = self::meta_count( 'faq' ) + self::meta_count( 'faq', 'term' );
+		$n   += (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE post_status = 'publish' AND post_type NOT LIKE %s AND ( post_content LIKE %s OR post_content LIKE %s )", $wpdb->posts, 'wp\\_%', '%?</summary>%', '%?</span>%</h_><!-- /wp:accordion-heading -->%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- No hay función de WordPress para esta consulta.
 		$page = Key_Pages::get( 'faq' );
 		$down = self::page_down( 'faq' );
 		if ( '' !== $down ) {

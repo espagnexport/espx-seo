@@ -22,7 +22,7 @@ Requisitos: PHP 8.1, WordPress 6.4. WooCommerce es opcional: todo debe funcionar
 | `includes/class-updater.php` | Actualizaciones desde las *releases* de GitHub. |
 | `includes/class-support.php` | Utilidades: rutas, recortes, metadatos, JSON-LD. |
 | `includes/modules/` | Lo que afecta a la web pública, un archivo por tema. |
-| `includes/admin/` | Pantallas del panel, ficha de cada contenido, auditoría y checklist. `class-access.php` prueba el acceso de los bots y `class-reader.php` muestra lo que lee un asistente. |
+| `includes/admin/` | Pantallas del panel, ficha de cada contenido, auditoría y checklist. `class-access.php` prueba el acceso de los bots `class-reader.php` muestra lo que lee un asistente y `class-site-editor.php` pone el panel del editor del sitio. |
 | `assets/` | JavaScript y CSS escritos a mano, sin compilación ni dependencias. |
 | `languages/` | `.pot`, `.po` y los `.mo` y `.l10n.php` generados. |
 
@@ -67,6 +67,14 @@ No hay pruebas automáticas. Comprueba los cambios en un WordPress local con `WP
 - No bloquees en `robots.txt` nada que lleve `noindex`, ni combines `noindex` con un canonical a otra URL.
 - Para rutas y redirecciones usa `Languages::home()` y `Support::path()`. `home_url()` cambia con el idioma cuando hay un plugin multilingüe.
 - No llames a `Fields` ni a `Options` antes de `after_setup_theme`: WordPress avisa de que las traducciones se cargan demasiado pronto.
+
+**Editor de bloques y temas FSE**
+- Prueba cada cambio con un tema de bloques y con uno clásico.
+- Lee el contenido guardado con `Support::expand()` o `Support::plain()`: resuelven los patrones y no pierden el texto de ningún bloque.
+- Todo lo que se añade a `the_content` se protege con `Support::in_main()` (bucles y extractos) y `Support::placed()` (no repetir lo colocado a mano en una plantilla).
+- Los atributos que se añaden a bloques del núcleo (`espxNoSnippet`) se guardan solo en el comentario del bloque y se aplican al pintar: el contenido sigue siendo válido sin el plugin.
+- Los bloques de productos no llaman a todos los ganchos de las plantillas clásicas de WooCommerce. Los listados se filtran en `query_loop_block_query_vars`.
+- El editor de entradas usa la caja de `Metabox`; el editor del sitio, el panel de `Site_Editor`. No cargues los dos a la vez: la caja pisaría los cambios del panel.
 
 ## Tareas frecuentes
 

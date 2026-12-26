@@ -48,6 +48,7 @@ final class Content {
 		foreach ( $codes as $tag => $method ) {
 			add_shortcode( $tag, static fn( $atts = array() ) => self::$method( (array) $atts ) );
 		}
+		Support::watch();
 		add_action( 'wp_enqueue_scripts', static fn() => wp_register_style( 'espx-seo', ESPX_SEO_URL . 'assets/front.css', array(), ESPX_SEO_VERSION ) );
 		add_filter( 'the_content', array( self::class, 'append' ), 30 );
 
@@ -67,12 +68,12 @@ final class Content {
 	}
 
 	/**
-	 * Preguntas que se han pintado en la página.
+	 * Preguntas que se han pintado en la página, con los campos del plugin o con bloques.
 	 *
 	 * @return array
 	 */
 	public static function rendered_faq(): array {
-		return array_values( self::$faq );
+		return array_values( self::$faq + Blocks::questions() );
 	}
 
 	/**
@@ -538,14 +539,18 @@ final class Content {
 		if ( ! is_tax() || ! Facets::is_clean() ) {
 			return;
 		}
-		echo self::links() . self::selection() . self::compare() . self::guide() . self::faq() . self::related(); // phpcs:ignore WordPress.Security.EscapeOutput -- Cada bloque escapa su salida.
+		foreach ( array( 'links', 'selection', 'compare', 'guide', 'faq', 'related' ) as $name ) {
+			echo Support::in_layout( 'espx_' . $name ) ? '' : self::$name(); // phpcs:ignore WordPress.Security.EscapeOutput -- Cada bloque escapa su salida.
+		}
 	}
 
 	/**
 	 * Pinta los módulos de la ficha.
 	 */
 	public static function product_modules(): void {
-		echo ( Options::on( 'product_summary' ) ? self::summary() : '' ) . self::compare() . self::faq(); // phpcs:ignore WordPress.Security.EscapeOutput -- Cada bloque escapa su salida.
+		foreach ( Options::on( 'product_summary' ) ? array( 'summary', 'compare', 'faq' ) : array( 'compare', 'faq' ) as $name ) {
+			echo Support::placed( 'espx_' . $name ) ? '' : self::$name(); // phpcs:ignore WordPress.Security.EscapeOutput -- Cada bloque escapa su salida.
+		}
 	}
 
 	/**
@@ -555,12 +560,11 @@ final class Content {
 	 * @return string
 	 */
 	public static function append( string $content ): string {
-		if ( ! is_singular() || is_singular( 'product' ) || ! in_the_loop() || ! is_main_query() || get_the_ID() !== get_queried_object_id() || post_password_required() ) {
+		if ( is_singular( 'product' ) || ! Support::in_main() ) {
 			return $content;
 		}
-		$raw   = (string) get_post_field( 'post_content', get_the_ID() );
-		$tail  = has_shortcode( $raw, 'espx_products' ) ? '' : self::products();
-		$tail .= has_shortcode( $raw, 'espx_faq' ) || self::$faq ? '' : self::faq();
+		$tail  = Support::placed( 'espx_products' ) ? '' : self::products();
+		$tail .= Support::placed( 'espx_faq' ) || self::$faq ? '' : self::faq();
 		$html  = '';
 		foreach ( (array) Support::meta( 'post', get_the_ID(), 'sources' ) as $row ) {
 			if ( is_array( $row ) && $row['url'] ) {

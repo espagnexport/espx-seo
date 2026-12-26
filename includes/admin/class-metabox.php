@@ -10,6 +10,7 @@ namespace Espx\SEO\Admin;
 use Espx\SEO\Fields;
 use Espx\SEO\Modules\Catalog;
 use Espx\SEO\Modules\Meta;
+use Espx\SEO\Modules\Redirects;
 use Espx\SEO\Support;
 
 defined( 'ABSPATH' ) || exit;
@@ -172,9 +173,12 @@ final class Metabox {
 		}
 		if ( '' === $value || 0 === $value || array() === $value ) {
 			delete_metadata( $kind, $id, '_espx_' . $key );
-			return;
+		} else {
+			update_metadata( $kind, $id, '_espx_' . $key, wp_slash( $value ) );
 		}
-		update_metadata( $kind, $id, '_espx_' . $key, wp_slash( $value ) );
+		if ( 'main_cat' === $key && 'post' === $kind ) {
+			Redirects::compare_post( $id ); // La categoría principal puede formar parte de la dirección.
+		}
 	}
 
 	/**

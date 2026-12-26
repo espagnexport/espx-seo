@@ -105,6 +105,10 @@ final class Templates {
 			$vars['category'] = static function () use ( $id ): string {
 				$taxonomy = 'product' === get_post_type( $id ) ? 'product_cat' : 'category';
 				$terms    = get_the_terms( $id, $taxonomy );
+				$chosen   = Breadcrumbs::chosen( $id, $taxonomy );
+				if ( $chosen ) {
+					return html_entity_decode( $chosen->name, ENT_QUOTES, 'UTF-8' );
+				}
 				return $terms && ! is_wp_error( $terms ) ? html_entity_decode( $terms[0]->name, ENT_QUOTES, 'UTF-8' ) : '';
 			};
 			if ( $post && 'product' === $post->post_type && Plugin::woo() ) {
@@ -149,7 +153,7 @@ final class Templates {
 		}
 		$text = Support::plain( $post->post_excerpt );
 		if ( mb_strlen( $text ) < 50 ) {
-			$text = trim( $text . ' ' . Support::plain( (string) Support::meta( 'post', $post->ID, 'what' ) ) . ' ' . Support::plain( (string) preg_replace( '/<h([1-6])\b.*?<\/h\1>/is', ' ', $post->post_content ) ) );
+			$text = trim( $text . ' ' . Support::plain( (string) Support::meta( 'post', $post->ID, 'what' ) ) . ' ' . Support::plain( (string) preg_replace( array( '/<h([1-6])\b.*?<\/h\1>/is', '/<span[^>]*\bdata-nosnippet\b.*?<\/span>/is' ), ' ', Support::expand( $post->post_content, array_merge( Support::SILENT, array( 'nosnippet' ) ) ) ) ) );
 		}
 		return Support::cut( $text, 155 );
 	}

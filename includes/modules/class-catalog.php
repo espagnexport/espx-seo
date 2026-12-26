@@ -19,6 +19,7 @@ final class Catalog {
 	 * Conecta el módulo con WordPress.
 	 */
 	public static function register(): void {
+		add_filter( 'query_loop_block_query_vars', array( self::class, 'loop' ), 20 );
 		add_filter( 'posts_clauses', array( self::class, 'listing' ), 2000, 2 );
 		add_filter( 'woocommerce_product_is_visible', array( self::class, 'visible' ), 20, 2 );
 		add_action( 'template_redirect', array( self::class, 'lifecycle' ), 2 );
@@ -30,6 +31,19 @@ final class Catalog {
 	}
 
 	/**
+	 * Marca los listados de productos hechos con bloques, que no pasan por la comprobación de visibilidad de WooCommerce.
+	 *
+	 * @param array $query Consulta o parámetros.
+	 * @return array
+	 */
+	public static function loop( array $query ): array {
+		if ( array( 'product' ) === (array) ( $query['post_type'] ?? '' ) ) {
+			$query['espx_loop'] = true;
+		}
+		return $query;
+	}
+
+	/**
 	 * Lo retirado desaparece de los listados; lo agotado y lo descatalogado van al final, sin alterar el orden elegido.
 	 *
 	 * @param array     $clauses Partes de la consulta SQL.
@@ -38,12 +52,13 @@ final class Catalog {
 	 */
 	public static function listing( array $clauses, \WP_Query $query ): array {
 		global $wpdb;
-		if ( is_admin() || ! $query->is_main_query() || ! ( $query->is_post_type_archive( 'product' ) || $query->is_tax( get_object_taxonomies( 'product' ) ) ) ) {
+		$loop = (bool) $query->get( 'espx_loop' );
+		if ( ! $loop && ( is_admin() || ! $query->is_main_query() || ! ( $query->is_post_type_archive( 'product' ) || $query->is_tax( get_object_taxonomies( 'product' ) ) ) ) ) {
 			return $clauses;
 		}
 		$clauses['join']  .= " LEFT JOIN {$wpdb->postmeta} espx_life ON ({$wpdb->posts}.ID = espx_life.post_id AND espx_life.meta_key = '_espx_life') ";
 		$clauses['where'] .= " AND (espx_life.meta_value IS NULL OR espx_life.meta_value <> 'gone') ";
-		if ( Options::on( 'stock_last' ) ) {
+		if ( ! $loop && Options::on( 'stock_last' ) ) {
 			$clauses['join']   .= " LEFT JOIN {$wpdb->prefix}wc_product_meta_lookup espx_stock ON {$wpdb->posts}.ID = espx_stock.product_id ";
 			$clauses['orderby'] = "(COALESCE(espx_stock.stock_status, '') = 'outofstock' OR COALESCE(espx_life.meta_value, '') = 'discontinued') ASC" . ( $clauses['orderby'] ? ', ' . $clauses['orderby'] : '' );
 		}
@@ -153,7 +168,7 @@ final class Catalog {
 	 * Pinta las alternativas disponibles.
 	 */
 	public static function alternatives(): void {
-		echo self::alternatives_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- Escapado en Content::cards().
+		echo Support::placed( 'espx_alternatives' ) ? '' : self::alternatives_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- Escapado en Content::cards().
 	}
 
 	/**

@@ -412,10 +412,10 @@ final class Audit {
 		}
 		$url  = (string) get_permalink( $post );
 		$row  = self::row( $post->post_type, $id, get_the_title( $post ), $url, Meta::for_object( array( 'post', $id ), (int) get_option( 'page_on_front' ) === $id ), (string) Support::meta( 'post', $id, 'kw' ) );
-		$html = $post->post_content . ' ' . $post->post_excerpt;
+		$html = Support::expand( $post->post_content ) . ' ' . $post->post_excerpt;
 		self::scan_html( $row, $html );
 
-		$text  = Support::plain( $html . ' ' . Support::meta( 'post', $id, 'what' ) . ' ' . Support::meta( 'post', $id, 'who' ) );
+		$text  = Support::plain( $post->post_content . ' ' . $post->post_excerpt . ' ' . Support::meta( 'post', $id, 'what' ) . ' ' . Support::meta( 'post', $id, 'who' ) );
 		$words = str_word_count( remove_accents( $text ) );
 		$min   = array(
 			'product' => 80,
@@ -624,21 +624,8 @@ final class Audit {
 				}
 			}
 		}
-		// Los temas de bloques guardan la navegación en su propio tipo de contenido.
-		foreach ( get_posts(
-			array(
-				'post_type'      => array( 'wp_navigation', 'wp_template', 'wp_template_part' ),
-				'posts_per_page' => 100,
-				'post_status'    => 'publish',
-			)
-		) as $nav ) {
-			preg_match_all( '/"url":"([^"]+)"|href="([^"]+)"/', $nav->post_content, $found );
-			foreach ( array_filter( array_merge( $found[1], $found[2] ) ) as $url ) {
-				$path = Support::path( stripslashes( $url ) );
-				if ( '' !== $path ) {
-					$count[ md5( $path ) ] = ( $count[ md5( $path ) ] ?? 0 ) + 1;
-				}
-			}
+		foreach ( self::block_links() as $path ) {
+			$count[ md5( $path ) ] = ( $count[ md5( $path ) ] ?? 0 ) + 1;
 		}
 		foreach ( array_chunk( $count, 200, true ) as $chunk ) {
 			foreach ( $chunk as $key => $n ) {
@@ -647,6 +634,49 @@ final class Audit {
 		}
 		// Productos y categorías ya se enlazan desde los listados; las entradas, desde el blog.
 		$wpdb->query( $wpdb->prepare( "UPDATE %i SET issues = TRIM(BOTH ',' FROM CONCAT(issues, ',orphan')) WHERE inlinks = 0 AND otype IN ('page','post') AND oid <> %d", $table, (int) get_option( 'page_on_front' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- No hay función de WordPress para esta consulta.
+	}
+
+	/**
+	 * Rutas enlazadas desde la navegación y las plantillas de un tema de bloques, guardadas o en los archivos del tema.
+	 *
+	 * @return array
+	 */
+	private static function block_links(): array {
+		$parts = array();
+		if ( wp_is_block_theme() ) {
+			foreach ( array( 'wp_template', 'wp_template_part' ) as $type ) {
+				$parts = array_merge( $parts, wp_list_pluck( get_block_templates( array(), $type ), 'content' ) );
+			}
+		}
+		$layout = implode( "\n", $parts );
+		for ( $i = 0; $i < 3; $i++ ) { // Un patrón puede contener otro.
+			$layout = (string) preg_replace_callback( '/<!-- wp:pattern (\{.*?\}) \/-->/s', static fn( $m ) => Support::pattern( (string) ( json_decode( $m[1], true )['slug'] ?? '' ) ), $layout );
+		}
+		$menus = get_posts(
+			array(
+				'post_type'      => 'wp_navigation',
+				'posts_per_page' => 100,
+				'post_status'    => 'publish',
+			)
+		);
+		preg_match_all( '/<!-- wp:navigation (\{.*?\} )?\/?-->/s', $layout, $blocks );
+		$used = array();
+		foreach ( $blocks[1] as $attrs ) {
+			// Un bloque Navegación sin menú elegido muestra el último que se creó.
+			$used[] = (int) ( json_decode( $attrs, true )['ref'] ?? ( $menus[0]->ID ?? 0 ) );
+		}
+		$html = $layout;
+		$all  = $layout;
+		foreach ( $menus as $menu ) {
+			$html .= "\n" . $menu->post_content;
+			$all  .= in_array( $menu->ID, $used, true ) ? "\n" . $menu->post_content : '';
+		}
+		preg_match_all( '/"url":"([^"]+)"|href="([^"]+)"/', $html, $found );
+		$urls = array_map( 'stripslashes', array_filter( array_merge( $found[1], $found[2] ) ) );
+		if ( preg_match( '/<!-- wp:page-list (?!\{[^}]*"parentPageID":[1-9])/', $all ) ) {
+			$urls = array_merge( $urls, array_map( 'get_permalink', get_pages() ) );
+		}
+		return array_filter( array_map( static fn( $url ) => Support::path( (string) $url ), $urls ), 'strlen' );
 	}
 
 	/* ---------- 3. Inspección de una URL ---------- */

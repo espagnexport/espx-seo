@@ -123,14 +123,13 @@ final class Trust {
 	 * @return string
 	 */
 	public static function wrap( string $content ): string {
-		if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() || post_password_required() ) {
+		if ( ! is_singular( 'post' ) || ! Support::in_main() ) {
 			return $content;
 		}
-		$raw = (string) get_post_field( 'post_content', get_the_ID() );
-		if ( Options::on( 'show_updated' ) && ! has_shortcode( $raw, 'espx_updated' ) ) {
+		if ( Options::on( 'show_updated' ) && ! Support::placed( 'espx_updated' ) ) {
 			$content = self::updated() . $content;
 		}
-		if ( Options::on( 'author_box' ) && ! has_shortcode( $raw, 'espx_author' ) ) {
+		if ( Options::on( 'author_box' ) && ! Support::placed( 'espx_author' ) ) {
 			$content .= self::author( (int) get_post_field( 'post_author', get_the_ID() ) );
 		}
 		return $content;

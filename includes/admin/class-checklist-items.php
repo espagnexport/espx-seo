@@ -36,6 +36,19 @@ final class Checklist_Items {
 	}
 
 	/**
+	 * Pantalla donde se edita el menú. Los temas de bloques no tienen Apariencia > Menús:
+	 * abrirla da un error, y el menú se cambia en el editor del sitio.
+	 *
+	 * @return string Vacío si el tema no ofrece ninguna de las dos.
+	 */
+	private static function menu_link(): string {
+		if ( wp_is_block_theme() ) {
+			return 'site-editor.php?path=/navigation';
+		}
+		return current_theme_supports( 'menus' ) || current_theme_supports( 'widgets' ) ? 'nav-menus.php' : '';
+	}
+
+	/**
 	 * Fases de la hoja de ruta.
 	 *
 	 * @return array
@@ -265,7 +278,7 @@ final class Checklist_Items {
 			'V1 p.35 y 76',
 			array(
 				'check' => 'menu',
-				'link'  => 'nav-menus.php',
+				'link'  => self::menu_link(),
 			)
 		);
 		self::add(

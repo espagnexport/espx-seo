@@ -34,6 +34,7 @@ final class Plugin {
 		Modules\Redirects::register();
 		Modules\Images::register();
 		Modules\Content::register();
+		Modules\Blocks::register();
 		Modules\Trust::register();
 		Modules\Search::register();
 		Modules\Performance::register();
@@ -47,6 +48,7 @@ final class Plugin {
 
 		Options::register_translations();
 		Updater::register();
+		Admin\Site_Editor::register();
 
 		if ( is_admin() ) {
 			Admin\Menu::register();

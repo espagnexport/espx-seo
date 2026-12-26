@@ -99,7 +99,7 @@ final class Form {
 				break;
 			case 'term':
 				echo '<select id="' . $i . '" name="' . $n . '"><option value="0">—</option>'; // phpcs:ignore WordPress.Security.EscapeOutput -- Los atributos ya están escapados.
-				foreach ( self::categories() as $term_id => $label ) {
+				foreach ( self::categories( $f['options']['taxonomy'] ?? 'product_cat' ) as $term_id => $label ) {
 					printf( '<option value="%d" %s>%s</option>', (int) $term_id, selected( (int) $term_id, (int) $value, false ), esc_html( $label ) );
 				}
 				echo '</select>';
@@ -191,30 +191,32 @@ final class Form {
 	}
 
 	/**
-	 * Categorías de producto con su ruta completa.
+	 * Categorías con su ruta completa.
 	 *
+	 * @param string $taxonomy Taxonomía.
 	 * @return array
 	 */
-	private static function categories(): array {
-		static $list = null;
-		if ( null === $list ) {
+	private static function categories( string $taxonomy ): array {
+		static $lists = array();
+		if ( ! isset( $lists[ $taxonomy ] ) ) {
 			$list  = array();
 			$terms = get_terms(
 				array(
-					'taxonomy'   => 'product_cat',
+					'taxonomy'   => $taxonomy,
 					'hide_empty' => false,
 					'number'     => 1000,
 				)
 			);
 			foreach ( is_array( $terms ) ? $terms : array() as $term ) {
 				$path = array( $term->name );
-				foreach ( get_ancestors( $term->term_id, 'product_cat', 'taxonomy' ) as $parent ) {
-					array_unshift( $path, (string) get_term_field( 'name', $parent, 'product_cat' ) );
+				foreach ( get_ancestors( $term->term_id, $taxonomy, 'taxonomy' ) as $parent ) {
+					array_unshift( $path, (string) get_term_field( 'name', $parent, $taxonomy ) );
 				}
 				$list[ $term->term_id ] = implode( ' › ', $path );
 			}
 			asort( $list, SORT_NATURAL | SORT_FLAG_CASE );
+			$lists[ $taxonomy ] = $list;
 		}
-		return $list;
+		return $lists[ $taxonomy ];
 	}
 }

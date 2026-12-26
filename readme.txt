@@ -4,7 +4,7 @@ Tags: seo, woocommerce, schema, redirects, sitemap
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.5.0
+Stable tag: 1.7.0
 License: GPLv2 or later
 
 Configuración SEO integral para WordPress y WooCommerce.
@@ -43,6 +43,23 @@ Las versiones nuevas se publican en https://github.com/espagnexport/espx-seo y a
 espx_seo_title, espx_seo_description, espx_seo_canonical, espx_seo_graph, espx_seo_variables, espx_seo_breadcrumbs, espx_seo_main_term, espx_seo_attribute_map, espx_seo_max_variants, espx_seo_bots, espx_seo_stopwords, espx_seo_post_types, espx_seo_taxonomies, espx_seo_tabs, espx_seo_meta_fields, espx_seo_site_checks, espx_seo_checklist, espx_seo_key_pages, espx_seo_capability, espx_seo_conflict.
 
 == Changelog ==
+
+= 1.7.0 =
+* Al bloquear los bots de entrenamiento, robots.txt incluye también la señal común `__usage_ai-training` de OpenAI, Google, Microsoft y Anthropic.
+* Bloque Grupo y texto seleccionado: opción para que Google no los use en sus extractos (`data-nosnippet`). Tampoco se usan en la meta descripción automática.
+* Las preguntas escritas con los bloques Detalles y Acordeón se añaden a los datos estructurados de preguntas frecuentes.
+* Categoría principal elegible en entradas y productos: migas, títulos, feed y enlaces permanentes que incluyan la categoría.
+
+= 1.6.0 =
+* Panel de título, descripción, palabra clave e indexación también al editar una página desde el editor del sitio.
+* Las migas, la fecha y la caja de autor ya no aparecen en los extractos ni en las entradas de un bloque Bucle de consulta.
+* La auditoría y la meta descripción leen los patrones sincronizados y los bloques Fondo, Acordeón, Detalles y Pestañas.
+* La auditoría cuenta los enlaces de las plantillas del tema, sus patrones y el bloque Lista de páginas: menos páginas huérfanas falsas.
+* Los productos retirados dejan de salir en los bloques Colección de productos y Bucle de consulta.
+* Un módulo colocado a mano en una plantilla ya no se repite con la inserción automática.
+
+= 1.5.1 =
+* Con temas de bloques, la acción de revisar el menú abre la navegación del editor del sitio en lugar de una pantalla que da error.
 
 = 1.5.0 =
 * Prueba de acceso: comprueba si los buscadores y asistentes de IA pueden abrir la web o los bloquea un cortafuegos, una CDN o robots.txt.
