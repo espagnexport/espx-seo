@@ -1,4 +1,6 @@
-/* stylelint-disable no-descending-specificity -- Los selectores señalados son de componentes distintos y nunca coinciden en un mismo elemento. */
+/* stylelint-disable no-descending-specificity --
+ Los selectores señalados son de componentes distintos y nunca coinciden en
+ un mismo elemento. */
 .espx-wrap,
 .espx-panel {
 	--ink: #1d2327;

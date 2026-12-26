@@ -1,0 +1,57 @@
+# Publica una versión nueva cuando cambia el número de versión en main.
+# Las webs con el plugin instalado la encuentran en la última «release» del repositorio.
+name: Publicar versión
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Comprobar el número de versión
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          header=$(sed -n 's/^ \* Version: *//p' espx-seo.php | tr -d '\r ')
+          constant=$(sed -n "s/^define( 'ESPX_SEO_VERSION', '\(.*\)' );.*/\1/p" espx-seo.php | tr -d '\r')
+          stable=$(sed -n 's/^Stable tag: *//p' readme.txt | tr -d '\r ')
+          echo "Cabecera: $header · Constante: $constant · readme.txt: $stable"
+          if ! printf '%s' "$header" | grep -Eq '^[0-9]+(\.[0-9]+){1,3}$' || [ "$header" != "$constant" ] || [ "$header" != "$stable" ]; then
+            echo "::error::El número de versión no coincide en espx-seo.php (cabecera y constante) y readme.txt (Stable tag)."
+            exit 1
+          fi
+          echo "number=$header" >> "$GITHUB_OUTPUT"
+          if gh release view "v$header" > /dev/null 2>&1; then
+            echo "La versión $header ya está publicada: no hay nada que hacer."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Comprobar la sintaxis de PHP
+        run: |
+          status=0
+          while IFS= read -r file; do php -l "$file" > /dev/null || status=1; done < <(git ls-files '*.php')
+          exit $status
+
+      - name: Crear el zip y publicar
+        if: steps.version.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.number }}
+        run: |
+          # .gitattributes deja fuera del zip los archivos de desarrollo.
+          git archive --format=zip --prefix=espx-seo/ --output=espx-seo.zip HEAD
+          awk -v v="= $VERSION =" '{ sub(/\r$/, "") } $0 == v { on = 1; next } /^= / { on = 0 } on' readme.txt > notas.md
+          gh release create "v$VERSION" espx-seo.zip --target "$GITHUB_SHA" --title "Espx SEO $VERSION" --notes-file notas.md

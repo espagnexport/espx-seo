@@ -1,5 +1,10 @@
-/* Espx SEO: hereda tipografía y colores del tema. Personaliza con las variables --espx-*. */
-/* stylelint-disable no-descending-specificity -- Los selectores señalados son de componentes distintos y nunca coinciden en un mismo elemento. */
+/*
+ * Espx SEO: hereda tipografía y colores del tema. Personaliza con las
+ * variables --espx-*.
+ */
+/* stylelint-disable no-descending-specificity --
+ Los selectores señalados son de componentes distintos y nunca coinciden en
+ un mismo elemento. */
 .espx-block,
 .espx-intro,
 .espx-author,
@@ -244,7 +249,8 @@
 	width: 68px;
 	height: 48px;
 	border-radius: 10px;
-	background: rgba(0, 0, 0, 0.75)
+	background:
+		rgba(0, 0, 0, 0.75)
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 48'%3E%3Cpath fill='%23fff' d='M27 14v20l17-10z'/%3E%3C/svg%3E")
 		center/contain no-repeat;
 }

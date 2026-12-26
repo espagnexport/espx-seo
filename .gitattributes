@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.mo binary
+
+# Archivos de desarrollo: no se incluyen en el zip que se instala.
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/AGENTS.md export-ignore
+/composer.json export-ignore
+/composer.lock export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/phpcs.xml.dist export-ignore

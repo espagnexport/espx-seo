@@ -14,6 +14,7 @@ use Espx\SEO\Modules\Performance;
 use Espx\SEO\Modules\Redirects;
 use Espx\SEO\Options;
 use Espx\SEO\Support;
+use Espx\SEO\Updater;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,7 +25,7 @@ final class Tools {
 	 * Conecta el módulo con WordPress.
 	 */
 	public static function register(): void {
-		foreach ( array( 'redirect_add', 'redirect_delete', 'redirect_import', 'log_clear', 'vitals', 'export', 'import', 'migrate', 'clean' ) as $action ) {
+		foreach ( array( 'redirect_add', 'redirect_delete', 'redirect_import', 'log_clear', 'vitals', 'export', 'import', 'migrate', 'clean', 'update_check' ) as $action ) {
 			add_action( 'admin_post_espx_' . $action, array( self::class, $action ) );
 		}
 	}
@@ -285,6 +286,8 @@ final class Tools {
 	 */
 	public static function tools(): void {
 		Menu::open( 'espx-seo-tools', __( 'Tools', 'espx-seo' ) );
+		self::version();
+
 		echo '<section class="espx-card"><h2>' . esc_html__( 'Import from another SEO plugin', 'espx-seo' ) . '</h2><p class="espx-lead">' . esc_html__( 'Copies titles, descriptions, keywords, canonicals and noindex from Yoast SEO or Rank Math. It doesn’t overwrite what you already have here or delete anything from the other plugin.', 'espx-seo' ) . '</p>';
 		Menu::form( 'espx_migrate', 'espx-inline' );
 		echo '<select name="from" aria-label="' . esc_attr__( 'Source plugin', 'espx-seo' ) . '"><option value="yoast">Yoast SEO</option><option value="rankmath">Rank Math</option></select><button class="button">' . esc_html__( 'Import', 'espx-seo' ) . '</button></form></section>';
@@ -325,6 +328,49 @@ final class Tools {
 		}
 		echo '</tbody></table></section>';
 		Menu::close();
+	}
+
+	/**
+	 * Versión instalada y botones para comprobar y actualizar.
+	 */
+	private static function version(): void {
+		$new = Updater::available();
+		echo '<section class="espx-card"><h2>' . esc_html__( 'Plugin version', 'espx-seo' ) . '</h2><p>' . esc_html( sprintf( /* translators: %s: version number */ __( 'Installed version: %s.', 'espx-seo' ), ESPX_SEO_VERSION ) );
+		if ( '' !== $new ) {
+			echo ' <strong>' . esc_html( sprintf( /* translators: %s: version number */ __( 'Version %s is available.', 'espx-seo' ), $new ) ) . '</strong> <a href="' . esc_url( 'https://github.com/' . Updater::REPO . '/releases' ) . '" target="_blank">' . esc_html__( 'See what’s new', 'espx-seo' ) . '</a>';
+		}
+		echo '</p>';
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			echo '<p>' . esc_html__( 'Your user can’t update plugins on this website.', 'espx-seo' ) . '</p></section>';
+			return;
+		}
+		Menu::form( 'espx_update_check' );
+		if ( '' !== $new ) {
+			echo '<a class="button button-primary" href="' . esc_url( Updater::link() ) . '">' . esc_html__( 'Update now', 'espx-seo' ) . '</a> ';
+		}
+		echo '<button class="button">' . esc_html__( 'Check for updates', 'espx-seo' ) . '</button></form></section>';
+	}
+
+	/**
+	 * Busca una versión nueva en GitHub.
+	 */
+	public static function update_check(): void {
+		Menu::guard( 'espx_update_check' );
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'espx-seo' ), 403 );
+		}
+		$release = Updater::refresh();
+		if ( isset( $release['error'] ) ) {
+			$text = 'HTTP 404' === $release['error']
+				? __( 'There are no versions published on GitHub yet.', 'espx-seo' )
+				: sprintf( /* translators: %s: error message */ __( 'The version on GitHub could not be checked: %s', 'espx-seo' ), $release['error'] );
+			Menu::flash( 'error', $text );
+		} elseif ( '' !== Updater::available() ) {
+			Menu::flash( 'info', sprintf( /* translators: %s: version number */ __( 'Version %s is available.', 'espx-seo' ), $release['version'] ) );
+		} else {
+			Menu::flash( 'success', __( 'You have the latest version.', 'espx-seo' ) );
+		}
+		self::back( 'espx-seo-tools' );
 	}
 
 	/**

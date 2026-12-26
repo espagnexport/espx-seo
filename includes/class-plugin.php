@@ -45,6 +45,7 @@ final class Plugin {
 		}
 
 		Options::register_translations();
+		Updater::register();
 
 		if ( is_admin() ) {
 			Admin\Menu::register();

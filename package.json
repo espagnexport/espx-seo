@@ -1,0 +1,11 @@
+{
+	"name": "espx-seo",
+	"private": true,
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"lint": "wp-scripts lint-js assets && wp-scripts lint-style \"assets/*.css\""
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^38.0.1"
+	}
+}

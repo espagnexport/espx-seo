@@ -21,6 +21,8 @@
 			</property>
 		</properties>
 	</rule>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<!-- Los genera WP-CLI a partir de los .po. -->
 	<exclude-pattern>*.l10n.php</exclude-pattern>
 </ruleset>

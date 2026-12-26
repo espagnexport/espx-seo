@@ -4,7 +4,7 @@ Tags: seo, woocommerce, schema, redirects, sitemap
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 
 Configuración SEO integral para WordPress y WooCommerce.
@@ -29,7 +29,11 @@ Para traducir los textos que ven los visitantes:
 * Polylang: Idiomas > Traducciones. WPML: String Translation, dominio espx-seo.
 Los archivos .po y .pot están en la carpeta languages.
 
+= Actualizaciones =
+Las versiones nuevas se publican en https://github.com/espagnexport/espx-seo y aparecen en Plugins y en Escritorio > Actualizaciones, como las de cualquier plugin. Para no esperar a la revisión periódica: Espx SEO > Herramientas > Buscar actualizaciones.
+
 = Servicios externos =
+* GitHub: WordPress consulta la última versión publicada en api.github.com y, al actualizar, descarga el zip de github.com. No se envían datos de la web, salvo los que WordPress incluye en cualquier petición (su versión y la dirección del sitio).
 * PageSpeed Insights (Google): solo al pulsar «Medir», envía la URL medida.
 * YouTube: solo con «Vídeos de YouTube con miniatura», el navegador del visitante pide la miniatura a i.ytimg.com.
 
@@ -37,6 +41,10 @@ Los archivos .po y .pot están en la carpeta languages.
 espx_seo_title, espx_seo_description, espx_seo_canonical, espx_seo_graph, espx_seo_variables, espx_seo_breadcrumbs, espx_seo_main_term, espx_seo_attribute_map, espx_seo_max_variants, espx_seo_bots, espx_seo_stopwords, espx_seo_post_types, espx_seo_taxonomies, espx_seo_tabs, espx_seo_meta_fields, espx_seo_site_checks, espx_seo_checklist, espx_seo_key_pages, espx_seo_capability, espx_seo_conflict.
 
 == Changelog ==
+
+= 1.4.0 =
+* Actualizaciones desde el panel de WordPress con las versiones publicadas en GitHub.
+* Nuevo apartado en Herramientas: versión instalada, buscar actualizaciones y actualizar.
 
 = 1.3.0 =
 * Panel completo en español, francés e inglés, según el idioma de WordPress.

@@ -1,8 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Espx SEO 1.3.0\n"
-"PO-Revision-Date: 2026-12-26 13:33+0000\n"
+"Project-Id-Version: Espx SEO 1.4.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26T14:37:30+00:00\n"
+"PO-Revision-Date: 2026-12-26T14:37:30+00:00\n"
 "Last-Translator: EspagnExport\n"
 "Language-Team: EspagnExport\n"
 "Language: es_ES\n"
@@ -723,7 +725,7 @@ msgstr "Analizar todo el contenido"
 msgid "Back to the list"
 msgstr "Volver a la lista"
 
-#: includes/admin/class-audit.php:851 includes/admin/class-tools.php:53 includes/admin/class-tools.php:61 includes/admin/class-tools.php:191
+#: includes/admin/class-audit.php:851 includes/admin/class-tools.php:54 includes/admin/class-tools.php:62 includes/admin/class-tools.php:192
 msgid "Type"
 msgstr "Tipo"
 
@@ -3595,7 +3597,7 @@ msgstr "Resultado de la comprobación"
 msgid "Steps"
 msgstr "Pasos"
 
-#: includes/admin/class-checklist.php:322 includes/admin/class-tools.php:161
+#: includes/admin/class-checklist.php:322 includes/admin/class-tools.php:162
 msgid "Date"
 msgstr "Fecha"
 
@@ -3603,7 +3605,7 @@ msgstr "Fecha"
 msgid "Ebook"
 msgstr "Ebook"
 
-#: includes/admin/class-form.php:164 includes/admin/class-tools.php:53
+#: includes/admin/class-form.php:164 includes/admin/class-tools.php:54
 msgid "Add"
 msgstr "Añadir"
 
@@ -3619,15 +3621,15 @@ msgstr "Ajustes"
 msgid "Dashboard"
 msgstr "Panel"
 
-#: includes/admin/class-menu.php:41 includes/admin/class-tools.php:49
+#: includes/admin/class-menu.php:41 includes/admin/class-tools.php:50
 msgid "Redirects"
 msgstr "Redirecciones"
 
-#: includes/admin/class-menu.php:42 includes/admin/class-tools.php:154
+#: includes/admin/class-menu.php:42 includes/admin/class-tools.php:155
 msgid "Measurements"
 msgstr "Mediciones"
 
-#: includes/admin/class-menu.php:43 includes/admin/class-tools.php:287
+#: includes/admin/class-menu.php:43 includes/admin/class-tools.php:288
 msgid "Tools"
 msgstr "Herramientas"
 
@@ -3691,7 +3693,7 @@ msgstr "La comprobación se ha detenido ({error}). Vuelve a intentarlo."
 msgid "Espx SEO sections"
 msgstr "Secciones de Espx SEO"
 
-#: includes/admin/class-menu.php:140
+#: includes/admin/class-menu.php:140 includes/admin/class-tools.php:360
 msgid "You are not allowed to do this."
 msgstr "No tienes permiso para hacer esto."
 
@@ -3786,122 +3788,122 @@ msgstr "Autoría (Espx SEO)"
 msgid "Used in the author box and in the structured data. The biography is the “Biographical Info” field."
 msgstr "Se usa en la caja de autor y en los datos estructurados. La biografía es el campo «Información biográfica»."
 
-#: includes/admin/class-tools.php:49
+#: includes/admin/class-tools.php:50
 msgid "301 for permanent, 302 for temporary, 410 for content removed with no replacement. Chains are flattened automatically and loops are rejected."
 msgstr "301 para lo permanente, 302 para lo temporal, 410 para lo que se retira sin sustituto. Las cadenas se aplanan solas y los bucles se rechazan."
 
-#: includes/admin/class-tools.php:51
+#: includes/admin/class-tools.php:52
 msgid "New rule"
 msgstr "Nueva regla"
 
-#: includes/admin/class-tools.php:53
+#: includes/admin/class-tools.php:54
 msgid "Old URL"
 msgstr "URL antigua"
 
-#: includes/admin/class-tools.php:53
+#: includes/admin/class-tools.php:54
 msgid "/old/ or /old-blog/*"
 msgstr "/antigua/ o /blog-viejo/*"
 
-#: includes/admin/class-tools.php:53 includes/admin/class-tools.php:61
+#: includes/admin/class-tools.php:54 includes/admin/class-tools.php:62
 msgid "Destination"
 msgstr "Destino"
 
-#: includes/admin/class-tools.php:53
+#: includes/admin/class-tools.php:54
 msgid "301 permanent"
 msgstr "301 permanente"
 
-#: includes/admin/class-tools.php:53
+#: includes/admin/class-tools.php:54
 msgid "302 temporary"
 msgstr "302 temporal"
 
-#: includes/admin/class-tools.php:53
+#: includes/admin/class-tools.php:54
 msgid "307 temporary"
 msgstr "307 temporal"
 
-#: includes/admin/class-tools.php:53
+#: includes/admin/class-tools.php:54
 msgid "410 removed"
 msgstr "410 retirada"
 
-#: includes/admin/class-tools.php:54
+#: includes/admin/class-tools.php:55
 msgid "Import several at once"
 msgstr "Importar varias a la vez"
 
-#: includes/admin/class-tools.php:56
+#: includes/admin/class-tools.php:57
 msgid "One per line: source;destination;code"
 msgstr "Una por línea: origen;destino;código"
 
-#: includes/admin/class-tools.php:56 includes/admin/class-tools.php:290
+#: includes/admin/class-tools.php:57 includes/admin/class-tools.php:293
 msgid "Import"
 msgstr "Importar"
 
-#: includes/admin/class-tools.php:59
+#: includes/admin/class-tools.php:60
 msgid "Active rules"
 msgstr "Reglas activas"
 
-#: includes/admin/class-tools.php:61 includes/admin/class-tools.php:191
+#: includes/admin/class-tools.php:62 includes/admin/class-tools.php:192
 msgid "Source"
 msgstr "Origen"
 
-#: includes/admin/class-tools.php:61 includes/admin/class-tools.php:77 includes/admin/class-tools.php:191
+#: includes/admin/class-tools.php:62 includes/admin/class-tools.php:78 includes/admin/class-tools.php:192
 msgid "Visits"
 msgstr "Visitas"
 
-#: includes/admin/class-tools.php:61 includes/admin/class-tools.php:77 includes/admin/class-tools.php:191 includes/admin/class-tools.php:203
+#: includes/admin/class-tools.php:62 includes/admin/class-tools.php:78 includes/admin/class-tools.php:192 includes/admin/class-tools.php:204
 msgid "Last seen"
 msgstr "Última"
 
-#: includes/admin/class-tools.php:64
+#: includes/admin/class-tools.php:65
 msgid "It goes to the home page: the closest match is better."
 msgstr "Va a la portada: mejor lo más parecido."
 
-#: includes/admin/class-tools.php:64
+#: includes/admin/class-tools.php:65
 msgid "automatic"
 msgstr "automática"
 
-#: includes/admin/class-tools.php:66
+#: includes/admin/class-tools.php:67
 msgid "Delete"
 msgstr "Eliminar"
 
-#: includes/admin/class-tools.php:70
+#: includes/admin/class-tools.php:71
 msgid "There are none yet. One is created automatically when the URL of published content changes."
 msgstr "Todavía no hay ninguna. Al cambiar la URL de un contenido publicado se creará sola."
 
-#: includes/admin/class-tools.php:75
+#: includes/admin/class-tools.php:76
 msgid "404 errors"
 msgstr "Errores 404"
 
-#: includes/admin/class-tools.php:77
+#: includes/admin/class-tools.php:78
 msgid "Linked from"
 msgstr "Enlazada desde"
 
-#: includes/admin/class-tools.php:79
+#: includes/admin/class-tools.php:80
 msgid "Redirect"
 msgstr "Redirigir"
 
-#: includes/admin/class-tools.php:83 includes/admin/class-tools.php:209
+#: includes/admin/class-tools.php:84 includes/admin/class-tools.php:210
 msgid "Clear log"
 msgstr "Vaciar registro"
 
-#: includes/admin/class-tools.php:85
+#: includes/admin/class-tools.php:86
 msgid "No errors on record."
 msgstr "Sin errores registrados."
 
-#: includes/admin/class-tools.php:98
+#: includes/admin/class-tools.php:99
 msgid "Rule saved."
 msgstr "Regla guardada."
 
-#: includes/admin/class-tools.php:108
+#: includes/admin/class-tools.php:109
 msgid "Rule deleted."
 msgstr "Regla eliminada."
 
 #. translators: 1: line number, 2: error message
-#: includes/admin/class-tools.php:129
+#: includes/admin/class-tools.php:130
 #, php-format
 msgid "line %1$d: %2$s"
 msgstr "línea %1$d: %2$s"
 
 #. translators: %d: number of rules
-#: includes/admin/class-tools.php:132
+#: includes/admin/class-tools.php:133
 #, php-format
 msgid "%d rule imported."
 msgid_plural "%d rules imported."
@@ -3909,264 +3911,311 @@ msgstr[0] "%d regla importada."
 msgstr[1] "%d reglas importadas."
 
 #. translators: %d: number of rules
-#: includes/admin/class-tools.php:132
+#: includes/admin/class-tools.php:133
 #, php-format
 msgid "Check: %s"
 msgstr "Revisa: %s"
 
-#: includes/admin/class-tools.php:154
+#: includes/admin/class-tools.php:155
 msgid "What can be measured from your own website. Mentions and share of presence in assistants have to be checked by hand or with an external tool."
 msgstr "Lo que se puede medir desde tu propia web. Las menciones y la cuota de presencia en asistentes hay que revisarlas a mano o con una herramienta externa."
 
-#: includes/admin/class-tools.php:156
+#: includes/admin/class-tools.php:157
 msgid "Targets: LCP up to 2.5 s · INP up to 200 ms · CLS up to 0.1. Data from real Chrome users; if the website has few visits, only lab data will be available."
 msgstr "Objetivos: LCP hasta 2,5 s · INP hasta 200 ms · CLS hasta 0,1. Datos de usuarios reales de Chrome; si la web tiene pocas visitas, solo habrá datos de laboratorio."
 
-#: includes/admin/class-tools.php:158 includes/admin/class-tools.php:161
+#: includes/admin/class-tools.php:159 includes/admin/class-tools.php:162
 msgid "Device"
 msgstr "Dispositivo"
 
-#: includes/admin/class-tools.php:158 includes/admin/class-tools.php:163
+#: includes/admin/class-tools.php:159 includes/admin/class-tools.php:164
 msgid "Mobile"
 msgstr "Móvil"
 
-#: includes/admin/class-tools.php:158 includes/admin/class-tools.php:163
+#: includes/admin/class-tools.php:159 includes/admin/class-tools.php:164
 msgid "Desktop"
 msgstr "Ordenador"
 
-#: includes/admin/class-tools.php:158
+#: includes/admin/class-tools.php:159
 msgid "Measure"
 msgstr "Medir"
 
-#: includes/admin/class-tools.php:161
+#: includes/admin/class-tools.php:162
 msgid "Data"
 msgstr "Datos"
 
-#: includes/admin/class-tools.php:161
+#: includes/admin/class-tools.php:162
 msgid "Score"
 msgstr "Puntuación"
 
-#: includes/admin/class-tools.php:163
+#: includes/admin/class-tools.php:164
 msgid "Real users"
 msgstr "Usuarios reales"
 
-#: includes/admin/class-tools.php:163
+#: includes/admin/class-tools.php:164
 msgid "Lab"
 msgstr "Laboratorio"
 
-#: includes/admin/class-tools.php:178
+#: includes/admin/class-tools.php:179
 msgid "Search engine"
 msgstr "Buscador"
 
-#: includes/admin/class-tools.php:179
+#: includes/admin/class-tools.php:180
 msgid "AI search"
 msgstr "Búsqueda con IA"
 
-#: includes/admin/class-tools.php:180
+#: includes/admin/class-tools.php:181
 msgid "At a person’s request"
 msgstr "A petición de una persona"
 
-#: includes/admin/class-tools.php:181
+#: includes/admin/class-tools.php:182
 msgid "Training"
 msgstr "Entrenamiento"
 
-#: includes/admin/class-tools.php:182
+#: includes/admin/class-tools.php:183
 msgid "Visits from people"
 msgstr "Visitas de personas"
 
-#: includes/admin/class-tools.php:186
+#: includes/admin/class-tools.php:187
 msgid "Bots and assistants, last 30 days"
 msgstr "Bots y asistentes, últimos 30 días"
 
-#: includes/admin/class-tools.php:188
+#: includes/admin/class-tools.php:189
 msgid "Orders attributed to AI assistants:"
 msgstr "Pedidos atribuidos a asistentes de IA:"
 
-#: includes/admin/class-tools.php:197
+#: includes/admin/class-tools.php:198
 msgid "No visits recorded yet."
 msgstr "Aún no hay visitas registradas."
 
-#: includes/admin/class-tools.php:199 includes/class-fields.php:306
+#: includes/admin/class-tools.php:200 includes/class-fields.php:306
 msgid "Site search"
 msgstr "Buscador interno"
 
-#: includes/admin/class-tools.php:199
+#: includes/admin/class-tools.php:200
 msgid "Searches with no results are ideas for the catalog, content or synonyms."
 msgstr "Las búsquedas sin resultados son ideas de catálogo, de contenido o de sinónimos."
 
-#: includes/admin/class-tools.php:203
+#: includes/admin/class-tools.php:204
 msgid "Search term"
 msgstr "Búsqueda"
 
-#: includes/admin/class-tools.php:203
+#: includes/admin/class-tools.php:204
 msgid "Times"
 msgstr "Veces"
 
-#: includes/admin/class-tools.php:203
+#: includes/admin/class-tools.php:204
 msgid "Results"
 msgstr "Resultados"
 
-#: includes/admin/class-tools.php:205 includes/class-fields.php:278 includes/class-fields.php:497
+#: includes/admin/class-tools.php:206 includes/class-fields.php:278 includes/class-fields.php:497
 msgid "None"
 msgstr "Ninguno"
 
-#: includes/admin/class-tools.php:207
+#: includes/admin/class-tools.php:208
 msgid "Add synonyms"
 msgstr "Añadir sinónimos"
 
-#: includes/admin/class-tools.php:211
+#: includes/admin/class-tools.php:212
 msgid "No searches recorded yet."
 msgstr "Aún no hay búsquedas registradas."
 
-#: includes/admin/class-tools.php:227
+#: includes/admin/class-tools.php:228
 msgid "Only addresses on this site can be measured."
 msgstr "Solo se pueden medir direcciones de este sitio."
 
 #. translators: %s: error message
-#: includes/admin/class-tools.php:244
+#: includes/admin/class-tools.php:245
 #, php-format
 msgid "PageSpeed Insights did not respond: %s"
 msgstr "PageSpeed Insights no ha respondido: %s"
 
 #. translators: %s: error message
-#: includes/admin/class-tools.php:244
+#: includes/admin/class-tools.php:245
 msgid "try again in a few minutes"
 msgstr "inténtalo de nuevo en unos minutos"
 
-#: includes/admin/class-tools.php:288
+#: includes/admin/class-tools.php:291
 msgid "Import from another SEO plugin"
 msgstr "Importar desde otro plugin SEO"
 
-#: includes/admin/class-tools.php:288
+#: includes/admin/class-tools.php:291
 msgid "Copies titles, descriptions, keywords, canonicals and noindex from Yoast SEO or Rank Math. It doesn’t overwrite what you already have here or delete anything from the other plugin."
 msgstr "Copia títulos, descripciones, palabras clave, canonical y noindex de Yoast SEO o Rank Math. No pisa lo que ya tengas aquí ni borra nada del otro plugin."
 
-#: includes/admin/class-tools.php:290
+#: includes/admin/class-tools.php:293
 msgid "Source plugin"
 msgstr "Plugin de origen"
 
-#: includes/admin/class-tools.php:293
+#: includes/admin/class-tools.php:296
 msgid "Clean the database"
 msgstr "Limpiar la base de datos"
 
 #. translators: 1: transients, 2: revisions, 3: comments, 4: drafts
-#: includes/admin/class-tools.php:293
+#: includes/admin/class-tools.php:296
 #, php-format
 msgid "Expired transients: %1$d. Surplus revisions: %2$d. Comments in spam or trash: %3$d. Auto-drafts: %4$d. Up to 500 of each type are deleted per run."
 msgstr "Transitorios caducados: %1$d. Revisiones sobrantes: %2$d. Comentarios en spam o papelera: %3$d. Borradores automáticos: %4$d. Se borran hasta 500 por tipo en cada pasada."
 
-#: includes/admin/class-tools.php:295
+#: includes/admin/class-tools.php:298
 msgid "I have a recent backup"
 msgstr "Tengo una copia de seguridad reciente"
 
-#: includes/admin/class-tools.php:295
+#: includes/admin/class-tools.php:298
 msgid "Clean now"
 msgstr "Limpiar ahora"
 
-#: includes/admin/class-tools.php:297
+#: includes/admin/class-tools.php:300
 msgid "Copy the settings to another website"
 msgstr "Copiar los ajustes a otra web"
 
-#: includes/admin/class-tools.php:299
+#: includes/admin/class-tools.php:302
 msgid "Download settings"
 msgstr "Descargar ajustes"
 
-#: includes/admin/class-tools.php:302
+#: includes/admin/class-tools.php:305
 msgid "Settings file (.json)"
 msgstr "Archivo de ajustes (.json)"
 
-#: includes/admin/class-tools.php:302
+#: includes/admin/class-tools.php:305
 msgid "Load and replace"
 msgstr "Cargar y sustituir"
 
-#: includes/admin/class-tools.php:305 includes/modules/class-breadcrumbs.php:119
+#: includes/admin/class-tools.php:308 includes/modules/class-breadcrumbs.php:119
 msgid "Breadcrumbs"
 msgstr "Migas de pan"
 
-#: includes/admin/class-tools.php:306
+#: includes/admin/class-tools.php:309
 msgid "FAQs of the current content or category"
 msgstr "Preguntas frecuentes del contenido o la categoría actual"
 
-#: includes/admin/class-tools.php:307
+#: includes/admin/class-tools.php:310
 msgid "“In short” block of the product"
 msgstr "Bloque «En resumen» del producto"
 
-#: includes/admin/class-tools.php:308
+#: includes/admin/class-tools.php:311
 msgid "Comparison table of 2 to 4 products"
 msgstr "Tabla comparativa de 2 a 4 productos"
 
-#: includes/admin/class-tools.php:309
+#: includes/admin/class-tools.php:312
 msgid "Selection: popularity, rating, date or sale"
 msgstr "Selección: popularity, rating, date o sale"
 
-#: includes/admin/class-tools.php:310
+#: includes/admin/class-tools.php:313
 msgid "Product cards inside an article"
 msgstr "Tarjetas de producto dentro de un artículo"
 
-#: includes/admin/class-tools.php:311 includes/class-fields.php:508 includes/modules/class-content.php:374
+#: includes/admin/class-tools.php:314 includes/class-fields.php:508 includes/modules/class-content.php:374
 msgid "Related categories"
 msgstr "Categorías relacionadas"
 
-#: includes/admin/class-tools.php:312
+#: includes/admin/class-tools.php:315
 msgid "Popular searches of the category"
 msgstr "Búsquedas populares de la categoría"
 
-#: includes/admin/class-tools.php:313
+#: includes/admin/class-tools.php:316
 msgid "Category guide"
 msgstr "Guía de la categoría"
 
-#: includes/admin/class-tools.php:314
+#: includes/admin/class-tools.php:317
 msgid "Alternatives to an out-of-stock product"
 msgstr "Alternativas a un producto agotado"
 
-#: includes/admin/class-tools.php:315
+#: includes/admin/class-tools.php:318
 msgid "Store guarantees"
 msgstr "Garantías de la tienda"
 
-#: includes/admin/class-tools.php:316
+#: includes/admin/class-tools.php:319
 msgid "Author box"
 msgstr "Caja de autor"
 
-#: includes/admin/class-tools.php:317
+#: includes/admin/class-tools.php:320
 msgid "Update date"
 msgstr "Fecha de actualización"
 
-#: includes/admin/class-tools.php:318
+#: includes/admin/class-tools.php:321
 msgid "Company name, address and phone"
 msgstr "Nombre, dirección y teléfono de la empresa"
 
-#: includes/admin/class-tools.php:319
+#: includes/admin/class-tools.php:322
 msgid "Links to recurring campaigns, for the footer"
 msgstr "Enlaces a las campañas recurrentes, para el pie"
 
-#: includes/admin/class-tools.php:320
+#: includes/admin/class-tools.php:323
 msgid "HTML sitemap"
 msgstr "Mapa del sitio en HTML"
 
-#: includes/admin/class-tools.php:322
+#: includes/admin/class-tools.php:325
 msgid "For Elementor, block themes or anywhere in the content."
 msgstr "Para Elementor, temas de bloques o cualquier punto del contenido."
 
-#: includes/admin/class-tools.php:336
+#: includes/admin/class-tools.php:338
+msgid "Plugin version"
+msgstr "Versión del plugin"
+
+#. translators: %s: version number
+#: includes/admin/class-tools.php:338
+#, php-format
+msgid "Installed version: %s."
+msgstr "Versión instalada: %s."
+
+#. translators: %s: version number
+#: includes/admin/class-tools.php:340 includes/admin/class-tools.php:369
+#, php-format
+msgid "Version %s is available."
+msgstr "La versión %s está disponible."
+
+#. translators: %s: version number
+#: includes/admin/class-tools.php:340
+msgid "See what’s new"
+msgstr "Ver novedades"
+
+#: includes/admin/class-tools.php:344
+msgid "Your user can’t update plugins on this website."
+msgstr "Tu usuario no puede actualizar plugins en esta web."
+
+#: includes/admin/class-tools.php:349
+msgid "Update now"
+msgstr "Actualizar ahora"
+
+#: includes/admin/class-tools.php:351
+msgid "Check for updates"
+msgstr "Buscar actualizaciones"
+
+#: includes/admin/class-tools.php:365
+msgid "There are no versions published on GitHub yet."
+msgstr "Todavía no hay versiones publicadas en GitHub."
+
+#. translators: %s: error message
+#: includes/admin/class-tools.php:366
+#, php-format
+msgid "The version on GitHub could not be checked: %s"
+msgstr "No se ha podido comprobar la versión en GitHub: %s"
+
+#: includes/admin/class-tools.php:371
+msgid "You have the latest version."
+msgstr "Tienes la última versión."
+
+#: includes/admin/class-tools.php:382
 msgid "Make a backup first."
 msgstr "Haz primero una copia de seguridad."
 
 #. translators: %d: number of items
-#: includes/admin/class-tools.php:338
+#: includes/admin/class-tools.php:384
 #, php-format
 msgid "Items deleted: %d."
 msgstr "Elementos eliminados: %d."
 
-#: includes/admin/class-tools.php:372
+#: includes/admin/class-tools.php:418
 msgid "The file is not an Espx SEO settings copy."
 msgstr "El archivo no es una copia de ajustes de Espx SEO."
 
-#: includes/admin/class-tools.php:386
+#: includes/admin/class-tools.php:432
 msgid "Settings loaded. Check the company details and choose the legal pages and key pages again."
 msgstr "Ajustes cargados. Revisa los datos de empresa y vuelve a elegir las páginas legales y las páginas clave."
 
 #. translators: %d: number of fields
-#: includes/admin/class-tools.php:397
+#: includes/admin/class-tools.php:443
 #, php-format
 msgid "%d field imported."
 msgid_plural "%d fields imported."
@@ -4174,7 +4223,7 @@ msgstr[0] "%d campo importado."
 msgstr[1] "%d campos importados."
 
 #. translators: %d: number of fields
-#: includes/admin/class-tools.php:397
+#: includes/admin/class-tools.php:443
 msgid "No new data to import was found."
 msgstr "No se han encontrado datos nuevos que importar."
 
@@ -5564,6 +5613,10 @@ msgstr "Reconocida: «%s»."
 #: includes/class-key-pages.php:161
 msgid "It does not match any published WordPress content. We will check that it responds and is linked."
 msgstr "No corresponde a ningún contenido publicado en WordPress. Se comprobará que responde y que está enlazada."
+
+#: includes/class-updater.php:241
+msgid "The update folder could not be prepared."
+msgstr "No se ha podido preparar la carpeta de la actualización."
 
 #: includes/modules/class-catalog.php:136
 msgid "This product is no longer made or sold. You will find available alternatives below."
