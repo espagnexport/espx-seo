@@ -571,3 +571,20 @@
 	margin: 5px 0 0;
 	font-weight: 600;
 }
+
+.espx-read-out:not(:empty) {
+	margin: 12px 0;
+}
+
+.espx-read-text {
+	max-height: 360px;
+	overflow: auto;
+	margin: 12px 0 0;
+	padding: 12px 16px;
+	border: 1px solid var(--line);
+	background: #f6f7f7;
+	font-size: 12px;
+	line-height: 1.6;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}

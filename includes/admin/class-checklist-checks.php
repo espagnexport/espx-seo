@@ -10,6 +10,7 @@ namespace Espx\SEO\Admin;
 use Espx\SEO\Modules\Bots;
 use Espx\SEO\Modules\Facets;
 use Espx\SEO\Modules\Hreflang;
+use Espx\SEO\Modules\Indexnow;
 use Espx\SEO\Modules\Robots;
 use Espx\SEO\Modules\Schema;
 use Espx\SEO\Key_Pages;
@@ -1484,6 +1485,38 @@ final class Checklist_Checks {
 			return $no;
 		}
 		return $fact['social'] ? self::review( self::fmt( /* translators: 1: declared profiles, 2: profiles linked from the home page */ __( 'Profiles declared: %1$s; linked from the home page: %2$s. They still need to be checked externally.', 'espx-seo' ), $n, $fact['social'] ) ) : self::review( self::fmt( /* translators: %s: number of items */ _n( '%s profile declared, but the home page does not link to it.', '%s profiles declared, but the home page does not link to any of them.', $n, 'espx-seo' ), $n ) );
+	}
+
+	/**
+	 * Acceso de los bots de buscadores y asistentes.
+	 *
+	 * @return array
+	 */
+	private static function c_ai_access(): array {
+		$found = Access::summary();
+		if ( ! $found['tested'] ) {
+			return self::wait( __( 'No data yet: press “Test access” in Audit.', 'espx-seo' ) );
+		}
+		if ( $found['serious'] ) {
+			return self::fail( sprintf( /* translators: %s: list of bots */ __( 'Without access: %s.', 'espx-seo' ), implode( ', ', $found['serious'] ) ) );
+		}
+		return $found['minor']
+			? self::review( sprintf( /* translators: %s: list of bots */ __( 'They get in, but with limitations: %s.', 'espx-seo' ), implode( ', ', $found['minor'] ) ) )
+			: self::ok( self::fmt( /* translators: %s: number of bots */ __( 'The %s bots tested can open the website.', 'espx-seo' ), $found['tested'] ) );
+	}
+
+	/**
+	 * Avisos de cambios con IndexNow.
+	 *
+	 * @return array
+	 */
+	private static function c_indexnow(): array {
+		list( $status, $text ) = Indexnow::status();
+		return match ( $status ) {
+			'ok'    => self::ok( $text ),
+			'wait'  => self::wait( $text ),
+			default => self::fail( $text ),
+		};
 	}
 
 	/**

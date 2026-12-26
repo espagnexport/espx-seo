@@ -142,6 +142,8 @@ final class Fields {
 					'bots_user'       => array( 'check', __( 'Allow visits requested by a user', 'espx-seo' ), __( 'ChatGPT-User, Claude-User, Perplexity-User. Some operators warn that they may not follow robots.txt.', 'espx-seo' ), 1, null, 'V2 p.84' ),
 					'bots_training'   => array( 'check', __( 'Allow training bots', 'espx-seo' ), __( 'GPTBot, ClaudeBot, Google-Extended, CCBot and similar. It is a business decision: it does not affect your ranking on Google.', 'espx-seo' ), 1, null, 'V2 p.83' ),
 					'bot_log'         => array( 'check', __( 'Count bot visits and traffic from AI assistants', 'espx-seo' ), __( 'Daily totals only, no IP addresses or personal data. With full-page caching the count is lower than reality.', 'espx-seo' ), 1, null, 'V2 p.118' ),
+					'h_indexnow'      => array( 'heading', 'IndexNow' ),
+					'indexnow_on'     => array( 'check', __( 'Notify Bing and other search engines of changes', 'espx-seo' ), __( 'Sends the addresses of published, modified or removed pages to IndexNow a few minutes after the change. Google does not take part. Leave it off if another plugin already does it.', 'espx-seo' ), 0 ),
 					'h_sitemap'       => array( 'heading', __( 'Sitemap', 'espx-seo' ) ),
 					'sitemap_on'      => array( 'check', __( 'Clean up the WordPress sitemap', 'espx-seo' ), __( 'Only canonical, indexable URLs: no users, noindex, empty categories, or hidden or retired products.', 'espx-seo' ), 1, null, 'V1 p.63 · V2 p.92' ),
 					'sitemap_exclude' => array( 'types', __( 'Excluded types and taxonomies', 'espx-seo' ), '', array( 'post_tag', 'product_tag' ), null, 'V2 p.92' ),

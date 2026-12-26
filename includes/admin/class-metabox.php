@@ -83,6 +83,9 @@ final class Metabox {
 		echo '<div class="espx-panel" data-auto-title="' . esc_attr( $title ) . '" data-auto-desc="' . esc_attr( $desc ) . '">';
 		if ( $url ) {
 			echo '<div class="espx-serp" aria-label="' . esc_attr__( 'Search result preview', 'espx-seo' ) . '"><span class="espx-serp-url">' . esc_html( rawurldecode( $url ) ) . '</span><span class="espx-serp-title">' . esc_html( $title ) . '</span><span class="espx-serp-desc">' . esc_html( $desc ) . '</span></div>';
+			if ( 'term' === $kind || 'publish' === get_post_status( $id ) ) {
+				Reader::button( $url );
+			}
 		}
 		$first = true;
 		foreach ( Fields::meta( $kind, $context ) as $group => $fields ) {

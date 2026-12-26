@@ -834,7 +834,10 @@ final class Audit {
 		$issues = self::issues();
 		Menu::open( 'espx-seo-audit', __( 'Audit', 'espx-seo' ) );
 
-		echo '<section class="espx-card"><h2>' . esc_html__( 'Inspect a URL', 'espx-seo' ) . '</h2><p class="espx-lead">' . esc_html__( 'Downloads the page as a search engine would and checks the final HTML, not the settings.', 'espx-seo' ) . '</p><form class="espx-inline" id="espx-inspect"><label class="screen-reader-text" for="espx-url">URL</label><input type="text" id="espx-url" class="regular-text" placeholder="' . esc_attr( home_url( '/' ) ) . '"><button class="button">' . esc_html__( 'Inspect', 'espx-seo' ) . '</button></form><div id="espx-inspect-out" aria-live="polite"></div></section>';
+		echo '<section class="espx-card"><h2>' . esc_html__( 'Inspect a URL', 'espx-seo' ) . '</h2><p class="espx-lead">' . esc_html__( 'Downloads the page as a search engine would and checks the final HTML, not the settings.', 'espx-seo' ) . '</p><form class="espx-inline" id="espx-inspect"><label class="screen-reader-text" for="espx-url">URL</label><input type="text" id="espx-url" class="regular-text" placeholder="' . esc_attr( home_url( '/' ) ) . '"><button class="button">' . esc_html__( 'Inspect', 'espx-seo' ) . '</button></form><div id="espx-inspect-out" aria-live="polite"></div>';
+		Reader::button();
+		echo '</section>';
+		Access::card();
 
 		$state = (array) get_option( 'espx_seo_audit', array() );
 		echo '<section class="espx-card"><h2>' . esc_html__( 'Content', 'espx-seo' ) . '</h2><p class="espx-lead">' . ( empty( $state['finished'] ) ? esc_html__( 'It has not been analyzed yet.', 'espx-seo' ) : esc_html( sprintf( /* translators: 1: date, 2: number of items */ __( 'Last analysis: %1$s, %2$s items.', 'espx-seo' ), date_i18n( 'j M Y, H:i', $state['finished'] + (int) ( (float) get_option( 'gmt_offset' ) * HOUR_IN_SECONDS ) ), number_format_i18n( $state['items'] ) ) ) ) . '</p><p><button type="button" class="button button-primary" id="espx-scan">' . esc_html__( 'Analyze all content', 'espx-seo' ) . '</button> <span id="espx-scan-out" aria-live="polite"></span></p>';

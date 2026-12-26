@@ -38,6 +38,7 @@ final class Plugin {
 		Modules\Search::register();
 		Modules\Performance::register();
 		Modules\Bots::register();
+		Modules\Indexnow::register();
 
 		if ( class_exists( 'WooCommerce' ) || in_array( 'woocommerce/woocommerce.php', (array) get_option( 'active_plugins', array() ), true ) ) {
 			Modules\Catalog::register();
@@ -51,6 +52,8 @@ final class Plugin {
 			Admin\Menu::register();
 			Admin\Metabox::register();
 			Admin\Audit::register();
+			Admin\Access::register();
+			Admin\Reader::register();
 			Admin\Tools::register();
 			Admin\Bulk::register();
 			Admin\Checklist::register();

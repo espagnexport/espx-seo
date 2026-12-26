@@ -191,9 +191,9 @@ final class Tools {
 		if ( $visits ) {
 			echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Source', 'espx-seo' ) . '</th><th>' . esc_html__( 'Type', 'espx-seo' ) . '</th><th>' . esc_html__( 'Visits', 'espx-seo' ) . '</th><th>' . esc_html__( 'Last seen', 'espx-seo' ) . '</th></tr></thead><tbody>';
 			foreach ( $visits as $row ) {
-				echo '<tr><td>' . esc_html( $row['agent'] ) . '</td><td>' . esc_html( $kinds[ $row['kind'] ] ?? $row['kind'] ) . '</td><td>' . esc_html( number_format_i18n( $row['hits'] ) ) . '</td><td>' . esc_html( mysql2date( 'j M Y', $row['last'] ) ) . '</td></tr>';
+				echo '<tr><td>' . esc_html( $row['agent'] ) . '</td><td>' . esc_html( $kinds[ $row['kind'] ] ?? $row['kind'] ) . '</td><td>' . esc_html( Bots::visits_text( $row ) ) . '</td><td>' . esc_html( mysql2date( 'j M Y', $row['last'] ) ) . '</td></tr>';
 			}
-			echo '</tbody></table>';
+			echo '</tbody></table><p class="espx-help">' . esc_html__( '“Verified” means that the visit comes from an address published by the company. If your website is behind a CDN or proxy, the count may be zero even though the visits are real.', 'espx-seo' ) . '</p>';
 		} else {
 			echo '<p>' . esc_html__( 'No visits recorded yet.', 'espx-seo' ) . '</p>';
 		}
@@ -241,6 +241,15 @@ final class Tools {
 		);
 		$http = wp_remote_get( $api, array( 'timeout' => 90 ) );
 		$data = is_wp_error( $http ) ? null : json_decode( wp_remote_retrieve_body( $http ), true );
+		if ( 429 === (int) ( $data['error']['code'] ?? 0 ) ) {
+			Menu::flash(
+				'error',
+				'' === (string) Options::get( 'psi_key' )
+					? __( 'The free quota that Google shares among all users without a key has run out for today. Create your own free key in Google Cloud and enter it in Settings → Performance → PageSpeed Insights API key.', 'espx-seo' )
+					: __( 'Your Google key has reached its quota. Try again later or check the quota in Google Cloud.', 'espx-seo' )
+			);
+			self::back( 'espx-seo-stats' );
+		}
 		if ( ! is_array( $data ) || empty( $data['lighthouseResult'] ) ) {
 			Menu::flash( 'error', sprintf( /* translators: %s: error message */ __( 'PageSpeed Insights did not respond: %s', 'espx-seo' ), is_wp_error( $http ) ? $http->get_error_message() : ( $data['error']['message'] ?? __( 'try again in a few minutes', 'espx-seo' ) ) ) );
 			self::back( 'espx-seo-stats' );

@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /** Tablas propias, tareas programadas y actualización de esquema. */
 final class Installer {
 
-	private const DB = '2';
+	private const DB = '3';
 
 	/**
 	 * Crea las tablas y programa las tareas.
@@ -33,6 +33,7 @@ final class Installer {
 	 */
 	public static function deactivate(): void {
 		wp_clear_scheduled_hook( 'espx_seo_weekly' );
+		Modules\Indexnow::stop();
 		flush_rewrite_rules( false );
 	}
 
@@ -110,6 +111,7 @@ CREATE TABLE {$p}visits (
   agent varchar(40) NOT NULL,
   kind varchar(12) NOT NULL,
   hits bigint(20) unsigned NOT NULL DEFAULT 1,
+  verified bigint(20) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY  (day,agent)
 ) $c;
 CREATE TABLE {$p}audit (

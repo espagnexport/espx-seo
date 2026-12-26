@@ -4,7 +4,7 @@ Tags: seo, woocommerce, schema, redirects, sitemap
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 
 Configuración SEO integral para WordPress y WooCommerce.
@@ -35,12 +35,22 @@ Las versiones nuevas se publican en https://github.com/espagnexport/espx-seo y a
 = Servicios externos =
 * GitHub: WordPress consulta la última versión publicada en api.github.com y, al actualizar, descarga el zip de github.com. No se envían datos de la web, salvo los que WordPress incluye en cualquier petición (su versión y la dirección del sitio).
 * PageSpeed Insights (Google): solo al pulsar «Medir», envía la URL medida.
+* IndexNow: solo si se activa, envía a api.indexnow.org las direcciones públicas que cambian y una clave del sitio.
+* Anthropic y OpenAI: con el recuento de visitas de bots activado, se descargan cada semana sus listas públicas de direcciones IP (claude.com y openai.com). No se envían datos.
 * YouTube: solo con «Vídeos de YouTube con miniatura», el navegador del visitante pide la miniatura a i.ytimg.com.
 
 = Filtros para desarrolladores =
 espx_seo_title, espx_seo_description, espx_seo_canonical, espx_seo_graph, espx_seo_variables, espx_seo_breadcrumbs, espx_seo_main_term, espx_seo_attribute_map, espx_seo_max_variants, espx_seo_bots, espx_seo_stopwords, espx_seo_post_types, espx_seo_taxonomies, espx_seo_tabs, espx_seo_meta_fields, espx_seo_site_checks, espx_seo_checklist, espx_seo_key_pages, espx_seo_capability, espx_seo_conflict.
 
 == Changelog ==
+
+= 1.5.0 =
+* Prueba de acceso: comprueba si los buscadores y asistentes de IA pueden abrir la web o los bloquea un cortafuegos, una CDN o robots.txt.
+* Vista previa de lo que lee un asistente, en cada contenido y en la auditoría.
+* IndexNow, opcional: avisa a Bing y otros buscadores de las páginas publicadas, modificadas o retiradas.
+* Visitas de los bots de Anthropic y OpenAI verificadas con las direcciones que publican.
+* Cuatro acciones nuevas en el checklist sobre acceso e informes de IA.
+* Mensaje claro cuando se agota el cupo gratuito de PageSpeed Insights.
 
 = 1.4.0 =
 * Actualizaciones desde el panel de WordPress con las versiones publicadas en GitHub.

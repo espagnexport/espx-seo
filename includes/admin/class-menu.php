@@ -8,6 +8,7 @@
 namespace Espx\SEO\Admin;
 
 use Espx\SEO\Fields;
+use Espx\SEO\Modules\Indexnow;
 use Espx\SEO\Options;
 use Espx\SEO\Plugin;
 
@@ -188,6 +189,9 @@ final class Menu {
 		}
 		if ( 'crawl' === $current ) {
 			echo '<h3 class="espx-subhead">' . esc_html__( 'Current result', 'espx-seo' ) . '</h3><p><a href="' . esc_url( home_url( '/robots.txt' ) ) . '" target="_blank">' . esc_html__( 'View robots.txt', 'espx-seo' ) . '</a> · <a href="' . esc_url( home_url( '/wp-sitemap.xml' ) ) . '" target="_blank">' . esc_html__( 'View sitemap', 'espx-seo' ) . '</a></p>';
+			if ( Options::on( 'indexnow_on' ) ) {
+				echo '<p>IndexNow: ' . esc_html( Indexnow::status()[1] ) . ' <a href="' . esc_url( Indexnow::key_url() ) . '" target="_blank">' . esc_html__( 'View key file', 'espx-seo' ) . '</a></p>';
+			}
 		}
 		if ( 'catalog' === $current && Options::on( 'feed_on' ) ) {
 			echo '<p>' . esc_html__( 'Feed address:', 'espx-seo' ) . ' <code>' . esc_html( \Espx\SEO\Modules\Feed::url() ) . '</code></p>';

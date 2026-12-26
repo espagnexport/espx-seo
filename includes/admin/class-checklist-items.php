@@ -406,6 +406,54 @@ final class Checklist_Items {
 			)
 		);
 		self::add(
+			'ai_access',
+			1,
+			'tech',
+			__( 'Check that assistants can open your website', 'espx-seo' ),
+			__( 'A firewall or a CDN can block them without you noticing. If they can’t read the page, they can’t cite it.', 'espx-seo' ),
+			array(
+				__( 'Open Audit and press “Test access”.', 'espx-seo' ),
+				__( 'If a bot is blocked, allow it by name in your firewall, CDN or security plugin.', 'espx-seo' ),
+				__( 'Come back after a few weeks and check that real visits are recorded.', 'espx-seo' ),
+			),
+			'',
+			array(
+				'check' => 'ai_access',
+				'auto'  => true,
+				'link'  => $audit,
+			)
+		);
+		self::add(
+			'google_ai',
+			1,
+			'tech',
+			__( 'Confirm that Google can use your website in its AI answers', 'espx-seo' ),
+			__( 'Google requires the website to be included in this Search Console setting to appear in AI Overviews and AI Mode.', 'espx-seo' ),
+			array(
+				__( 'In Search Console, open Settings → Search generative AI.', 'espx-seo' ),
+				__( 'Check that the property is included or inherits that option from a property that is.', 'espx-seo' ),
+			),
+			'',
+			array( 'every' => 180 )
+		);
+		self::add(
+			'indexnow',
+			1,
+			'tech',
+			__( 'Notify search engines when a page changes', 'espx-seo' ),
+			__( 'With IndexNow, Bing learns of changes without waiting for its next visit. This helps its AI answers use the current version.', 'espx-seo' ),
+			array(
+				__( 'Turn it on in Settings → Crawling and bots.', 'espx-seo' ),
+				__( 'Modify a page and, a few minutes later, check in that same screen that the notice was accepted.', 'espx-seo' ),
+			),
+			'',
+			array(
+				'check' => 'indexnow',
+				'auto'  => true,
+				'link'  => $set . 'crawl',
+			)
+		);
+		self::add(
 			'legal',
 			1,
 			'tech',
@@ -1396,6 +1444,20 @@ final class Checklist_Items {
 				'link'  => 'admin.php?page=espx-seo-stats',
 				'every' => 30,
 			)
+		);
+		self::add(
+			'ai_reports',
+			4,
+			'measure',
+			__( 'Read the AI reports in Search Console and Bing', 'espx-seo' ),
+			__( 'They are first-hand data on which pages AI answers show, without asking the assistants one by one.', 'espx-seo' ),
+			array(
+				__( 'In Search Console, open Insights and look at the query groups that made you appear in AI Overviews and AI Mode.', 'espx-seo' ),
+				__( 'In Bing Webmaster Tools, open AI Performance: it shows the cited pages and the queries that led to them.', 'espx-seo' ),
+				__( 'If a query cites a page that isn’t the best one, improve the right page and link to it.', 'espx-seo' ),
+			),
+			'',
+			array( 'every' => 30 )
 		);
 		self::add( 'cycle', 4, 'measure', __( 'Review priorities every quarter', 'espx-seo' ), __( 'The work doesn’t end on day 90: measure, adjust and prioritize again.', 'espx-seo' ), array( __( 'Compare the results with what you expected from each action.', 'espx-seo' ), __( 'Choose the three tasks with the most impact and least effort for the next quarter.', 'espx-seo' ) ), 'V1 p.73 · V2 p.115', array( 'every' => 90 ) );
 

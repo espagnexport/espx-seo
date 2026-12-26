@@ -4,7 +4,7 @@ Guía para asistentes de código que trabajen en **Espx SEO**, un plugin de Word
 
 ## Qué hace
 
-Aplica las recomendaciones de los dos ebooks «Fundamentos de SEO para ecommerce» (WordPress.com): metadatos, indexación, facetas, datos estructurados, catálogo, contenido citable por IA, auditoría, redirecciones y un checklist de 84 acciones manuales. Cada ajuste y cada acción cita su origen, por ejemplo `V1 p.75` (volumen 1, página 75). No inventes referencias: si algo no sale de los ebooks, déjala vacía.
+Aplica las recomendaciones de los dos ebooks «Fundamentos de SEO para ecommerce» (WordPress.com): metadatos, indexación, facetas, datos estructurados, catálogo, contenido citable por IA, auditoría, redirecciones y un checklist de 88 acciones manuales. Cada ajuste y cada acción cita su origen, por ejemplo `V1 p.75` (volumen 1, página 75). No inventes referencias: si algo no sale de los ebooks, déjala vacía.
 
 Requisitos: PHP 8.1, WordPress 6.4. WooCommerce es opcional: todo debe funcionar sin él.
 
@@ -22,7 +22,7 @@ Requisitos: PHP 8.1, WordPress 6.4. WooCommerce es opcional: todo debe funcionar
 | `includes/class-updater.php` | Actualizaciones desde las *releases* de GitHub. |
 | `includes/class-support.php` | Utilidades: rutas, recortes, metadatos, JSON-LD. |
 | `includes/modules/` | Lo que afecta a la web pública, un archivo por tema. |
-| `includes/admin/` | Pantallas del panel, ficha de cada contenido, auditoría y checklist. |
+| `includes/admin/` | Pantallas del panel, ficha de cada contenido, auditoría y checklist. `class-access.php` prueba el acceso de los bots y `class-reader.php` muestra lo que lee un asistente. |
 | `assets/` | JavaScript y CSS escritos a mano, sin compilación ni dependencias. |
 | `languages/` | `.pot`, `.po` y los `.mo` y `.l10n.php` generados. |
 
@@ -61,6 +61,9 @@ No hay pruebas automáticas. Comprueba los cambios en un WordPress local con `WP
 **Comportamiento**
 - Si hay otro plugin SEO activo, los módulos que escriben en `<head>`, el sitemap o el marcado no se cargan. No lo cambies.
 - Amplía los datos estructurados de WooCommerce; no los dupliques.
+- No prometas citas ni posiciones en asistentes de IA: ninguna empresa publica sus criterios. Muestra hechos comprobables, no una nota inventada.
+- `llms.txt`, el marcado «para IA» y las páginas en serie se han descartado a propósito.
+- No guardes direcciones IP ni datos personales de los visitantes.
 - No bloquees en `robots.txt` nada que lleve `noindex`, ni combines `noindex` con un canonical a otra URL.
 - Para rutas y redirecciones usa `Languages::home()` y `Support::path()`. `home_url()` cambia con el idioma cuando hay un plugin multilingüe.
 - No llames a `Fields` ni a `Options` antes de `after_setup_theme`: WordPress avisa de que las traducciones se cargan demasiado pronto.

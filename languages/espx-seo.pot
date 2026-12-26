@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T14:37:30+00:00\n"
-"Project-Id-Version: Espx SEO 1.4.0\n"
+"POT-Creation-Date: 2026-12-26T15:03:03+00:00\n"
+"Project-Id-Version: Espx SEO 1.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/espx-seo\n"
 "X-Domain: espx-seo\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -32,6 +32,106 @@ msgstr ""
 #. Author of the plugin
 #: espx-seo.php:9
 msgid "EspagnExport"
+msgstr ""
+
+#. translators: 1: page path, 2: HTTP status code
+#: includes/admin/class-access.php:234
+#, php-format
+msgid "%1$s does not open for anyone (code %2$d)."
+msgstr ""
+
+#. translators: 1: page path, 2: HTTP status code
+#: includes/admin/class-access.php:235
+#, php-format
+msgid "robots.txt does not let it open %s."
+msgstr ""
+
+#. translators: %s: page path
+#: includes/admin/class-access.php:236
+#, php-format
+msgid "%1$s opens in a browser, but this bot gets code %2$d. Check your firewall, CDN or security plugin."
+msgstr ""
+
+#. translators: 1: page path, 2: HTTP status code
+#: includes/admin/class-access.php:237
+#, php-format
+msgid "On %s it gets an anti-bot check that it can’t pass. Allow this bot in your firewall or CDN."
+msgstr ""
+
+#. translators: %s: page path
+#: includes/admin/class-access.php:238
+#, php-format
+msgid "%s carries noindex."
+msgstr ""
+
+#. translators: %s: page path
+#: includes/admin/class-access.php:239
+#, php-format
+msgid "%s forbids showing extracts (nosnippet), so it can hardly be cited."
+msgstr ""
+
+#. translators: %s: page path
+#: includes/admin/class-access.php:240
+#, php-format
+msgid "On %1$s it gets %2$d words and a browser gets %3$d."
+msgstr ""
+
+#: includes/admin/class-access.php:274
+msgid "Access for search engines and assistants"
+msgstr ""
+
+#: includes/admin/class-access.php:274
+msgid "Requests the home page and a sample page as a browser and as each bot, and compares the responses."
+msgstr ""
+
+#: includes/admin/class-access.php:275
+msgid "Test access"
+msgstr ""
+
+#: includes/admin/class-access.php:277
+msgid "Bot"
+msgstr ""
+
+#: includes/admin/class-access.php:277
+msgid "Result"
+msgstr ""
+
+#: includes/admin/class-access.php:277
+msgid "Visits, 30 days"
+msgstr ""
+
+#: includes/admin/class-access.php:277
+#: includes/admin/class-tools.php:62
+#: includes/admin/class-tools.php:78
+#: includes/admin/class-tools.php:192
+#: includes/admin/class-tools.php:204
+msgid "Last seen"
+msgstr ""
+
+#: includes/admin/class-access.php:282
+msgid "No access"
+msgstr ""
+
+#: includes/admin/class-access.php:282
+#: includes/admin/class-audit.php:874
+#: includes/admin/class-checklist.php:66
+msgid "Review"
+msgstr ""
+
+#: includes/admin/class-access.php:282
+#: includes/admin/class-audit.php:185
+msgid "Good"
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/admin/class-access.php:284
+#, php-format
+msgid "Last test: %s."
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/admin/class-access.php:284
+msgid "The test starts from your own server, so a CDN may treat the real bots differently. Recorded visits confirm that they do get in; if there are none, they may simply not have come yet."
 msgstr ""
 
 #. translators: %d: number of canonical tags
@@ -161,8 +261,8 @@ msgid "They are blocked: you can’t be cited in their answers."
 msgstr ""
 
 #: includes/admin/class-audit.php:118
-#: includes/admin/class-checklist-checks.php:740
-#: includes/admin/class-checklist-checks.php:1300
+#: includes/admin/class-checklist-checks.php:741
+#: includes/admin/class-checklist-checks.php:1301
 msgid "description"
 msgstr ""
 
@@ -171,17 +271,17 @@ msgid "address"
 msgstr ""
 
 #: includes/admin/class-audit.php:120
-#: includes/admin/class-checklist-checks.php:1302
+#: includes/admin/class-checklist-checks.php:1303
 msgid "phone or email"
 msgstr ""
 
 #: includes/admin/class-audit.php:121
-#: includes/admin/class-checklist-checks.php:1303
+#: includes/admin/class-checklist-checks.php:1304
 msgid "official profiles"
 msgstr ""
 
 #: includes/admin/class-audit.php:122
-#: includes/admin/class-checklist-checks.php:1304
+#: includes/admin/class-checklist-checks.php:1305
 msgid "logo"
 msgstr ""
 
@@ -195,8 +295,8 @@ msgstr ""
 
 #. translators: %s: list of missing data
 #: includes/admin/class-audit.php:126
-#: includes/admin/class-checklist-checks.php:1308
-#: includes/admin/class-checklist-checks.php:1326
+#: includes/admin/class-checklist-checks.php:1309
+#: includes/admin/class-checklist-checks.php:1327
 #, php-format
 msgid "Missing: %s."
 msgstr ""
@@ -228,7 +328,7 @@ msgid "No legal page carries noindex."
 msgstr ""
 
 #: includes/admin/class-audit.php:131
-#: includes/class-fields.php:595
+#: includes/class-fields.php:597
 msgid "Languages"
 msgstr ""
 
@@ -277,7 +377,7 @@ msgid "No page cache was detected. Check with your hosting provider: it may be o
 msgstr ""
 
 #: includes/admin/class-audit.php:142
-#: includes/class-fields.php:186
+#: includes/class-fields.php:188
 msgid "Returns policy"
 msgstr ""
 
@@ -290,7 +390,7 @@ msgid "Not declared: search engines and shopping agents can’t read it."
 msgstr ""
 
 #: includes/admin/class-audit.php:144
-#: includes/class-fields.php:240
+#: includes/class-fields.php:242
 #: includes/class-key-pages.php:49
 msgid "Shipping"
 msgstr ""
@@ -337,17 +437,13 @@ msgstr ""
 msgid "%s needs its own title, description and text to justify being indexed."
 msgstr ""
 
-#: includes/admin/class-audit.php:185
-msgid "Good"
-msgstr ""
-
 #: includes/admin/class-audit.php:186
-#: includes/admin/class-audit.php:870
+#: includes/admin/class-audit.php:873
 msgid "Could be better"
 msgstr ""
 
 #: includes/admin/class-audit.php:187
-#: includes/admin/class-audit.php:869
+#: includes/admin/class-audit.php:872
 msgid "Urgent"
 msgstr ""
 
@@ -508,6 +604,7 @@ msgid "External URL"
 msgstr ""
 
 #: includes/admin/class-audit.php:680
+#: includes/admin/class-reader.php:63
 msgid "Only addresses on this site can be inspected."
 msgstr ""
 
@@ -516,7 +613,7 @@ msgid "No response"
 msgstr ""
 
 #: includes/admin/class-audit.php:695
-#: includes/class-fields.php:571
+#: includes/class-fields.php:573
 msgid "Response"
 msgstr ""
 
@@ -552,19 +649,19 @@ msgstr ""
 
 #: includes/admin/class-audit.php:733
 #: includes/admin/class-bulk.php:105
-#: includes/class-fields.php:587
+#: includes/class-fields.php:589
 msgid "Title"
 msgstr ""
 
 #: includes/admin/class-audit.php:734
 #: includes/class-fields.php:125
-#: includes/class-fields.php:429
+#: includes/class-fields.php:431
 msgid "Meta description"
 msgstr ""
 
 #: includes/admin/class-audit.php:738
 #: includes/class-fields.php:90
-#: includes/class-fields.php:435
+#: includes/class-fields.php:437
 msgid "Indexing"
 msgstr ""
 
@@ -631,7 +728,7 @@ msgid "No skipped levels."
 msgstr ""
 
 #: includes/admin/class-audit.php:761
-#: includes/class-fields.php:301
+#: includes/class-fields.php:303
 msgid "Images"
 msgstr ""
 
@@ -665,7 +762,7 @@ msgid "Internal links: %d. All with descriptive text."
 msgstr ""
 
 #: includes/admin/class-audit.php:799
-#: includes/class-fields.php:245
+#: includes/class-fields.php:247
 msgid "Structured data"
 msgstr ""
 
@@ -714,7 +811,7 @@ msgid "%d readable words in the initial HTML."
 msgstr ""
 
 #: includes/admin/class-audit.php:835
-#: includes/admin/class-menu.php:39
+#: includes/admin/class-menu.php:40
 msgid "Audit"
 msgstr ""
 
@@ -730,70 +827,65 @@ msgstr ""
 msgid "Inspect"
 msgstr ""
 
-#: includes/admin/class-audit.php:840
-#: includes/admin/class-audit.php:851
+#: includes/admin/class-audit.php:843
+#: includes/admin/class-audit.php:854
 #: includes/admin/class-bulk.php:92
 #: includes/admin/class-bulk.php:99
 msgid "Content"
 msgstr ""
 
-#: includes/admin/class-audit.php:840
+#: includes/admin/class-audit.php:843
 msgid "It has not been analyzed yet."
 msgstr ""
 
 #. translators: 1: date, 2: number of items
-#: includes/admin/class-audit.php:840
+#: includes/admin/class-audit.php:843
 #, php-format
 msgid "Last analysis: %1$s, %2$s items."
 msgstr ""
 
 #. translators: 1: date, 2: number of items
-#: includes/admin/class-audit.php:840
+#: includes/admin/class-audit.php:843
 #: includes/admin/class-checklist-items.php:349
 msgid "Analyze all content"
 msgstr ""
 
-#: includes/admin/class-audit.php:851
+#: includes/admin/class-audit.php:854
 msgid "Back to the list"
 msgstr ""
 
-#: includes/admin/class-audit.php:851
+#: includes/admin/class-audit.php:854
 #: includes/admin/class-tools.php:54
 #: includes/admin/class-tools.php:62
 #: includes/admin/class-tools.php:192
 msgid "Type"
 msgstr ""
 
-#: includes/admin/class-audit.php:851
+#: includes/admin/class-audit.php:854
 #: includes/admin/class-bulk.php:99
 #: includes/admin/class-bulk.php:107
 msgid "Keyword"
 msgstr ""
 
-#: includes/admin/class-audit.php:856
+#: includes/admin/class-audit.php:859
 msgid "View"
 msgstr ""
 
-#: includes/admin/class-audit.php:856
+#: includes/admin/class-audit.php:859
 #: includes/admin/class-bulk.php:104
 msgid "(no title)"
 msgstr ""
 
-#: includes/admin/class-audit.php:871
-#: includes/admin/class-checklist.php:66
-msgid "Review"
-msgstr ""
-
-#: includes/admin/class-audit.php:878
+#: includes/admin/class-audit.php:881
 msgid "No problems were found."
 msgstr ""
 
-#: includes/admin/class-audit.php:880
+#: includes/admin/class-audit.php:883
 msgid "Site"
 msgstr ""
 
 #: includes/admin/class-bulk.php:91
-#: includes/admin/class-menu.php:40
+#: includes/admin/class-menu.php:41
 msgid "Bulk editor"
 msgstr ""
 
@@ -818,7 +910,7 @@ msgid "Title and description"
 msgstr ""
 
 #: includes/admin/class-bulk.php:106
-#: includes/class-fields.php:588
+#: includes/class-fields.php:590
 msgid "Description"
 msgstr ""
 
@@ -848,34 +940,35 @@ msgid_plural "%d fields updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-checklist-checks.php:135
+#: includes/admin/class-checklist-checks.php:136
 msgid "No data yet: analyze the content in Audit first."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:192
+#: includes/admin/class-checklist-checks.php:193
 msgid "There is no content of this type yet."
 msgstr ""
 
 #. translators: 1: page title, 2: HTTP status code
-#: includes/admin/class-checklist-checks.php:329
+#: includes/admin/class-checklist-checks.php:330
 #, php-format
 msgid "“%1$s” responds with an error %2$d."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:457
-#: includes/admin/class-checklist-checks.php:654
-#: includes/admin/class-checklist-checks.php:766
+#: includes/admin/class-checklist-checks.php:458
+#: includes/admin/class-checklist-checks.php:655
+#: includes/admin/class-checklist-checks.php:767
 msgid "No data yet: press “Check the website”."
 msgstr ""
 
 #. translators: 1: page path, 2: error or HTTP status code
-#: includes/admin/class-checklist-checks.php:461
+#: includes/admin/class-checklist-checks.php:462
+#: includes/admin/class-reader.php:77
 #, php-format
 msgid "Could not download %1$s: %2$s"
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:496
+#: includes/admin/class-checklist-checks.php:497
 #, php-format
 msgid "%s URL shares a keyword with another: they compete with each other."
 msgid_plural "%s URLs share a keyword with another: they compete with each other."
@@ -883,60 +976,60 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of URLs, 2: total URLs
-#: includes/admin/class-checklist-checks.php:498
+#: includes/admin/class-checklist-checks.php:499
 #, php-format
 msgid "%1$s of %2$s URLs have a keyword."
 msgstr ""
 
 #. translators: 1: number of URLs, 2: total URLs
-#: includes/admin/class-checklist-checks.php:499
+#: includes/admin/class-checklist-checks.php:500
 msgid "No URL has a keyword assigned."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:513
+#: includes/admin/class-checklist-checks.php:514
 msgid "No navigation menu was recognized on the home page."
 msgstr ""
 
 #. translators: %s: list of menu items
-#: includes/admin/class-checklist-checks.php:516
+#: includes/admin/class-checklist-checks.php:517
 #, php-format
 msgid "Some menu names are not very descriptive: %s."
 msgstr ""
 
 #. translators: %s: list of menu items
-#: includes/admin/class-checklist-checks.php:516
+#: includes/admin/class-checklist-checks.php:517
 #, php-format
 msgid "The menu has %1$s link: %2$s Is that what your customer would call it?"
 msgid_plural "The menu has %1$s links: %2$s Is that what your customer would call them?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-checklist-checks.php:526
+#: includes/admin/class-checklist-checks.php:527
 msgid "All pages and posts receive internal links."
 msgstr ""
 
 #. translators: 1: number of affected items, 2: total items
-#: includes/admin/class-checklist-checks.php:526
+#: includes/admin/class-checklist-checks.php:527
 #, php-format
 msgid "%1$s of %2$s pages and posts receive no links from content or menus."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:535
+#: includes/admin/class-checklist-checks.php:536
 msgid "There are no links with generic text."
 msgstr ""
 
 #. translators: 1: number of affected items, 2: total items
-#: includes/admin/class-checklist-checks.php:535
+#: includes/admin/class-checklist-checks.php:536
 #, php-format
 msgid "%1$s of %2$s items have links such as “click here” or “see more”."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:546
+#: includes/admin/class-checklist-checks.php:547
 msgid "You haven’t declared any. Right now no filter is indexed: that is fine if you have already considered it."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:550
+#: includes/admin/class-checklist-checks.php:551
 #, php-format
 msgid "%s facet has no title, description or text of its own."
 msgid_plural "%s facets have no title, description or text of their own."
@@ -944,7 +1037,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:553
+#: includes/admin/class-checklist-checks.php:554
 #, php-format
 msgid "%s facet has fewer products than the minimum."
 msgid_plural "%s facets have fewer products than the minimum."
@@ -952,145 +1045,145 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:553
+#: includes/admin/class-checklist-checks.php:554
 #, php-format
 msgid "%s facet complete and with products."
 msgid_plural "%s facets complete and with products."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-checklist-checks.php:578
+#: includes/admin/class-checklist-checks.php:579
 msgid "There are no tags."
 msgstr ""
 
 #. translators: 1: number of tags, 2: total tags
-#: includes/admin/class-checklist-checks.php:580
+#: includes/admin/class-checklist-checks.php:581
 #, php-format
 msgid "%1$s of %2$s tags have one item or none."
 msgstr ""
 
 #. translators: 1: number of tags, 2: total tags
-#: includes/admin/class-checklist-checks.php:580
+#: includes/admin/class-checklist-checks.php:581
 msgid "Every tag groups several items."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:591
+#: includes/admin/class-checklist-checks.php:592
 msgid "The content has not been analyzed yet."
 msgstr ""
 
 #. translators: %s: date
-#: includes/admin/class-checklist-checks.php:593
+#: includes/admin/class-checklist-checks.php:594
 #, php-format
 msgid "Last analysis: %s."
 msgstr ""
 
 #. translators: %s: date
-#: includes/admin/class-checklist-checks.php:594
+#: includes/admin/class-checklist-checks.php:595
 msgid "Run it again."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:611
+#: includes/admin/class-checklist-checks.php:612
 msgid "The website has the Google and Bing codes."
 msgstr ""
 
 #. translators: %s: search engine
-#: includes/admin/class-checklist-checks.php:611
+#: includes/admin/class-checklist-checks.php:612
 #, php-format
 msgid "Only the %s code is present."
 msgstr ""
 
 #. translators: %s: search engine
-#: includes/admin/class-checklist-checks.php:611
+#: includes/admin/class-checklist-checks.php:612
 msgid "There are no verification codes on the website."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:611
+#: includes/admin/class-checklist-checks.php:612
 msgid "If you verified by DNS or file, mark it as done."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:621
+#: includes/admin/class-checklist-checks.php:622
 msgid "WordPress is asking search engines not to index the site (Settings → Reading)."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:629
+#: includes/admin/class-checklist-checks.php:630
 msgid "A physical robots.txt overrides the plugin settings: check it by hand."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:631
+#: includes/admin/class-checklist-checks.php:632
 msgid "No contradictory blocks, and AI search bots have access."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:631
+#: includes/admin/class-checklist-checks.php:632
 msgid "AI search bots are blocked: they won’t be able to cite you."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:640
+#: includes/admin/class-checklist-checks.php:641
 msgid "There are legal pages out of the index."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:640
+#: includes/admin/class-checklist-checks.php:641
 msgid "No page carries noindex."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:651
+#: includes/admin/class-checklist-checks.php:652
 msgid "The site address uses http://."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:657
+#: includes/admin/class-checklist-checks.php:658
 msgid "It can’t be checked in a local environment."
 msgstr ""
 
 #. translators: %s: URL
-#: includes/admin/class-checklist-checks.php:664
+#: includes/admin/class-checklist-checks.php:665
 #, php-format
 msgid "%s does not respond properly"
 msgstr ""
 
 #. translators: %s: URL
-#: includes/admin/class-checklist-checks.php:666
+#: includes/admin/class-checklist-checks.php:667
 #, php-format
 msgid "%s shows the website without redirecting"
 msgstr ""
 
 #. translators: 1: URL, 2: HTTP status code
-#: includes/admin/class-checklist-checks.php:668
+#: includes/admin/class-checklist-checks.php:669
 #, php-format
 msgid "%1$s redirects with a temporary code (%2$d)"
 msgstr ""
 
 #. translators: %s: URL
-#: includes/admin/class-checklist-checks.php:670
+#: includes/admin/class-checklist-checks.php:671
 #, php-format
 msgid "%s takes more than one hop"
 msgstr ""
 
 #. translators: %s: URL
-#: includes/admin/class-checklist-checks.php:673
+#: includes/admin/class-checklist-checks.php:674
 #, php-format
 msgid "All variants lead to %s in a single permanent hop."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:683
+#: includes/admin/class-checklist-checks.php:684
 msgid "URLs use ?p=123."
 msgstr ""
 
 #. translators: 1: number of URLs with odd characters, 2: number of long URLs
-#: includes/admin/class-checklist-checks.php:690
+#: includes/admin/class-checklist-checks.php:691
 #, php-format
 msgid "URLs with underscores or odd characters: %1$s. Too long: %2$s."
 msgstr ""
 
 #. translators: 1: number of URLs with odd characters, 2: number of long URLs
-#: includes/admin/class-checklist-checks.php:690
+#: includes/admin/class-checklist-checks.php:691
 msgid "URLs are short and readable."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:701
+#: includes/admin/class-checklist-checks.php:702
 msgid "The 404 error log is turned off."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:710
+#: includes/admin/class-checklist-checks.php:711
 #, php-format
 msgid "%s redirect leads to the home page."
 msgid_plural "%s redirects lead to the home page."
@@ -1098,7 +1191,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:712
+#: includes/admin/class-checklist-checks.php:713
 #, php-format
 msgid "%s broken URL has had more than one visit."
 msgid_plural "%s broken URLs have had more than one visit."
@@ -1106,46 +1199,46 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:712
+#: includes/admin/class-checklist-checks.php:713
 msgid "There are no repeated 404 errors."
 msgstr ""
 
 #. translators: %s: number of words
-#: includes/admin/class-checklist-checks.php:726
+#: includes/admin/class-checklist-checks.php:727
 #, php-format
 msgid "The home page has only %s words without running scripts."
 msgstr ""
 
 #. translators: %s: number of words
-#: includes/admin/class-checklist-checks.php:726
+#: includes/admin/class-checklist-checks.php:727
 msgid "The home page text is in the initial HTML."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:733
+#: includes/admin/class-checklist-checks.php:734
 msgid "The sample product could not be read."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:738
+#: includes/admin/class-checklist-checks.php:739
 msgid "name"
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:739
+#: includes/admin/class-checklist-checks.php:740
 msgid "price"
 msgstr ""
 
 #. translators: %s: list of missing data
-#: includes/admin/class-checklist-checks.php:744
+#: includes/admin/class-checklist-checks.php:745
 #, php-format
 msgid "Missing from the initial HTML of the sample product page: %s."
 msgstr ""
 
 #. translators: %s: list of missing data
-#: includes/admin/class-checklist-checks.php:744
+#: includes/admin/class-checklist-checks.php:745
 msgid "Name, price and description are in the initial HTML of the sample product page."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:768
+#: includes/admin/class-checklist-checks.php:769
 #, php-format
 msgid "No errors on %s sample page. Google validation is still needed."
 msgid_plural "No errors on %s sample pages. Google validation is still needed."
@@ -1153,13 +1246,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: multilingual plugin
-#: includes/admin/class-checklist-checks.php:779
+#: includes/admin/class-checklist-checks.php:780
 #, php-format
 msgid "%s manages the tags. You still need to check that the pages match correctly."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:782
+#: includes/admin/class-checklist-checks.php:783
 #, php-format
 msgid "%s item lists versions in other languages. Check that they link back."
 msgid_plural "%s items list versions in other languages. Check that they link back."
@@ -1167,84 +1260,84 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:782
+#: includes/admin/class-checklist-checks.php:783
 msgid "No versions in other languages were detected."
 msgstr ""
 
 #. translators: %s: PHP version
-#: includes/admin/class-checklist-checks.php:792
+#: includes/admin/class-checklist-checks.php:793
 #, php-format
 msgid "PHP %s is outdated."
 msgstr ""
 
 #. translators: 1: PHP version, 2: seconds
-#: includes/admin/class-checklist-checks.php:798
+#: includes/admin/class-checklist-checks.php:799
 #, php-format
 msgid "PHP %1$s; the home page was generated in %2$s s, measured from the server itself."
 msgstr ""
 
 #. translators: 1: PHP version, 2: seconds
-#: includes/admin/class-checklist-checks.php:799
+#: includes/admin/class-checklist-checks.php:800
 msgid "It is slow."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:810
+#: includes/admin/class-checklist-checks.php:811
 msgid "There are no measurements yet."
 msgstr ""
 
 #. translators: %s: list of pages and metrics
-#: includes/admin/class-checklist-checks.php:832
+#: includes/admin/class-checklist-checks.php:833
 #, php-format
 msgid "Off target: %s."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:834
+#: includes/admin/class-checklist-checks.php:835
 msgid "The last measurement is more than two months old."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:834
+#: includes/admin/class-checklist-checks.php:835
 msgid "The latest measurements are within the targets."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:860
+#: includes/admin/class-checklist-checks.php:861
 msgid "There are no images to measure."
-msgstr ""
-
-#. translators: 1: number of heavy images, 2: images checked
-#: includes/admin/class-checklist-checks.php:862
-#, php-format
-msgid "%1$s of the last %2$s images are over 400 KB."
 msgstr ""
 
 #. translators: 1: number of heavy images, 2: images checked
 #: includes/admin/class-checklist-checks.php:863
 #, php-format
+msgid "%1$s of the last %2$s images are over 400 KB."
+msgstr ""
+
+#. translators: 1: number of heavy images, 2: images checked
+#: includes/admin/class-checklist-checks.php:864
+#, php-format
 msgid "None of the last %s images is over 400 KB."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:878
+#: includes/admin/class-checklist-checks.php:879
 msgid "The home page loads Google Fonts from Google’s servers."
 msgstr ""
 
 #. translators: 1: number of hosts, 2: list of hosts
-#: includes/admin/class-checklist-checks.php:881
+#: includes/admin/class-checklist-checks.php:882
 #, php-format
 msgid "The home page loads resources from %1$d external servers: %2$s."
 msgstr ""
 
 #. translators: 1: number of hosts, 2: list of hosts
-#: includes/admin/class-checklist-checks.php:881
+#: includes/admin/class-checklist-checks.php:882
 #, php-format
 msgid "The home page loads resources from %s. Confirm that they are needed."
 msgstr ""
 
 #. translators: %s: list of hosts
-#: includes/admin/class-checklist-checks.php:881
+#: includes/admin/class-checklist-checks.php:882
 msgid "The home page loads no third-party resources in the initial HTML."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:893
+#: includes/admin/class-checklist-checks.php:894
 #, php-format
 msgid "%s inactive plugin to delete."
 msgid_plural "%s inactive plugins to delete."
@@ -1252,131 +1345,131 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:893
+#: includes/admin/class-checklist-checks.php:894
 #, php-format
 msgid "There are %s active plugins."
 msgstr ""
 
 #. translators: %s: number of plugins
-#: includes/admin/class-checklist-checks.php:893
+#: includes/admin/class-checklist-checks.php:894
 #, php-format
 msgid "%s active plugin and none inactive."
 msgid_plural "%s active plugins and none inactive."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-checklist-checks.php:906
+#: includes/admin/class-checklist-checks.php:907
 msgid "The website declares itself mobile-friendly. The experience has to be tested by hand."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:906
+#: includes/admin/class-checklist-checks.php:907
 msgid "The website does not declare mobile support (viewport)."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:918
+#: includes/admin/class-checklist-checks.php:919
 msgid "The home page has no description of its own."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:921
+#: includes/admin/class-checklist-checks.php:922
 msgid "The home page has its own description."
 msgstr ""
 
 #. translators: %s: number of H1 headings
-#: includes/admin/class-checklist-checks.php:935
+#: includes/admin/class-checklist-checks.php:936
 #, php-format
 msgid "The home page has %s H1 headings."
 msgstr ""
 
 #. translators: %s: number of H1 headings
-#: includes/admin/class-checklist-checks.php:935
+#: includes/admin/class-checklist-checks.php:936
 msgid "The home page has no H1."
 msgstr ""
 
 #. translators: %s: number of words
-#: includes/admin/class-checklist-checks.php:937
+#: includes/admin/class-checklist-checks.php:938
 #, php-format
 msgid "The home page has one H1 but only %s words including menus and footer."
 msgstr ""
 
 #. translators: %s: number of words
-#: includes/admin/class-checklist-checks.php:937
+#: includes/admin/class-checklist-checks.php:938
 msgid "There is a single H1 and enough text. Read it to see whether it explains what you sell."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:960
+#: includes/admin/class-checklist-checks.php:961
 msgid "There are no categories with content yet."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:964
+#: includes/admin/class-checklist-checks.php:965
 msgid "The home page links to all the main categories."
 msgstr ""
 
 #. translators: %s: list of categories
-#: includes/admin/class-checklist-checks.php:966
+#: includes/admin/class-checklist-checks.php:967
 #, php-format
 msgid "The home page does not link to: %s."
 msgstr ""
 
 #. translators: %s: list of categories
-#: includes/admin/class-checklist-checks.php:967
+#: includes/admin/class-checklist-checks.php:968
 msgid "The home page does not link to any main category."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:979
+#: includes/admin/class-checklist-checks.php:980
 msgid "No search box was recognized on the home page."
 msgstr ""
 
 #. translators: %s: list of search terms
-#: includes/admin/class-checklist-checks.php:984
+#: includes/admin/class-checklist-checks.php:985
 #, php-format
 msgid "Searched for with no results: %s."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:989
+#: includes/admin/class-checklist-checks.php:990
 msgid "There is a search box on the home page and no searches without results on record."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1003
+#: includes/admin/class-checklist-checks.php:1004
 msgid "Your theme’s product cards were not recognized."
 msgstr ""
 
 #. translators: %s: page path
-#: includes/admin/class-checklist-checks.php:1005
+#: includes/admin/class-checklist-checks.php:1006
 #, php-format
 msgid "On %s there are cards without a price or an image."
 msgstr ""
 
 #. translators: %s: page path
-#: includes/admin/class-checklist-checks.php:1005
+#: includes/admin/class-checklist-checks.php:1006
 msgid "All sample cards have an image and a price. Check rating, stock and button."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1019
+#: includes/admin/class-checklist-checks.php:1020
 msgid "The largest category fits on one page."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1021
+#: includes/admin/class-checklist-checks.php:1022
 msgid "The largest category links to its second page in the HTML."
 msgstr ""
 
 #. translators: 1: products shown, 2: total products
-#: includes/admin/class-checklist-checks.php:1021
+#: includes/admin/class-checklist-checks.php:1022
 #, php-format
 msgid "The largest category shows %1$s of %2$s products and does not link to the second page in the HTML."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1030
+#: includes/admin/class-checklist-checks.php:1031
 msgid "All categories have their own text."
 msgstr ""
 
 #. translators: 1: number of affected items, 2: total items
-#: includes/admin/class-checklist-checks.php:1030
+#: includes/admin/class-checklist-checks.php:1031
 #, php-format
 msgid "%1$s of %2$s categories with products have fewer than 30 words of their own."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1040
+#: includes/admin/class-checklist-checks.php:1041
 #, php-format
 msgid "%s category has hand-picked relations."
 msgid_plural "%s categories have hand-picked relations."
@@ -1384,12 +1477,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1040
+#: includes/admin/class-checklist-checks.php:1041
 msgid "No category has relations of its own: only subcategories and siblings are linked."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1053
+#: includes/admin/class-checklist-checks.php:1054
 #, php-format
 msgid "%s product repeats another one’s text."
 msgid_plural "%s products repeat another one’s text."
@@ -1397,60 +1490,60 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1053
+#: includes/admin/class-checklist-checks.php:1054
 msgid "There are no repeated texts within the store. It is not possible to tell from here whether they are copied from another website."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1062
+#: includes/admin/class-checklist-checks.php:1063
 msgid "All products have a summary."
 msgstr ""
 
 #. translators: 1: number of affected items, 2: total items
-#: includes/admin/class-checklist-checks.php:1062
+#: includes/admin/class-checklist-checks.php:1063
 #, php-format
 msgid "%1$s of %2$s products have no “What it is”. Start with your best sellers."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1071
+#: includes/admin/class-checklist-checks.php:1072
 msgid "All products have two or more visible attributes."
 msgstr ""
 
 #. translators: 1: number of affected items, 2: total items
-#: includes/admin/class-checklist-checks.php:1071
+#: includes/admin/class-checklist-checks.php:1072
 #, php-format
 msgid "%1$s of %2$s products have fewer than two visible attributes."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1080
+#: includes/admin/class-checklist-checks.php:1081
 msgid "All products have a GTIN or MPN."
 msgstr ""
 
 #. translators: 1: number of affected items, 2: total items
-#: includes/admin/class-checklist-checks.php:1080
+#: includes/admin/class-checklist-checks.php:1081
 #, php-format
 msgid "%1$s of %2$s products have no GTIN or MPN. If they are handmade or your own, that may be correct."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1091
+#: includes/admin/class-checklist-checks.php:1092
 #, php-format
 msgid "%s product has no image."
 msgid_plural "%s products have no image."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-checklist-checks.php:1093
+#: includes/admin/class-checklist-checks.php:1094
 msgid "All products have several photos."
 msgstr ""
 
 #. translators: 1: number of affected items, 2: total items
-#: includes/admin/class-checklist-checks.php:1093
+#: includes/admin/class-checklist-checks.php:1094
 #, php-format
 msgid "%1$s of %2$s products have only one photo."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1103
+#: includes/admin/class-checklist-checks.php:1104
 #, php-format
 msgid "%s comparison ready. Check that it helps people decide."
 msgid_plural "%s comparisons ready. Check that they help people decide."
@@ -1458,12 +1551,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1103
+#: includes/admin/class-checklist-checks.php:1104
 msgid "There are no comparisons."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1114
+#: includes/admin/class-checklist-checks.php:1115
 #, php-format
 msgid "%s product has linked items."
 msgid_plural "%s products have linked items."
@@ -1471,12 +1564,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1114
+#: includes/admin/class-checklist-checks.php:1115
 msgid "No product has cross-sells or upsells."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1127
+#: includes/admin/class-checklist-checks.php:1128
 #, php-format
 msgid "%s out-of-stock product does not say whether it will be restocked or retired."
 msgid_plural "%s out-of-stock products do not say whether they will be restocked or retired."
@@ -1484,30 +1577,30 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1127
+#: includes/admin/class-checklist-checks.php:1128
 msgid "A decision has been made for every out-of-stock product."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1141
+#: includes/admin/class-checklist-checks.php:1142
 #, php-format
 msgid "%s product has no price."
 msgid_plural "%s products have no price."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-checklist-checks.php:1149
+#: includes/admin/class-checklist-checks.php:1150
 msgid "No contradictions were found within the website. The other channels have to be checked by hand."
 msgstr ""
 
 #. translators: 1: page path, 2: number of H1 headings
-#: includes/admin/class-checklist-checks.php:1166
+#: includes/admin/class-checklist-checks.php:1167
 #, php-format
 msgid "%1$s: %2$d H1 headings found. There should be one."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1170
+#: includes/admin/class-checklist-checks.php:1171
 #, php-format
 msgid "%s item adds another H1 or leaves empty headings."
 msgid_plural "%s items add another H1 or leave empty headings."
@@ -1515,7 +1608,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1173
+#: includes/admin/class-checklist-checks.php:1174
 #, php-format
 msgid "%s item skips levels."
 msgid_plural "%s items skip levels."
@@ -1523,29 +1616,29 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1173
+#: includes/admin/class-checklist-checks.php:1174
 msgid "No duplicate H1s, empty headings or jumps."
 msgstr ""
 
 #. translators: 1: with long paragraphs, 2: without headings, 3: with vague phrases
-#: includes/admin/class-checklist-checks.php:1188
+#: includes/admin/class-checklist-checks.php:1189
 #, php-format
 msgid "Items with very long paragraphs: %1$s; without headings: %2$s; with vague phrases: %3$s."
 msgstr ""
 
 #. translators: 1: with long paragraphs, 2: without headings, 3: with vague phrases
-#: includes/admin/class-checklist-checks.php:1188
+#: includes/admin/class-checklist-checks.php:1189
 msgid "There are no overly long paragraphs or vague phrases. You still need to read it through a customer’s eyes."
 msgstr ""
 
 #. translators: %s: page title
-#: includes/admin/class-checklist-checks.php:1204
+#: includes/admin/class-checklist-checks.php:1205
 #, php-format
 msgid "There is a general page, “%s”. Specific questions still need to be added to categories and products."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1206
+#: includes/admin/class-checklist-checks.php:1207
 #, php-format
 msgid "%s page has FAQs."
 msgid_plural "%s pages have FAQs."
@@ -1553,50 +1646,50 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1206
+#: includes/admin/class-checklist-checks.php:1207
 msgid "No page uses the plugin’s FAQ section. If you have built them another way, mark it as done."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1217
+#: includes/admin/class-checklist-checks.php:1218
 msgid "There are no published posts."
 msgstr ""
 
 #. translators: %s: number of days
-#: includes/admin/class-checklist-checks.php:1220
+#: includes/admin/class-checklist-checks.php:1221
 #, php-format
 msgid "The latest post is %s days old."
 msgstr ""
 
 #. translators: %s: number of days
-#: includes/admin/class-checklist-checks.php:1220
+#: includes/admin/class-checklist-checks.php:1221
 #, php-format
 msgid "The latest post was published %s day ago."
 msgid_plural "The latest post was published %s days ago."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-checklist-checks.php:1241
+#: includes/admin/class-checklist-checks.php:1242
 msgid "All posts link to the store."
 msgstr ""
 
 #. translators: 1: number of affected items, 2: total items
-#: includes/admin/class-checklist-checks.php:1241
+#: includes/admin/class-checklist-checks.php:1242
 #, php-format
 msgid "%1$s of %2$s posts do not link to any product or category."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1250
+#: includes/admin/class-checklist-checks.php:1251
 msgid "All posts have been updated in the last year."
 msgstr ""
 
 #. translators: 1: number of affected items, 2: total items
-#: includes/admin/class-checklist-checks.php:1250
+#: includes/admin/class-checklist-checks.php:1251
 #, php-format
 msgid "%1$s of %2$s posts have not been touched for more than a year."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1261
+#: includes/admin/class-checklist-checks.php:1262
 #, php-format
 msgid "%s URL contains the year: each edition would start from scratch."
 msgid_plural "%s URLs contain the year: each edition would start from scratch."
@@ -1604,7 +1697,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1264
+#: includes/admin/class-checklist-checks.php:1265
 #, php-format
 msgid "%s campaign page with a permanent URL."
 msgid_plural "%s campaign pages with a permanent URL."
@@ -1612,179 +1705,201 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1264
+#: includes/admin/class-checklist-checks.php:1265
 msgid "No page is marked as a recurring campaign."
 msgstr ""
 
 #. translators: 1: number of products, 2: total products
-#: includes/admin/class-checklist-checks.php:1278
+#: includes/admin/class-checklist-checks.php:1279
 #, php-format
 msgid "Up to %1$s of %2$s products have gaps in attributes, price or image."
 msgstr ""
 
 #. translators: 1: number of products, 2: total products
-#: includes/admin/class-checklist-checks.php:1278
+#: includes/admin/class-checklist-checks.php:1279
 msgid "Product pages have the basic data."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1279
+#: includes/admin/class-checklist-checks.php:1280
 msgid "Returns still need to be declared."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1288
+#: includes/admin/class-checklist-checks.php:1289
 msgid "The feed is on. Mark it as done when Merchant Center accepts it."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1288
+#: includes/admin/class-checklist-checks.php:1289
 msgid "The feed is off."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1301
-#: includes/admin/class-checklist-checks.php:1465
+#: includes/admin/class-checklist-checks.php:1302
+#: includes/admin/class-checklist-checks.php:1466
 msgid "town or city"
 msgstr ""
 
 #. translators: %s: list of missing data
-#: includes/admin/class-checklist-checks.php:1308
+#: includes/admin/class-checklist-checks.php:1309
 msgid "The company details are complete."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1321
+#: includes/admin/class-checklist-checks.php:1322
 msgid "returns"
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1322
+#: includes/admin/class-checklist-checks.php:1323
 msgid "shipping"
 msgstr ""
 
 #. translators: %s: list of missing data
-#: includes/admin/class-checklist-checks.php:1326
+#: includes/admin/class-checklist-checks.php:1327
 msgid "Returns and shipping are declared."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1337
+#: includes/admin/class-checklist-checks.php:1338
 msgid "No “About us” page was recognized. If there is one, enter its URL in Settings → Key pages."
 msgstr ""
 
 #. translators: %s: page path
-#: includes/admin/class-checklist-checks.php:1344
+#: includes/admin/class-checklist-checks.php:1345
 #, php-format
 msgid "You entered %s, which is not WordPress content: check it by hand."
 msgstr ""
 
 #. translators: 1: page title, 2: number of words
-#: includes/admin/class-checklist-checks.php:1347
+#: includes/admin/class-checklist-checks.php:1348
 #, php-format
 msgid "“%1$s” has %2$s words."
 msgstr ""
 
 #. translators: 1: page title, 2: number of words
-#: includes/admin/class-checklist-checks.php:1348
+#: includes/admin/class-checklist-checks.php:1349
 msgid "It seems too short to explain who you are."
 msgstr ""
 
 #. translators: %s: list of authors
-#: includes/admin/class-checklist-checks.php:1368
+#: includes/admin/class-checklist-checks.php:1369
 #, php-format
 msgid "Incomplete profile: %s."
 msgstr ""
 
 #. translators: %s: list of authors
-#: includes/admin/class-checklist-checks.php:1368
+#: includes/admin/class-checklist-checks.php:1369
 msgid "Post authors have a biography and a position."
 msgstr ""
 
 #. translators: %s: page name
-#: includes/admin/class-checklist-checks.php:1389
+#: includes/admin/class-checklist-checks.php:1390
 #, php-format
 msgid "The page “%s” was not recognized: enter its URL in Settings → Key pages."
 msgstr ""
 
 #. translators: %s: page title
-#: includes/admin/class-checklist-checks.php:1393
+#: includes/admin/class-checklist-checks.php:1394
 #, php-format
 msgid "The home page does not link to “%s”."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1400
+#: includes/admin/class-checklist-checks.php:1401
 msgid "The home page links to the trust pages and shows a contact."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1400
+#: includes/admin/class-checklist-checks.php:1401
 msgid "The links are there, but no phone or email is visible."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1412
+#: includes/admin/class-checklist-checks.php:1413
 msgid "There are no active payment methods."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1414
+#: includes/admin/class-checklist-checks.php:1415
 msgid "There is only one payment method."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1414
+#: includes/admin/class-checklist-checks.php:1415
 msgid "It forces customers to create an account."
 msgstr ""
 
 #. translators: %s: number of payment methods
-#: includes/admin/class-checklist-checks.php:1414
+#: includes/admin/class-checklist-checks.php:1415
 #, php-format
 msgid "%s payment methods and guest checkout."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1424
+#: includes/admin/class-checklist-checks.php:1425
 msgid "Reviews are turned off in WooCommerce."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1442
+#: includes/admin/class-checklist-checks.php:1443
 msgid "The store has no reviews."
 msgstr ""
 
 #. translators: 1: total reviews, 2: recent reviews
-#: includes/admin/class-checklist-checks.php:1444
+#: includes/admin/class-checklist-checks.php:1445
 #, php-format
 msgid "Reviews: %1$s in total, %2$s in the last 90 days."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1455
+#: includes/admin/class-checklist-checks.php:1456
 msgid "The city or phone is missing in the settings: there is nothing to compare with."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1464
+#: includes/admin/class-checklist-checks.php:1465
 msgid "phone"
 msgstr ""
 
 #. translators: %s: list of missing data
-#: includes/admin/class-checklist-checks.php:1469
+#: includes/admin/class-checklist-checks.php:1470
 #, php-format
 msgid "The home page is missing details you have declared: %s. You can show them with [espx_nap]."
 msgstr ""
 
 #. translators: %s: list of missing data
-#: includes/admin/class-checklist-checks.php:1469
+#: includes/admin/class-checklist-checks.php:1470
 msgid "The home page matches the settings. External profiles have to be compared by hand."
 msgstr ""
 
-#: includes/admin/class-checklist-checks.php:1480
+#: includes/admin/class-checklist-checks.php:1481
 msgid "You haven’t entered any official profile."
 msgstr ""
 
 #. translators: 1: declared profiles, 2: profiles linked from the home page
-#: includes/admin/class-checklist-checks.php:1486
+#: includes/admin/class-checklist-checks.php:1487
 #, php-format
 msgid "Profiles declared: %1$s; linked from the home page: %2$s. They still need to be checked externally."
 msgstr ""
 
 #. translators: 1: declared profiles, 2: profiles linked from the home page
-#: includes/admin/class-checklist-checks.php:1486
+#: includes/admin/class-checklist-checks.php:1487
 #, php-format
 msgid "%s profile declared, but the home page does not link to it."
 msgid_plural "%s profiles declared, but the home page does not link to any of them."
 msgstr[0] ""
 msgstr[1] ""
 
+#: includes/admin/class-checklist-checks.php:1498
+msgid "No data yet: press “Test access” in Audit."
+msgstr ""
+
+#. translators: %s: list of bots
+#: includes/admin/class-checklist-checks.php:1501
+#, php-format
+msgid "Without access: %s."
+msgstr ""
+
+#. translators: %s: list of bots
+#: includes/admin/class-checklist-checks.php:1504
+#, php-format
+msgid "They get in, but with limitations: %s."
+msgstr ""
+
+#. translators: %s: list of bots
+#: includes/admin/class-checklist-checks.php:1505
+#, php-format
+msgid "The %s bots tested can open the website."
+msgstr ""
+
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1499
+#: includes/admin/class-checklist-checks.php:1532
 #, php-format
 msgid "%s visit from assistants in 30 days. You have to ask them what they say about you."
 msgid_plural "%s visits from assistants in 30 days. You have to ask them what they say about you."
@@ -1792,7 +1907,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items
-#: includes/admin/class-checklist-checks.php:1499
+#: includes/admin/class-checklist-checks.php:1532
 msgid "No visits from assistants recorded in 30 days."
 msgstr ""
 
@@ -1825,7 +1940,7 @@ msgid "Crawling, indexing and URLs"
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:62
-#: includes/class-fields.php:312
+#: includes/class-fields.php:314
 msgid "Performance"
 msgstr ""
 
@@ -2230,1242 +2345,1314 @@ msgid "Decide whether to allow AI training bots; it is best to let AI search bot
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:412
-msgid "Choose the legal pages that should not appear on Google"
+msgid "Check that assistants can open your website"
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:413
-msgid "Privacy, cookies or terms don’t bring anyone in from search."
+msgid "A firewall or a CDN can block them without you noticing. If they can’t read the page, they can’t cite it."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:414
-msgid "Select them in Settings → Indexing. Customers will still be able to open them."
+#: includes/admin/class-checklist-items.php:415
+msgid "Open Audit and press “Test access”."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:426
-msgid "Unify the domain: https, www and trailing slash"
+#: includes/admin/class-checklist-items.php:416
+msgid "If a bot is blocked, allow it by name in your firewall, CDN or security plugin."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:427
-msgid "If the site responds at several addresses, the whole site is duplicated."
-msgstr ""
-
-#: includes/admin/class-checklist-items.php:429
-msgid "Type the http://, www and non-www versions in the browser: they should all end up at the same one."
+#: includes/admin/class-checklist-items.php:417
+msgid "Come back after a few weeks and check that real visits are recorded."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:430
-msgid "The redirect must be a 301 in a single hop. It is set up in the hosting, the CDN or .htaccess."
+msgid "Confirm that Google can use your website in its AI answers"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:442
-msgid "Define the URL structure and don’t change it without a plan"
+#: includes/admin/class-checklist-items.php:431
+msgid "Google requires the website to be included in this Search Console setting to appear in AI Overviews and AI Mode."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:433
+msgid "In Search Console, open Settings → Search generative AI."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:434
+msgid "Check that the property is included or inherits that option from a property that is."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:443
-msgid "For Google, every URL change is a house move."
+msgid "Notify search engines when a page changes"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:445
-msgid "Short, readable, with hyphens and the keyword: /planners/a5-school-planner/"
+#: includes/admin/class-checklist-items.php:444
+msgid "With IndexNow, Bing learns of changes without waiting for its next visit. This helps its AI answers use the current version."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:446
-msgid "If the site already has traffic, make an inventory and prepare the redirects before changing anything."
+msgid "Turn it on in Settings → Crawling and bots."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:447
-msgid "Don’t change URLs just because they are long if they already rank."
-msgstr ""
-
-#: includes/admin/class-checklist-items.php:459
-msgid "Decide where 404 errors should go"
+msgid "Modify a page and, a few minutes later, check in that same screen that the notice was accepted."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:460
-msgid "Sending everything to the home page confuses users and Google treats it as an error."
+msgid "Choose the legal pages that should not appear on Google"
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:461
+msgid "Privacy, cookies or terms don’t bring anyone in from search."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:462
-msgid "If there is something very similar: 301 to it."
+msgid "Select them in Settings → Indexing. Customers will still be able to open them."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:463
-msgid "If there is no replacement and no external links: 410."
+#: includes/admin/class-checklist-items.php:474
+msgid "Unify the domain: https, www and trailing slash"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:464
-msgid "Also fix the internal link pointing to the broken URL."
+#: includes/admin/class-checklist-items.php:475
+msgid "If the site responds at several addresses, the whole site is duplicated."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:477
+msgid "Type the http://, www and non-www versions in the browser: they should all end up at the same one."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:478
-msgid "Confirm that the content doesn’t depend on JavaScript"
+msgid "The redirect must be a 301 in a single hop. It is set up in the hosting, the CDN or .htaccess."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:479
-msgid "If the price or description only appears after running scripts, a search engine or assistant may not see it."
+#: includes/admin/class-checklist-items.php:490
+msgid "Define the URL structure and don’t change it without a plan"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:481
-msgid "Open a product page and look at the source code (Ctrl+U): find the name, the price and the description."
+#: includes/admin/class-checklist-items.php:491
+msgid "For Google, every URL change is a house move."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:482
-msgid "Use “Inspect URL” in Search Console to see the page as Google does."
+#: includes/admin/class-checklist-items.php:493
+msgid "Short, readable, with hyphens and the keyword: /planners/a5-school-planner/"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:483
-msgid "If something is missing, ask your developers to serve it in the initial HTML."
+#: includes/admin/class-checklist-items.php:494
+msgid "If the site already has traffic, make an inventory and prepare the redirects before changing anything."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:495
-msgid "Validate the structured data of each template"
+msgid "Don’t change URLs just because they are long if they already rank."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:496
-msgid "Markup that contradicts what people see harms trust more than having none."
+#: includes/admin/class-checklist-items.php:507
+msgid "Decide where 404 errors should go"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:498
-msgid "Run a home page, a category, a product page and an article through Google’s Rich Results Test."
+#: includes/admin/class-checklist-items.php:508
+msgid "Sending everything to the home page confuses users and Google treats it as an error."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:499
-msgid "Check that price, stock and ratings match what is visible."
+#: includes/admin/class-checklist-items.php:510
+msgid "If there is something very similar: 301 to it."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:500
-msgid "Repeat the test when you change theme or install a plugin that adds markup."
+#: includes/admin/class-checklist-items.php:511
+msgid "If there is no replacement and no external links: 410."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:513
-msgid "Review the versions by language or country"
+#: includes/admin/class-checklist-items.php:512
+msgid "Also fix the internal link pointing to the broken URL."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:514
-msgid "hreflang only works if each version links to the others and to itself, and if the URLs exist."
-msgstr ""
-
-#: includes/admin/class-checklist-items.php:516
-msgid "Open three pages in each language and check that they match correctly."
-msgstr ""
-
-#: includes/admin/class-checklist-items.php:517
-msgid "Translate the title, description, FAQs and URL too."
-msgstr ""
-
-#: includes/admin/class-checklist-items.php:518
-msgid "If you only sell in one language, mark it as “Not applicable”."
+#: includes/admin/class-checklist-items.php:526
+msgid "Confirm that the content doesn’t depend on JavaScript"
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:527
-msgid "Set up a review before and after each technical change"
+msgid "If the price or description only appears after running scripts, a search engine or assistant may not see it."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:528
-msgid "Errors fixed without documenting them come back with the next update."
+#: includes/admin/class-checklist-items.php:529
+msgid "Open a product page and look at the source code (Ctrl+U): find the name, the price and the description."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:530
-msgid "Test on a copy of the site first."
+msgid "Use “Inspect URL” in Search Console to see the page as Google does."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:531
-msgid "Before and after, check: unique titles, canonical, robots, hreflang and structured data."
-msgstr ""
-
-#: includes/admin/class-checklist-items.php:532
-msgid "Write down the date and reason for the change where the whole team can see it."
-msgstr ""
-
-#: includes/admin/class-checklist-items.php:540
-msgid "Remove pages that add nothing"
-msgstr ""
-
-#: includes/admin/class-checklist-items.php:541
-msgid "A website is not a museum: pages with no visits or purpose dilute the rest."
+msgid "If something is missing, ask your developers to serve it in the initial HTML."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:543
-msgid "Cross-check Search Console and analytics: look for URLs with no clicks or sales in 12 months."
+msgid "Validate the structured data of each template"
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:544
-msgid "Decide: improve, merge with another (301), take out of the index or delete."
+msgid "Markup that contradicts what people see harms trust more than having none."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:545
-msgid "Before deleting, check whether it has external links or is seasonal."
+#: includes/admin/class-checklist-items.php:546
+msgid "Run a home page, a category, a product page and an article through Google’s Rich Results Test."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:556
-msgid "Assess whether your hosting is up to the job"
+#: includes/admin/class-checklist-items.php:547
+msgid "Check that price, stock and ratings match what is visible."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:557
-msgid "No optimization makes a site faster than its server."
-msgstr ""
-
-#: includes/admin/class-checklist-items.php:559
-msgid "Ask your provider for: up-to-date PHP, HTTP/2 or HTTP/3, SSD drives and server caching."
-msgstr ""
-
-#: includes/admin/class-checklist-items.php:560
-msgid "Ask what happens during campaign peaks and whether they offer a CDN."
+#: includes/admin/class-checklist-items.php:548
+msgid "Repeat the test when you change theme or install a plugin that adds markup."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:561
-msgid "If you sell in several countries, measure loading time from each one."
+msgid "Review the versions by language or country"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:570
-msgid "Measure speed and set targets"
+#: includes/admin/class-checklist-items.php:562
+msgid "hreflang only works if each version links to the others and to itself, and if the URLs exist."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:571
-msgid "What people perceive is what counts: loading up to 2.5 s, response up to 200 ms and layout shifts up to 0.1."
+#: includes/admin/class-checklist-items.php:564
+msgid "Open three pages in each language and check that they match correctly."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:573
-msgid "Measure the home page, a category and a product page on mobile from Measurements."
+#: includes/admin/class-checklist-items.php:565
+msgid "Translate the title, description, FAQs and URL too."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:574
-msgid "Fix what is in red and measure again. Don’t chase a score of 100."
+#: includes/admin/class-checklist-items.php:566
+msgid "If you only sell in one language, mark it as “Not applicable”."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:587
-msgid "Slim down images before uploading them"
+#: includes/admin/class-checklist-items.php:575
+msgid "Set up a review before and after each technical change"
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:576
+msgid "Errors fixed without documenting them come back with the next update."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:578
+msgid "Test on a copy of the site first."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:579
+msgid "Before and after, check: unique titles, canonical, robots, hreflang and structured data."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:580
+msgid "Write down the date and reason for the change where the whole team can see it."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:588
-msgid "They are usually the heaviest part of a store."
+msgid "Remove pages that add nothing"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:590
-msgid "Reduce them to the size at which they will be displayed and compress them."
+#: includes/admin/class-checklist-items.php:589
+msgid "A website is not a museum: pages with no visits or purpose dilute the rest."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:591
-msgid "Use WebP or AVIF; you can turn on WebP in Settings → Content and URLs."
+msgid "Cross-check Search Console and analytics: look for URLs with no clicks or sales in 12 months."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:592
-msgid "Replace those on the home page and the most visited pages first."
+msgid "Decide: improve, merge with another (301), take out of the index or delete."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:593
+msgid "Before deleting, check whether it has external links or is seasonal."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:604
+msgid "Assess whether your hosting is up to the job"
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:605
-msgid "Take stock of third-party scripts"
+msgid "No optimization makes a site faster than its server."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:606
-msgid "Every pixel, chat, map or external font adds waiting time and depends on another server."
+#: includes/admin/class-checklist-items.php:607
+msgid "Ask your provider for: up-to-date PHP, HTTP/2 or HTTP/3, SSD drives and server caching."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:608
-msgid "List them all and note who uses them and why. Remove those nobody defends."
+msgid "Ask what happens during campaign peaks and whether they offer a CDN."
 msgstr ""
 
 #: includes/admin/class-checklist-items.php:609
+msgid "If you sell in several countries, measure loading time from each one."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:618
+msgid "Measure speed and set targets"
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:619
+msgid "What people perceive is what counts: loading up to 2.5 s, response up to 200 ms and layout shifts up to 0.1."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:621
+msgid "Measure the home page, a category and a product page on mobile from Measurements."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:622
+msgid "Fix what is in red and measure again. Don’t chase a score of 100."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:635
+msgid "Slim down images before uploading them"
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:636
+msgid "They are usually the heaviest part of a store."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:638
+msgid "Reduce them to the size at which they will be displayed and compress them."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:639
+msgid "Use WebP or AVIF; you can turn on WebP in Settings → Content and URLs."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:640
+msgid "Replace those on the home page and the most visited pages first."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:653
+msgid "Take stock of third-party scripts"
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:654
+msgid "Every pixel, chat, map or external font adds waiting time and depends on another server."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:656
+msgid "List them all and note who uses them and why. Remove those nobody defends."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:657
 msgid "Load the rest only where needed: the map on the contact page, the pixel at checkout."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:610
+#: includes/admin/class-checklist-items.php:658
 msgid "Host the fonts on your own server."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:623
+#: includes/admin/class-checklist-items.php:671
 msgid "Review the theme and the plugins"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:624
+#: includes/admin/class-checklist-items.php:672
 msgid "How many there are matters less than what each one does."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:626
+#: includes/admin/class-checklist-items.php:674
 msgid "Delete inactive ones and those with overlapping features."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:627
+#: includes/admin/class-checklist-items.php:675
 msgid "Use Query Monitor on a copy to find the ones that run the most queries."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:628
+#: includes/admin/class-checklist-items.php:676
 msgid "If the theme comes with dozens of features you don’t use, consider a lighter one."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:642
+#: includes/admin/class-checklist-items.php:690
 msgid "Test a purchase on an ordinary phone"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:643
+#: includes/admin/class-checklist-items.php:691
 msgid "Your fiber connection and computer are not your customer’s."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:645
+#: includes/admin/class-checklist-items.php:693
 msgid "On mobile data and a modest phone, find a product, filter, choose a variation and get to checkout."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:646
+#: includes/admin/class-checklist-items.php:694
 msgid "Note the waits, buttons that move and filters that don’t respond."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:660
+#: includes/admin/class-checklist-items.php:708
 msgid "Write the home page title and description"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:661
+#: includes/admin/class-checklist-items.php:709
 msgid "It is the most visible URL and the first impression in search results."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:662
+#: includes/admin/class-checklist-items.php:710
 msgid "Title: main keyword and brand, up to 60 characters."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:662
+#: includes/admin/class-checklist-items.php:710
 msgid "Description: what you sell, to whom and why you, up to 160 characters."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:674
+#: includes/admin/class-checklist-items.php:722
 msgid "Explain on the home page what you sell"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:675
+#: includes/admin/class-checklist-items.php:723
 msgid "Without a clear sentence, neither users nor Google know what the store is about."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:677
+#: includes/admin/class-checklist-items.php:725
 msgid "A single H1 with the main keyword."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:678
+#: includes/admin/class-checklist-items.php:726
 msgid "A short introduction with what you offer and what makes you different."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:679
+#: includes/admin/class-checklist-items.php:727
 msgid "Benefits in plain sight: shipping, warranty, support."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:688
+#: includes/admin/class-checklist-items.php:736
 msgid "Link from the home page to what you want to sell"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:689
+#: includes/admin/class-checklist-items.php:737
 msgid "The home page has the most authority: it shares it with the pages it points to."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:691
+#: includes/admin/class-checklist-items.php:739
 msgid "Links to the main categories, new arrivals and offers."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:692
+#: includes/admin/class-checklist-items.php:740
 msgid "One best-sellers module and another with the latest articles."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:693
+#: includes/admin/class-checklist-items.php:741
 msgid "If the link is an image, its alt text must say where it leads."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:698
+#: includes/admin/class-checklist-items.php:746
 msgid "Keep the main banner light and up to date"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:698
+#: includes/admin/class-checklist-items.php:746
 msgid "An expired promotion looks neglected and a heavy carousel slows down loading."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:698
+#: includes/admin/class-checklist-items.php:746
 msgid "One idea and one button."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:698
+#: includes/admin/class-checklist-items.php:746
 msgid "Check the campaign date and the image size."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:703
+#: includes/admin/class-checklist-items.php:751
 msgid "Keep the search box visible and its results useful"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:704
+#: includes/admin/class-checklist-items.php:752
 msgid "People who search within the store usually want to buy."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:706
+#: includes/admin/class-checklist-items.php:754
 msgid "Visible without opening menus, on mobile too."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:707
+#: includes/admin/class-checklist-items.php:755
 msgid "Try ten real searches, with typos and synonyms."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:708
+#: includes/admin/class-checklist-items.php:756
 msgid "Review searches with no results and add synonyms, products or content. If your search box has no autocomplete, consider one that does."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:721
+#: includes/admin/class-checklist-items.php:769
 msgid "Review what each product shows in listings"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:722
+#: includes/admin/class-checklist-items.php:770
 msgid "Users decide in seconds whether to open a product page."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:724
+#: includes/admin/class-checklist-items.php:772
 msgid "Readable name, quality image, price, availability, rating and a clear button."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:725
+#: includes/admin/class-checklist-items.php:773
 msgid "It should look the same on every card, on mobile too."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:726
+#: includes/admin/class-checklist-items.php:774
 msgid "Consider showing 24 products per page instead of 12 to reduce depth."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:738
+#: includes/admin/class-checklist-items.php:786
 msgid "Check pagination or “load more”"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:739
+#: includes/admin/class-checklist-items.php:787
 msgid "If products only appear on scroll, the search engine will see the first ones and nothing else."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:741
+#: includes/admin/class-checklist-items.php:789
 msgid "Turn off JavaScript and see if you can reach the second page."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:742
+#: includes/admin/class-checklist-items.php:790
 msgid "If you use infinite scroll, there must also be links to the pages."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:743
+#: includes/admin/class-checklist-items.php:791
 msgid "For very large categories, create subcategories."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:756
+#: includes/admin/class-checklist-items.php:804
 msgid "Give key categories useful content"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:757
+#: includes/admin/class-checklist-items.php:805
 msgid "A category that only shows products looks too much like the others."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:759
+#: includes/admin/class-checklist-items.php:807
 msgid "Two or three sentences at the top that help people choose."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:760
+#: includes/admin/class-checklist-items.php:808
 msgid "Below: buying criteria, comparison table, FAQs and links to subcategories."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:761
+#: includes/admin/class-checklist-items.php:809
 msgid "If a text doesn’t help people decide, delete it. Filler does harm."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:774
+#: includes/admin/class-checklist-items.php:822
 msgid "Define which categories complement each other"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:775
+#: includes/admin/class-checklist-items.php:823
 msgid "An expert knows what goes with what. That judgment can’t be worked out automatically."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:777
+#: includes/admin/class-checklist-items.php:825
 msgid "For each category note: what is used alongside it, its alternatives and its more specific versions."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:778
+#: includes/admin/class-checklist-items.php:826
 msgid "Save it in “Related categories” with its weight: 0.9 direct, 0.7 complement, 0.5 affinity, 0.3 weak."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:793
+#: includes/admin/class-checklist-items.php:841
 msgid "Replace the supplier’s texts"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:794
+#: includes/admin/class-checklist-items.php:842
 msgid "If ten stores publish the same text, there is no reason to show yours."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:796
+#: includes/admin/class-checklist-items.php:844
 msgid "Start with the products that leave the best margin."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:797
+#: includes/admin/class-checklist-items.php:845
 msgid "Short description with the benefits; long one with features, uses, care and warranty."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:798
+#: includes/admin/class-checklist-items.php:846
 msgid "Add what only you know: common doubts, true sizing, what it goes well with."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:799
+#: includes/admin/class-checklist-items.php:847
 msgid "To find out whether it is copied, search for a sentence in quotes on Google."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:812
+#: includes/admin/class-checklist-items.php:860
 msgid "Write “What it is” and “Who it is for” for priority products"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:813
+#: includes/admin/class-checklist-items.php:861
 msgid "A complete, specific sentence is what an assistant can quote."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:815
+#: includes/admin/class-checklist-items.php:863
 msgid "What it is: name, category and use. “X is a road running shoe with an 8 mm drop”."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:816
+#: includes/admin/class-checklist-items.php:864
 msgid "Who it is for: user, need and benefit."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:817
+#: includes/admin/class-checklist-items.php:865
 msgid "Avoid “this model” or “high quality”: they mean nothing outside the page."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:830
+#: includes/admin/class-checklist-items.php:878
 msgid "Adapt the product page to people researching, comparing or buying"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:831
+#: includes/admin/class-checklist-items.php:879
 msgid "Not everyone arrives with the same need."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:833
+#: includes/admin/class-checklist-items.php:881
 msgid "For those researching: benefits explained and questions answered."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:834
+#: includes/admin/class-checklist-items.php:882
 msgid "For those comparing: a table and specific differences."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:835
+#: includes/admin/class-checklist-items.php:883
 msgid "For those buying: price, stock, shipping and button visible. Only warn about low stock if it is true."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:844
+#: includes/admin/class-checklist-items.php:892
 msgid "Turn adjectives into data"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:845
+#: includes/admin/class-checklist-items.php:893
 msgid "A comparison site or shopping agent can’t filter by “light”, but it can by 280 g."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:847
+#: includes/admin/class-checklist-items.php:895
 msgid "Weight, dimensions, material, color and size as attributes with units and standardized names."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:848
+#: includes/admin/class-checklist-items.php:896
 msgid "Always use the same value: not “red”, “Red” and “reddish”."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:849
+#: includes/admin/class-checklist-items.php:897
 msgid "Complete variations, brand and comparable specifications."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:862
+#: includes/admin/class-checklist-items.php:910
 msgid "Get the GTIN or MPN codes"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:863
+#: includes/admin/class-checklist-items.php:911
 msgid "They make it possible to recognize that your product is the same one found in other sources."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:865
+#: includes/admin/class-checklist-items.php:913
 msgid "Ask each supplier for the barcode (GTIN/EAN) or the manufacturer’s reference."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:866
+#: includes/admin/class-checklist-items.php:914
 msgid "Don’t make them up. If the product is handmade or your own and has none, leave it empty."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:879
+#: includes/admin/class-checklist-items.php:927
 msgid "Complete the photos and videos"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:880
+#: includes/admin/class-checklist-items.php:928
 msgid "Several views and a real use reduce doubts and returns."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:882
+#: includes/admin/class-checklist-items.php:930
 msgid "Product alone, detail, scale and in use."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:883
+#: includes/admin/class-checklist-items.php:931
 msgid "Handwritten alt text on the main photo: what is shown, with the product name."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:884
+#: includes/admin/class-checklist-items.php:932
 msgid "A short video for products that need a demonstration. Enter its date on the product."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:897
+#: includes/admin/class-checklist-items.php:945
 msgid "Prepare comparisons that help people choose"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:898
+#: includes/admin/class-checklist-items.php:946
 msgid "Listing features is not enough: say who each option is for."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:900
+#: includes/admin/class-checklist-items.php:948
 msgid "Choose products your customers hesitate between."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:901
+#: includes/admin/class-checklist-items.php:949
 msgid "Write “Best for…” on each one: getting started, professional use, saving money."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:902
+#: includes/admin/class-checklist-items.php:950
 msgid "Be honest about the drawbacks."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:915
+#: includes/admin/class-checklist-items.php:963
 msgid "Choose add-ons and higher-end versions"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:916
+#: includes/admin/class-checklist-items.php:964
 msgid "Links between product pages sell and share authority."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:917
+#: includes/admin/class-checklist-items.php:965
 msgid "In Product data → Linked Products, add cross-sells and upsells."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:917
+#: includes/admin/class-checklist-items.php:965
 msgid "They should be truly compatible and in stock."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:929
+#: includes/admin/class-checklist-items.php:977
 msgid "Decide what happens to each out-of-stock product"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:930
+#: includes/admin/class-checklist-items.php:978
 msgid "Deleting a product page with visits or links throws away what it had earned."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:932
+#: includes/admin/class-checklist-items.php:980
 msgid "Coming back? Keep the page, give the date and offer a back-in-stock alert."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:933
+#: includes/admin/class-checklist-items.php:981
 msgid "Not coming back, but it gets visits? Mark it as discontinued with alternatives; it will redirect later."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:934
+#: includes/admin/class-checklist-items.php:982
 msgid "Does it have external links? Set a very similar 301 destination."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:935
+#: includes/admin/class-checklist-items.php:983
 msgid "No visits, links or replacement? Removed (410)."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:936
+#: includes/admin/class-checklist-items.php:984
 msgid "For seasonal products, compare with the same months of other years before deciding."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:947
+#: includes/admin/class-checklist-items.php:995
 msgid "Pause ads for what can’t be bought"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:947
+#: includes/admin/class-checklist-items.php:995
 msgid "Paying for clicks to an out-of-stock product costs money and frustrates people."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:947
+#: includes/admin/class-checklist-items.php:995
 msgid "Agree on an alert with whoever runs the campaigns when a product sells out."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:947
+#: includes/admin/class-checklist-items.php:995
 msgid "If there is stock in a physical store, say so on the product page."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:952
+#: includes/admin/class-checklist-items.php:1000
 msgid "Compare price and stock across all channels"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:953
+#: includes/admin/class-checklist-items.php:1001
 msgid "Contradictions between channels are worse than missing data."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:955
+#: includes/admin/class-checklist-items.php:1003
 msgid "Choose ten products and compare website, cart, Merchant Center and marketplaces."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:956
+#: includes/admin/class-checklist-items.php:1004
 msgid "If they don’t match, find out which system is in charge and how often it syncs."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:971
+#: includes/admin/class-checklist-items.php:1019
 msgid "Put the headings in order"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:972
+#: includes/admin/class-checklist-items.php:1020
 msgid "Headings are the page’s table of contents, not a way to make letters bigger."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:974
+#: includes/admin/class-checklist-items.php:1022
 msgid "A single H1, which the theme usually adds already."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:975
+#: includes/admin/class-checklist-items.php:1023
 msgid "H2 for each block and H3 inside them, with no jumps or empty headings."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:976
+#: includes/admin/class-checklist-items.php:1024
 msgid "Word them as the question they answer."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:989
+#: includes/admin/class-checklist-items.php:1037
 msgid "Rewrite key content in quotable blocks"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:990
+#: includes/admin/class-checklist-items.php:1038
 msgid "Assistants read separate fragments. Each block must make sense on its own."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:992
+#: includes/admin/class-checklist-items.php:1040
 msgid "Start each section with the answer; the nuances come afterwards."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:993
+#: includes/admin/class-checklist-items.php:1041
 msgid "One idea per paragraph. Use lists, steps and tables when they bring order."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:994
+#: includes/admin/class-checklist-items.php:1042
 msgid "Name things: avoid “this” or “the above”."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:995
+#: includes/admin/class-checklist-items.php:1043
 msgid "Test: copy a paragraph into a blank document. Does it make sense?"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1007
+#: includes/admin/class-checklist-items.php:1055
 msgid "Publish real FAQs"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1008
+#: includes/admin/class-checklist-items.php:1056
 msgid "They settle the doubt before the customer leaves to look for the answer."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1010
+#: includes/admin/class-checklist-items.php:1058
 msgid "Take them from emails, calls, reviews and site searches."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1011
+#: includes/admin/class-checklist-items.php:1059
 msgid "Answer in the first sentence, without jargon."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1012
+#: includes/admin/class-checklist-items.php:1060
 msgid "Different for each category or product; group shipping, payment and return questions by topic."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1021
+#: includes/admin/class-checklist-items.php:1069
 msgid "Plan a content calendar"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1022
+#: includes/admin/class-checklist-items.php:1070
 msgid "The blog attracts people who don’t yet know which product they need."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1024
+#: includes/admin/class-checklist-items.php:1072
 msgid "Alternate buying guides, comparisons, usage tips and lists."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1025
+#: includes/admin/class-checklist-items.php:1073
 msgid "Each article answers one question and links to its category or product."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1026
+#: includes/admin/class-checklist-items.php:1074
 msgid "Add your own photos, a video or an infographic."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1039
+#: includes/admin/class-checklist-items.php:1087
 msgid "Link the articles to the store"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1040
+#: includes/admin/class-checklist-items.php:1088
 msgid "An article with visits and no product links is a missed opportunity."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1041
+#: includes/admin/class-checklist-items.php:1089
 msgid "Add natural links within the text to categories and product pages."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1041
+#: includes/admin/class-checklist-items.php:1089
 msgid "Fill in “Recommended products” on each post."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1053
+#: includes/admin/class-checklist-items.php:1101
 msgid "Update old content"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1054
+#: includes/admin/class-checklist-items.php:1102
 msgid "Recovering a page that already worked costs less than creating a new one."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1056
+#: includes/admin/class-checklist-items.php:1104
 msgid "In Search Console → Performance, compare the last 3 months with the same months of the previous year."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1057
+#: includes/admin/class-checklist-items.php:1105
 msgid "Prioritize those that have lost the most clicks: update data, images and links."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1058
+#: includes/admin/class-checklist-items.php:1106
 msgid "If it is in the top five and gets few clicks, improve the title and description."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1059
+#: includes/admin/class-checklist-items.php:1107
 msgid "Change the date only if you have improved the content."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1072
+#: includes/admin/class-checklist-items.php:1120
 msgid "Add your own data, tests and use cases"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1073
+#: includes/admin/class-checklist-items.php:1121
 msgid "What anyone can write, anyone can replace."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1075
+#: includes/admin/class-checklist-items.php:1123
 msgid "Ask sales and customer service what comes up every week."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1076
+#: includes/admin/class-checklist-items.php:1124
 msgid "Provide your own figures, test photos, results and limitations."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1077
+#: includes/admin/class-checklist-items.php:1125
 msgid "Cite external sources and add a date."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1085
+#: includes/admin/class-checklist-items.php:1133
 msgid "Create a resource others want to link to"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1086
+#: includes/admin/class-checklist-items.php:1134
 msgid "Your own guides, calculators and studies attract mentions for years."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1088
+#: includes/admin/class-checklist-items.php:1136
 msgid "Choose one: step-by-step guide, glossary, checklist, calculator, infographic or study with your data."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1089
+#: includes/admin/class-checklist-items.php:1137
 msgid "It should solve a real customer problem, such as getting the size right."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1090
+#: includes/admin/class-checklist-items.php:1138
 msgid "Publish it on your domain, not on someone else’s platform, and update it every year."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1098
+#: includes/admin/class-checklist-items.php:1146
 msgid "Prepare campaigns in advance"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1099
+#: includes/admin/class-checklist-items.php:1147
 msgid "Black Friday and Christmas come every year: the page should build strength from one to the next."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1101
+#: includes/admin/class-checklist-items.php:1149
 msgid "A single URL with no year: /black-friday/. Don’t delete or deindex it afterwards."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1102
+#: includes/admin/class-checklist-items.php:1150
 msgid "Schedule titles and descriptions by date in the content."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1103
+#: includes/admin/class-checklist-items.php:1151
 msgid "Outside the campaign, leave recommendations and announce the next edition."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1104
+#: includes/admin/class-checklist-items.php:1152
 msgid "Change banners and strengthen internal links a few weeks before."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1119
+#: includes/admin/class-checklist-items.php:1167
 msgid "Set up human review of AI-made content"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1120
+#: includes/admin/class-checklist-items.php:1168
 msgid "AI confidently writes things that are not true."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1122
+#: includes/admin/class-checklist-items.php:1170
 msgid "Appoint one person responsible for approving each text."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1123
+#: includes/admin/class-checklist-items.php:1171
 msgid "Check tone, technical data, prices, measurements, compatibility and warranties."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1124
+#: includes/admin/class-checklist-items.php:1172
 msgid "Remove generic phrases and structures repeated across product pages."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1132
+#: includes/admin/class-checklist-items.php:1180
 msgid "Agree on what is not done with AI"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1133
+#: includes/admin/class-checklist-items.php:1181
 msgid "In some texts, a mistake has legal or safety consequences."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1135
+#: includes/admin/class-checklist-items.php:1183
 msgid "Never: made-up reviews."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1136
+#: includes/admin/class-checklist-items.php:1184
 msgid "Only with a specialist: legal policies, health, finance and product safety."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1137
+#: includes/admin/class-checklist-items.php:1185
 msgid "In your own voice: “About us” and the brand’s values."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1145
+#: includes/admin/class-checklist-items.php:1193
 msgid "Give the AI reliable data before asking for texts"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1146
+#: includes/admin/class-checklist-items.php:1194
 msgid "Without a data sheet in front of it, it fills in the gaps."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1148
+#: includes/admin/class-checklist-items.php:1196
 msgid "Prepare a sheet with real attributes and the customer’s own words."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1149
+#: includes/admin/class-checklist-items.php:1197
 msgid "In the prompt, state role, goal, data, limits and format. Add: “if a fact is missing, say so; don’t assume it”."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1150
+#: includes/admin/class-checklist-items.php:1198
 msgid "Ask for a different angle per product: price, professional use, beginners."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1158
+#: includes/admin/class-checklist-items.php:1206
 msgid "Prepare the catalog for shopping agents, without rushing"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1159
+#: includes/admin/class-checklist-items.php:1207
 msgid "The protocols are still changing. Well-ordered data works for all of them."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1161
+#: includes/admin/class-checklist-items.php:1209
 msgid "Prioritize complete product pages, reliable price and stock, and accessible policies."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1162
+#: includes/admin/class-checklist-items.php:1210
 msgid "Follow the progress of ACP (OpenAI and Stripe) and UCP (Google) in the countries where you sell."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1163
+#: includes/admin/class-checklist-items.php:1211
 msgid "Avoid closed developments and be wary of anyone selling “SEO for agents” as a solved problem."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1176
+#: includes/admin/class-checklist-items.php:1224
 msgid "Connect the feed to Merchant Center"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1177
+#: includes/admin/class-checklist-items.php:1225
 msgid "It is how Google receives your full catalog."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1178
+#: includes/admin/class-checklist-items.php:1226
 msgid "Turn on the feed in Settings → Catalog and stock."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1178
+#: includes/admin/class-checklist-items.php:1226
 msgid "Add its address in Merchant Center and fix the rejected products."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1193
+#: includes/admin/class-checklist-items.php:1241
 msgid "Complete the company details"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1194
+#: includes/admin/class-checklist-items.php:1242
 msgid "If the website doesn’t say who you are, assistants will work it out from other sources."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1195
+#: includes/admin/class-checklist-items.php:1243
 msgid "Fill in Settings → Entity and trust: description, address, contact, logo and profiles."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1207
+#: includes/admin/class-checklist-items.php:1255
 msgid "Declare returns and shipping"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1208
+#: includes/admin/class-checklist-items.php:1256
 msgid "They are two of the doubts that most often stop a purchase."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1209
+#: includes/admin/class-checklist-items.php:1257
 msgid "Fill in time limit, cost and countries. They must match your returns page and the cart."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1222
+#: includes/admin/class-checklist-items.php:1270
 msgid "Strengthen “About us”"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1223
+#: includes/admin/class-checklist-items.php:1271
 msgid "It is the page where people check who is behind the site."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1225
+#: includes/admin/class-checklist-items.php:1273
 msgid "Activity, history, location, team, specialization and contact, with verifiable facts."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1226
+#: includes/admin/class-checklist-items.php:1274
 msgid "Real photos of the team or the workshop."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1227
+#: includes/admin/class-checklist-items.php:1275
 msgid "Anyone should be able to verify what you claim."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1228
+#: includes/admin/class-checklist-items.php:1276
 msgid "If your page has another name and is not recognized, enter its URL in Settings → Key pages."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1240
+#: includes/admin/class-checklist-items.php:1288
 msgid "Complete the profiles of your authors"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1241
+#: includes/admin/class-checklist-items.php:1289
 msgid "Content signed by someone with proven experience earns more trust."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1242
+#: includes/admin/class-checklist-items.php:1290
 msgid "Biography, position, topics, credentials and profiles in Users → Profile."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1242
+#: includes/admin/class-checklist-items.php:1290
 msgid "Don’t sign as “admin”."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1253
+#: includes/admin/class-checklist-items.php:1301
 msgid "Make legal and contact information easy to find"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1254
+#: includes/admin/class-checklist-items.php:1302
 msgid "Users look in the footer for how to return, how to pay and who to call."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1256
+#: includes/admin/class-checklist-items.php:1304
 msgid "Links to returns, shipping, privacy and contact on every page."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1257
+#: includes/admin/class-checklist-items.php:1305
 msgid "Phone or email visible. You can use [espx_nap]."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1258
+#: includes/admin/class-checklist-items.php:1306
 msgid "Seals and certifications only if they are yours and still valid."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1270
+#: includes/admin/class-checklist-items.php:1318
 msgid "Go through checkout from start to finish"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1271
+#: includes/admin/class-checklist-items.php:1319
 msgid "A long checkout or one with few options ruins everything before it."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1273
+#: includes/admin/class-checklist-items.php:1321
 msgid "Place a real order and count the fields: remove those you don’t need."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1274
+#: includes/admin/class-checklist-items.php:1322
 msgid "Offer several well-known methods and guest checkout."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1275
+#: includes/admin/class-checklist-items.php:1323
 msgid "Show the shipping cost before the last step."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1289
+#: includes/admin/class-checklist-items.php:1337
 msgid "Start asking for reviews"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1290
+#: includes/admin/class-checklist-items.php:1338
 msgid "Number, frequency, detail and being on several platforms all count."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1292
+#: includes/admin/class-checklist-items.php:1340
 msgid "Send an email a few days after delivery, to all customers alike."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1293
+#: includes/admin/class-checklist-items.php:1341
 msgid "Ask for details: what they use it for, which size, what they would improve."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1294
+#: includes/admin/class-checklist-items.php:1342
 msgid "Reply to all of them, including the bad ones. Moderate spam, not criticism."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1295
+#: includes/admin/class-checklist-items.php:1343
 msgid "Spread them between your website and your Google profile."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1305
+#: includes/admin/class-checklist-items.php:1353
 msgid "Show awards, certificates and press coverage"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1305
+#: includes/admin/class-checklist-items.php:1353
 msgid "What others say is more convincing than what you say."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1305
+#: includes/admin/class-checklist-items.php:1353
 msgid "Gather mentions, certifications and named testimonials."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1305
+#: includes/admin/class-checklist-items.php:1353
 msgid "Link to the original source whenever there is one."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1305
+#: includes/admin/class-checklist-items.php:1353
 msgid "If you are an official distributor, ask the manufacturer to list you on their website."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1312
+#: includes/admin/class-checklist-items.php:1360
 msgid "Align name, address and phone everywhere"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1313
+#: includes/admin/class-checklist-items.php:1361
 msgid "Different details in each place cast doubt on whether you are the same company."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1315
+#: includes/admin/class-checklist-items.php:1363
 msgid "Compare website, Google Business Profile, LinkedIn, social media, directories and review platforms."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1316
+#: includes/admin/class-checklist-items.php:1364
 msgid "Use the same name, the same address and the same description of what you do."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1329
+#: includes/admin/class-checklist-items.php:1377
 msgid "Optimize your social profiles"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1330
+#: includes/admin/class-checklist-items.php:1378
 msgid "They are your first layer of links and brand."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1331
+#: includes/admin/class-checklist-items.php:1379
 msgid "Consistent description, logo and message."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1331
+#: includes/admin/class-checklist-items.php:1379
 msgid "Link to your four or five key sections too, not just the home page."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1339
+#: includes/admin/class-checklist-items.php:1387
 msgid "Choose the channels where your customer decides"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1339
+#: includes/admin/class-checklist-items.php:1387
 msgid "People also search on YouTube, TikTok, Reddit or Amazon."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1339
+#: includes/admin/class-checklist-items.php:1387
 msgid "Ask your customers where they discovered you and where they looked for information."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1339
+#: includes/admin/class-checklist-items.php:1387
 msgid "Choose two channels and post there consistently; more than that spreads you thin."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1339
+#: includes/admin/class-checklist-items.php:1387
 msgid "Adapt the format: demonstrations, comparisons and answers to questions."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1344
+#: includes/admin/class-checklist-items.php:1392
 msgid "Earn quality mentions and links"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1345
+#: includes/admin/class-checklist-items.php:1393
 msgid "One reference from your sector is worth more than a hundred unrelated links."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1347
+#: includes/admin/class-checklist-items.php:1395
 msgid "List media, blogs, associations and related suppliers."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1348
+#: includes/admin/class-checklist-items.php:1396
 msgid "Offer something useful: an original article, your own data, an expert interview, a webinar or a sponsorship."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1349
+#: includes/admin/class-checklist-items.php:1397
 msgid "Stay away from press releases repeated on dozens of sites and from buying links."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1360
+#: includes/admin/class-checklist-items.php:1408
 msgid "Set up alerts and annotations"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1361
+#: includes/admin/class-checklist-items.php:1409
 msgid "Without alerts, you find out about a drop a month later."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1363
+#: includes/admin/class-checklist-items.php:1411
 msgid "Turn on Search Console emails and a regular crawl with an external tool."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1364
+#: includes/admin/class-checklist-items.php:1412
 msgid "Note the date of each major change in Analytics."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1372
+#: includes/admin/class-checklist-items.php:1420
 msgid "Set the indicators you will track"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1373
+#: includes/admin/class-checklist-items.php:1421
 msgid "Rankings and clicks no longer tell the whole story."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1375
+#: includes/admin/class-checklist-items.php:1423
 msgid "Choose a few: searches for your brand, mentions, visibility against competitors, visits from assistants and assisted sales."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1376
+#: includes/admin/class-checklist-items.php:1424
 msgid "Separate brand from non-brand and analyze by category and margin."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1377
+#: includes/admin/class-checklist-items.php:1425
 msgid "Review them together once a month."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1386
+#: includes/admin/class-checklist-items.php:1434
 msgid "Ask AI assistants about your brand"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1387
+#: includes/admin/class-checklist-items.php:1435
 msgid "If they give outdated facts or quote others, you know what to fix."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1389
+#: includes/admin/class-checklist-items.php:1437
 msgid "Prepare ten fixed questions: what your brand is, what they recommend in your category, you versus a competitor."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1390
+#: includes/admin/class-checklist-items.php:1438
 msgid "Ask them in ChatGPT, Gemini and Perplexity in a new session."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1391
+#: includes/admin/class-checklist-items.php:1439
 msgid "Note whether they mention you, link to your website and which sources they use. Repeat them every month without changing them."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1400
+#: includes/admin/class-checklist-items.php:1452
+msgid "Read the AI reports in Search Console and Bing"
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:1453
+msgid "They are first-hand data on which pages AI answers show, without asking the assistants one by one."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:1455
+msgid "In Search Console, open Insights and look at the query groups that made you appear in AI Overviews and AI Mode."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:1456
+msgid "In Bing Webmaster Tools, open AI Performance: it shows the cited pages and the queries that led to them."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:1457
+msgid "If a query cites a page that isn’t the best one, improve the right page and link to it."
+msgstr ""
+
+#: includes/admin/class-checklist-items.php:1462
 msgid "Review priorities every quarter"
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1400
+#: includes/admin/class-checklist-items.php:1462
 msgid "The work doesn’t end on day 90: measure, adjust and prioritize again."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1400
+#: includes/admin/class-checklist-items.php:1462
 msgid "Compare the results with what you expected from each action."
 msgstr ""
 
-#: includes/admin/class-checklist-items.php:1400
+#: includes/admin/class-checklist-items.php:1462
 msgid "Choose the three tasks with the most impact and least effort for the next quarter."
 msgstr ""
 
@@ -3532,7 +3719,7 @@ msgid "Phase completed."
 msgstr ""
 
 #: includes/admin/class-checklist.php:184
-#: includes/admin/class-menu.php:37
+#: includes/admin/class-menu.php:38
 msgid "Checklist"
 msgstr ""
 
@@ -3651,6 +3838,7 @@ msgid "Steps"
 msgstr ""
 
 #: includes/admin/class-checklist.php:322
+#: includes/admin/class-reader.php:206
 #: includes/admin/class-tools.php:162
 msgid "Date"
 msgstr ""
@@ -3668,163 +3856,167 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: includes/admin/class-menu.php:26
-#: includes/admin/class-menu.php:38
-#: includes/admin/class-menu.php:175
+#: includes/admin/class-menu.php:27
+#: includes/admin/class-menu.php:39
+#: includes/admin/class-menu.php:176
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-menu.php:36
-#: includes/admin/class-menu.php:251
+#: includes/admin/class-menu.php:37
+#: includes/admin/class-menu.php:255
 msgid "Dashboard"
 msgstr ""
 
-#: includes/admin/class-menu.php:41
+#: includes/admin/class-menu.php:42
 #: includes/admin/class-tools.php:50
 msgid "Redirects"
 msgstr ""
 
-#: includes/admin/class-menu.php:42
+#: includes/admin/class-menu.php:43
 #: includes/admin/class-tools.php:155
 msgid "Measurements"
 msgstr ""
 
-#: includes/admin/class-menu.php:43
-#: includes/admin/class-tools.php:288
+#: includes/admin/class-menu.php:44
+#: includes/admin/class-tools.php:297
 msgid "Tools"
 msgstr ""
 
-#: includes/admin/class-menu.php:76
+#: includes/admin/class-menu.php:77
 msgid "invalid response"
 msgstr ""
 
-#: includes/admin/class-menu.php:77
+#: includes/admin/class-menu.php:78
 msgid "Template"
 msgstr ""
 
 #. translators: {done} and {total} are replaced by numbers; keep them as they are
-#: includes/admin/class-menu.php:78
+#: includes/admin/class-menu.php:79
 msgid "{done} of {total}"
 msgstr ""
 
 #. translators: {done} and {total} are replaced by numbers; keep them as they are
-#: includes/admin/class-menu.php:79
+#: includes/admin/class-menu.php:80
 msgid "Preparing…"
 msgstr ""
 
 #. translators: keep {error} as it is
-#: includes/admin/class-menu.php:80
+#: includes/admin/class-menu.php:81
 msgid "The analysis has stopped ({error}). Try again."
 msgstr ""
 
 #. translators: keep {error} as it is
-#: includes/admin/class-menu.php:81
+#: includes/admin/class-menu.php:82
 msgid "Downloading the page…"
 msgstr ""
 
 #. translators: keep {error} as it is
-#: includes/admin/class-menu.php:82
+#: includes/admin/class-menu.php:83
 msgid "It could not be inspected ({error})."
 msgstr ""
 
 #. translators: keep {error} as it is
-#: includes/admin/class-menu.php:83
+#: includes/admin/class-menu.php:84
 msgid "Saving…"
 msgstr ""
 
-#: includes/admin/class-menu.php:84
+#: includes/admin/class-menu.php:85
 msgid "Saved"
 msgstr ""
 
-#: includes/admin/class-menu.php:85
+#: includes/admin/class-menu.php:86
 msgid "Not saved. Reload the page and try again."
 msgstr ""
 
 #. translators: {done} and {total} are replaced by numbers; keep them as they are
-#: includes/admin/class-menu.php:86
+#: includes/admin/class-menu.php:87
 msgid "Page {done} of {total}…"
 msgstr ""
 
 #. translators: {done} and {total} are replaced by numbers; keep them as they are
-#: includes/admin/class-menu.php:87
+#: includes/admin/class-menu.php:88
 msgid "The check has stopped ({error}). Try again."
 msgstr ""
 
-#: includes/admin/class-menu.php:101
+#: includes/admin/class-menu.php:102
 msgid "Espx SEO sections"
 msgstr ""
 
-#: includes/admin/class-menu.php:140
-#: includes/admin/class-tools.php:360
+#: includes/admin/class-menu.php:141
+#: includes/admin/class-tools.php:369
 msgid "You are not allowed to do this."
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/admin/class-menu.php:177
+#: includes/admin/class-menu.php:178
 #, php-format
 msgid "Compatibility mode with %s."
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/admin/class-menu.php:177
+#: includes/admin/class-menu.php:178
 msgid "While it is active, Espx SEO does not output titles, canonicals, a sitemap or site markup, to avoid duplicating them. Everything else works."
 msgstr ""
 
-#: includes/admin/class-menu.php:177
+#: includes/admin/class-menu.php:178
 msgid "Import its data in Tools and then deactivate it"
 msgstr ""
 
-#: includes/admin/class-menu.php:179
+#: includes/admin/class-menu.php:180
 msgid "Settings groups"
 msgstr ""
 
-#: includes/admin/class-menu.php:190
+#: includes/admin/class-menu.php:191
 msgid "Current result"
 msgstr ""
 
-#: includes/admin/class-menu.php:190
+#: includes/admin/class-menu.php:191
 msgid "View robots.txt"
 msgstr ""
 
-#: includes/admin/class-menu.php:190
+#: includes/admin/class-menu.php:191
 msgid "View sitemap"
 msgstr ""
 
 #: includes/admin/class-menu.php:193
+msgid "View key file"
+msgstr ""
+
+#: includes/admin/class-menu.php:197
 msgid "Feed address:"
 msgstr ""
 
-#: includes/admin/class-menu.php:195
+#: includes/admin/class-menu.php:199
 msgid "Save changes"
 msgstr ""
 
 #. translators: %s: list of field names
-#: includes/admin/class-menu.php:219
+#: includes/admin/class-menu.php:223
 #, php-format
 msgid "Changes saved, except %s: the address must be on this website."
 msgstr ""
 
-#: includes/admin/class-menu.php:221
+#: includes/admin/class-menu.php:225
 msgid "Changes saved. If you use page caching, clear it to see them on the website."
 msgstr ""
 
-#: includes/admin/class-menu.php:256
+#: includes/admin/class-menu.php:260
 msgid "out of 100 in site checks"
 msgstr ""
 
-#: includes/admin/class-menu.php:258
+#: includes/admin/class-menu.php:262
 msgid "What to fix first"
 msgstr ""
 
-#: includes/admin/class-menu.php:262
+#: includes/admin/class-menu.php:266
 msgid "See all checks and analyze the content"
 msgstr ""
 
-#: includes/admin/class-menu.php:264
+#: includes/admin/class-menu.php:268
 msgid "The site’s foundations are in order"
 msgstr ""
 
-#: includes/admin/class-menu.php:264
+#: includes/admin/class-menu.php:268
 msgid "Now analyze the content"
 msgstr ""
 
@@ -3832,22 +4024,106 @@ msgstr ""
 msgid "Search result preview"
 msgstr ""
 
-#: includes/admin/class-metabox.php:93
+#: includes/admin/class-metabox.php:96
 msgid "has data"
 msgstr ""
 
 #. translators: %s: date
-#: includes/admin/class-metabox.php:99
+#: includes/admin/class-metabox.php:102
 #, php-format
 msgid "Scheduled redirect: %s."
 msgstr ""
 
-#: includes/admin/class-metabox.php:183
+#: includes/admin/class-metabox.php:186
 msgid "Authorship (Espx SEO)"
 msgstr ""
 
-#: includes/admin/class-metabox.php:183
+#: includes/admin/class-metabox.php:186
 msgid "Used in the author box and in the structured data. The biography is the “Biographical Info” field."
+msgstr ""
+
+#: includes/admin/class-reader.php:38
+msgid "See what an assistant reads"
+msgstr ""
+
+#: includes/admin/class-reader.php:83
+msgid "This is an approximation: each assistant extracts the text in its own way, and good results here don’t guarantee being cited."
+msgstr ""
+
+#: includes/admin/class-reader.php:196
+msgid "Main text"
+msgstr ""
+
+#. translators: %d: number of words
+#: includes/admin/class-reader.php:196
+#, php-format
+msgid "%d words without running JavaScript, menus and footer aside."
+msgstr ""
+
+#: includes/admin/class-reader.php:198
+#: includes/admin/class-reader.php:200
+msgid "Opening"
+msgstr ""
+
+#: includes/admin/class-reader.php:198
+msgid "There is no introductory paragraph. Start with one or two sentences that answer what the page is about."
+msgstr ""
+
+#. translators: %d: number of words
+#: includes/admin/class-reader.php:200
+#, php-format
+msgid "The first paragraph has %d words. Check that it gives the answer and makes sense on its own."
+msgstr ""
+
+#: includes/admin/class-reader.php:203
+msgid "Sections"
+msgstr ""
+
+#. translators: %d: number of headings
+#: includes/admin/class-reader.php:203
+#, php-format
+msgid "Headings that divide the text: %d."
+msgstr ""
+
+#. translators: %d: number of headings
+#: includes/admin/class-reader.php:203
+msgid "The text is long and has no headings to divide it."
+msgstr ""
+
+#. translators: %s: date
+#: includes/admin/class-reader.php:206
+#, php-format
+msgid "Updated on %s."
+msgstr ""
+
+#. translators: %s: date
+#: includes/admin/class-reader.php:206
+msgid "The markup does not say when it was updated."
+msgstr ""
+
+#: includes/admin/class-reader.php:208
+msgid "Author"
+msgstr ""
+
+#: includes/admin/class-reader.php:208
+msgid "The article is not signed."
+msgstr ""
+
+#: includes/admin/class-reader.php:209
+#: includes/class-fields.php:547
+#: includes/modules/class-content.php:570
+msgid "Sources"
+msgstr ""
+
+#. translators: %d: number of links
+#: includes/admin/class-reader.php:209
+#, php-format
+msgid "Links to other websites: %d."
+msgstr ""
+
+#. translators: %d: number of links
+#: includes/admin/class-reader.php:209
+msgid "It cites no other website. If you give figures or facts that aren’t yours, link to the source."
 msgstr ""
 
 #: includes/admin/class-tools.php:50
@@ -3896,7 +4172,7 @@ msgid "One per line: source;destination;code"
 msgstr ""
 
 #: includes/admin/class-tools.php:57
-#: includes/admin/class-tools.php:293
+#: includes/admin/class-tools.php:302
 msgid "Import"
 msgstr ""
 
@@ -3913,13 +4189,6 @@ msgstr ""
 #: includes/admin/class-tools.php:78
 #: includes/admin/class-tools.php:192
 msgid "Visits"
-msgstr ""
-
-#: includes/admin/class-tools.php:62
-#: includes/admin/class-tools.php:78
-#: includes/admin/class-tools.php:192
-#: includes/admin/class-tools.php:204
-msgid "Last seen"
 msgstr ""
 
 #: includes/admin/class-tools.php:65
@@ -4058,12 +4327,16 @@ msgstr ""
 msgid "Orders attributed to AI assistants:"
 msgstr ""
 
+#: includes/admin/class-tools.php:196
+msgid "“Verified” means that the visit comes from an address published by the company. If your website is behind a CDN or proxy, the count may be zero even though the visits are real."
+msgstr ""
+
 #: includes/admin/class-tools.php:198
 msgid "No visits recorded yet."
 msgstr ""
 
 #: includes/admin/class-tools.php:200
-#: includes/class-fields.php:306
+#: includes/class-fields.php:308
 msgid "Site search"
 msgstr ""
 
@@ -4084,8 +4357,8 @@ msgid "Results"
 msgstr ""
 
 #: includes/admin/class-tools.php:206
-#: includes/class-fields.php:278
-#: includes/class-fields.php:497
+#: includes/class-fields.php:280
+#: includes/class-fields.php:499
 msgid "None"
 msgstr ""
 
@@ -4101,202 +4374,210 @@ msgstr ""
 msgid "Only addresses on this site can be measured."
 msgstr ""
 
+#: includes/admin/class-tools.php:248
+msgid "The free quota that Google shares among all users without a key has run out for today. Create your own free key in Google Cloud and enter it in Settings → Performance → PageSpeed Insights API key."
+msgstr ""
+
+#: includes/admin/class-tools.php:249
+msgid "Your Google key has reached its quota. Try again later or check the quota in Google Cloud."
+msgstr ""
+
 #. translators: %s: error message
-#: includes/admin/class-tools.php:245
+#: includes/admin/class-tools.php:254
 #, php-format
 msgid "PageSpeed Insights did not respond: %s"
 msgstr ""
 
 #. translators: %s: error message
-#: includes/admin/class-tools.php:245
+#: includes/admin/class-tools.php:254
 msgid "try again in a few minutes"
 msgstr ""
 
-#: includes/admin/class-tools.php:291
+#: includes/admin/class-tools.php:300
 msgid "Import from another SEO plugin"
 msgstr ""
 
-#: includes/admin/class-tools.php:291
+#: includes/admin/class-tools.php:300
 msgid "Copies titles, descriptions, keywords, canonicals and noindex from Yoast SEO or Rank Math. It doesn’t overwrite what you already have here or delete anything from the other plugin."
 msgstr ""
 
-#: includes/admin/class-tools.php:293
+#: includes/admin/class-tools.php:302
 msgid "Source plugin"
 msgstr ""
 
-#: includes/admin/class-tools.php:296
+#: includes/admin/class-tools.php:305
 msgid "Clean the database"
 msgstr ""
 
 #. translators: 1: transients, 2: revisions, 3: comments, 4: drafts
-#: includes/admin/class-tools.php:296
+#: includes/admin/class-tools.php:305
 #, php-format
 msgid "Expired transients: %1$d. Surplus revisions: %2$d. Comments in spam or trash: %3$d. Auto-drafts: %4$d. Up to 500 of each type are deleted per run."
 msgstr ""
 
-#: includes/admin/class-tools.php:298
+#: includes/admin/class-tools.php:307
 msgid "I have a recent backup"
 msgstr ""
 
-#: includes/admin/class-tools.php:298
+#: includes/admin/class-tools.php:307
 msgid "Clean now"
 msgstr ""
 
-#: includes/admin/class-tools.php:300
+#: includes/admin/class-tools.php:309
 msgid "Copy the settings to another website"
 msgstr ""
 
-#: includes/admin/class-tools.php:302
+#: includes/admin/class-tools.php:311
 msgid "Download settings"
 msgstr ""
 
-#: includes/admin/class-tools.php:305
+#: includes/admin/class-tools.php:314
 msgid "Settings file (.json)"
 msgstr ""
 
-#: includes/admin/class-tools.php:305
+#: includes/admin/class-tools.php:314
 msgid "Load and replace"
 msgstr ""
 
-#: includes/admin/class-tools.php:308
+#: includes/admin/class-tools.php:317
 #: includes/modules/class-breadcrumbs.php:119
 msgid "Breadcrumbs"
 msgstr ""
 
-#: includes/admin/class-tools.php:309
+#: includes/admin/class-tools.php:318
 msgid "FAQs of the current content or category"
 msgstr ""
 
-#: includes/admin/class-tools.php:310
+#: includes/admin/class-tools.php:319
 msgid "“In short” block of the product"
 msgstr ""
 
-#: includes/admin/class-tools.php:311
+#: includes/admin/class-tools.php:320
 msgid "Comparison table of 2 to 4 products"
 msgstr ""
 
-#: includes/admin/class-tools.php:312
+#: includes/admin/class-tools.php:321
 msgid "Selection: popularity, rating, date or sale"
 msgstr ""
 
-#: includes/admin/class-tools.php:313
+#: includes/admin/class-tools.php:322
 msgid "Product cards inside an article"
 msgstr ""
 
-#: includes/admin/class-tools.php:314
-#: includes/class-fields.php:508
+#: includes/admin/class-tools.php:323
+#: includes/class-fields.php:510
 #: includes/modules/class-content.php:374
 msgid "Related categories"
 msgstr ""
 
-#: includes/admin/class-tools.php:315
+#: includes/admin/class-tools.php:324
 msgid "Popular searches of the category"
 msgstr ""
 
-#: includes/admin/class-tools.php:316
+#: includes/admin/class-tools.php:325
 msgid "Category guide"
 msgstr ""
 
-#: includes/admin/class-tools.php:317
+#: includes/admin/class-tools.php:326
 msgid "Alternatives to an out-of-stock product"
 msgstr ""
 
-#: includes/admin/class-tools.php:318
+#: includes/admin/class-tools.php:327
 msgid "Store guarantees"
 msgstr ""
 
-#: includes/admin/class-tools.php:319
+#: includes/admin/class-tools.php:328
 msgid "Author box"
 msgstr ""
 
-#: includes/admin/class-tools.php:320
+#: includes/admin/class-tools.php:329
 msgid "Update date"
 msgstr ""
 
-#: includes/admin/class-tools.php:321
+#: includes/admin/class-tools.php:330
 msgid "Company name, address and phone"
 msgstr ""
 
-#: includes/admin/class-tools.php:322
+#: includes/admin/class-tools.php:331
 msgid "Links to recurring campaigns, for the footer"
 msgstr ""
 
-#: includes/admin/class-tools.php:323
+#: includes/admin/class-tools.php:332
 msgid "HTML sitemap"
 msgstr ""
 
-#: includes/admin/class-tools.php:325
+#: includes/admin/class-tools.php:334
 msgid "For Elementor, block themes or anywhere in the content."
 msgstr ""
 
-#: includes/admin/class-tools.php:338
+#: includes/admin/class-tools.php:347
 msgid "Plugin version"
 msgstr ""
 
 #. translators: %s: version number
-#: includes/admin/class-tools.php:338
+#: includes/admin/class-tools.php:347
 #, php-format
 msgid "Installed version: %s."
 msgstr ""
 
 #. translators: %s: version number
-#: includes/admin/class-tools.php:340
-#: includes/admin/class-tools.php:369
+#: includes/admin/class-tools.php:349
+#: includes/admin/class-tools.php:378
 #, php-format
 msgid "Version %s is available."
 msgstr ""
 
 #. translators: %s: version number
-#: includes/admin/class-tools.php:340
+#: includes/admin/class-tools.php:349
 msgid "See what’s new"
 msgstr ""
 
-#: includes/admin/class-tools.php:344
+#: includes/admin/class-tools.php:353
 msgid "Your user can’t update plugins on this website."
 msgstr ""
 
-#: includes/admin/class-tools.php:349
+#: includes/admin/class-tools.php:358
 msgid "Update now"
 msgstr ""
 
-#: includes/admin/class-tools.php:351
+#: includes/admin/class-tools.php:360
 msgid "Check for updates"
 msgstr ""
 
-#: includes/admin/class-tools.php:365
+#: includes/admin/class-tools.php:374
 msgid "There are no versions published on GitHub yet."
 msgstr ""
 
 #. translators: %s: error message
-#: includes/admin/class-tools.php:366
+#: includes/admin/class-tools.php:375
 #, php-format
 msgid "The version on GitHub could not be checked: %s"
 msgstr ""
 
-#: includes/admin/class-tools.php:371
+#: includes/admin/class-tools.php:380
 msgid "You have the latest version."
 msgstr ""
 
-#: includes/admin/class-tools.php:382
+#: includes/admin/class-tools.php:391
 msgid "Make a backup first."
 msgstr ""
 
 #. translators: %d: number of items
-#: includes/admin/class-tools.php:384
+#: includes/admin/class-tools.php:393
 #, php-format
 msgid "Items deleted: %d."
 msgstr ""
 
-#: includes/admin/class-tools.php:418
+#: includes/admin/class-tools.php:427
 msgid "The file is not an Espx SEO settings copy."
 msgstr ""
 
-#: includes/admin/class-tools.php:432
+#: includes/admin/class-tools.php:441
 msgid "Settings loaded. Check the company details and choose the legal pages and key pages again."
 msgstr ""
 
 #. translators: %d: number of fields
-#: includes/admin/class-tools.php:443
+#: includes/admin/class-tools.php:452
 #, php-format
 msgid "%d field imported."
 msgid_plural "%d fields imported."
@@ -4304,7 +4585,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of fields
-#: includes/admin/class-tools.php:443
+#: includes/admin/class-tools.php:452
 msgid "No new data to import was found."
 msgstr ""
 
@@ -4545,7 +4826,7 @@ msgid "Heading (H1)"
 msgstr ""
 
 #: includes/class-fields.php:124
-#: includes/class-fields.php:428
+#: includes/class-fields.php:430
 msgid "SEO title"
 msgstr ""
 
@@ -4629,1066 +4910,1069 @@ msgstr ""
 msgid "Daily totals only, no IP addresses or personal data. With full-page caching the count is lower than reality."
 msgstr ""
 
-#: includes/class-fields.php:145
-msgid "Sitemap"
+#: includes/class-fields.php:146
+msgid "Notify Bing and other search engines of changes"
 msgstr ""
 
 #: includes/class-fields.php:146
-msgid "Clean up the WordPress sitemap"
-msgstr ""
-
-#: includes/class-fields.php:146
-msgid "Only canonical, indexable URLs: no users, noindex, empty categories, or hidden or retired products."
+msgid "Sends the addresses of published, modified or removed pages to IndexNow a few minutes after the change. Google does not take part. Leave it off if another plugin already does it."
 msgstr ""
 
 #: includes/class-fields.php:147
+msgid "Sitemap"
+msgstr ""
+
+#: includes/class-fields.php:148
+msgid "Clean up the WordPress sitemap"
+msgstr ""
+
+#: includes/class-fields.php:148
+msgid "Only canonical, indexable URLs: no users, noindex, empty categories, or hidden or retired products."
+msgstr ""
+
+#: includes/class-fields.php:149
 msgid "Excluded types and taxonomies"
 msgstr ""
 
-#: includes/class-fields.php:151
+#: includes/class-fields.php:153
 msgid "Entity and trust"
 msgstr ""
 
-#: includes/class-fields.php:152
+#: includes/class-fields.php:154
 msgid "Who is behind the website. These details must match your Google Business Profile, LinkedIn and directories letter for letter."
 msgstr ""
 
-#: includes/class-fields.php:156
+#: includes/class-fields.php:158
 msgid "Entity type"
 msgstr ""
 
-#: includes/class-fields.php:160
+#: includes/class-fields.php:162
 msgid "Organization"
 msgstr ""
 
-#: includes/class-fields.php:161
+#: includes/class-fields.php:163
 msgid "Online store"
 msgstr ""
 
-#: includes/class-fields.php:162
+#: includes/class-fields.php:164
 msgid "Physical store"
 msgstr ""
 
-#: includes/class-fields.php:163
+#: includes/class-fields.php:165
 msgid "Local business"
 msgstr ""
 
-#: includes/class-fields.php:164
+#: includes/class-fields.php:166
 msgid "Professional service"
 msgstr ""
 
-#: includes/class-fields.php:168
+#: includes/class-fields.php:170
 msgid "Trade name"
 msgstr ""
 
-#: includes/class-fields.php:168
+#: includes/class-fields.php:170
 msgid "If left empty, the site title is used."
 msgstr ""
 
-#: includes/class-fields.php:169
+#: includes/class-fields.php:171
 msgid "Legal name"
 msgstr ""
 
-#: includes/class-fields.php:170
+#: includes/class-fields.php:172
 msgid "Company description"
 msgstr ""
 
-#: includes/class-fields.php:170
+#: includes/class-fields.php:172
 msgid "One or two specific sentences: what you do, for whom and where."
 msgstr ""
 
-#: includes/class-fields.php:171
+#: includes/class-fields.php:173
 msgid "Logo URL"
 msgstr ""
 
-#: includes/class-fields.php:171
+#: includes/class-fields.php:173
 msgid "If left empty, the theme logo is used."
 msgstr ""
 
-#: includes/class-fields.php:172
+#: includes/class-fields.php:174
 msgid "VAT number"
 msgstr ""
 
-#: includes/class-fields.php:173
+#: includes/class-fields.php:175
 msgid "Year founded"
 msgstr ""
 
-#: includes/class-fields.php:174
+#: includes/class-fields.php:176
 msgid "Street and number"
 msgstr ""
 
-#: includes/class-fields.php:175
+#: includes/class-fields.php:177
 msgid "Postal code"
 msgstr ""
 
-#: includes/class-fields.php:176
+#: includes/class-fields.php:178
 msgid "Town or city"
 msgstr ""
 
-#: includes/class-fields.php:177
+#: includes/class-fields.php:179
 msgid "Province or region"
 msgstr ""
 
-#: includes/class-fields.php:178
+#: includes/class-fields.php:180
 msgid "Country (2-letter code)"
 msgstr ""
 
-#: includes/class-fields.php:179
+#: includes/class-fields.php:181
 msgid "Phone"
 msgstr ""
 
-#: includes/class-fields.php:179
+#: includes/class-fields.php:181
 msgid "With international prefix."
 msgstr ""
 
-#: includes/class-fields.php:180
+#: includes/class-fields.php:182
 msgid "Customer service email"
 msgstr ""
 
-#: includes/class-fields.php:181
+#: includes/class-fields.php:183
 msgid "Customer service languages"
 msgstr ""
 
-#: includes/class-fields.php:181
+#: includes/class-fields.php:183
 msgid "Codes separated by commas: es, fr"
 msgstr ""
 
-#: includes/class-fields.php:182
+#: includes/class-fields.php:184
 msgid "Official profiles"
 msgstr ""
 
-#: includes/class-fields.php:182
+#: includes/class-fields.php:184
 msgid "One URL per line: LinkedIn, Instagram, YouTube, Business Profile, directories."
 msgstr ""
 
-#: includes/class-fields.php:183
+#: includes/class-fields.php:185
 msgid "Returns and shipping"
 msgstr ""
 
-#: includes/class-fields.php:190
+#: includes/class-fields.php:192
 msgid "Not declared"
 msgstr ""
 
-#: includes/class-fields.php:191
+#: includes/class-fields.php:193
 msgid "Limited period"
 msgstr ""
 
-#: includes/class-fields.php:192
+#: includes/class-fields.php:194
 msgid "Not accepted"
 msgstr ""
 
-#: includes/class-fields.php:193
+#: includes/class-fields.php:195
 msgid "No time limit"
 msgstr ""
 
-#: includes/class-fields.php:197
+#: includes/class-fields.php:199
 msgid "Days to return"
 msgstr ""
 
-#: includes/class-fields.php:200
+#: includes/class-fields.php:202
 msgid "Return cost"
 msgstr ""
 
-#: includes/class-fields.php:204
+#: includes/class-fields.php:206
 msgid "Free"
 msgstr ""
 
-#: includes/class-fields.php:205
+#: includes/class-fields.php:207
 msgid "Paid by the customer"
 msgstr ""
 
-#: includes/class-fields.php:206
+#: includes/class-fields.php:208
 msgid "Fixed amount"
 msgstr ""
 
-#: includes/class-fields.php:209
+#: includes/class-fields.php:211
 msgid "Fixed return amount"
 msgstr ""
 
-#: includes/class-fields.php:210
+#: includes/class-fields.php:212
 msgid "Countries where it applies"
 msgstr ""
 
-#: includes/class-fields.php:210
+#: includes/class-fields.php:212
 msgid "Codes separated by commas: ES, FR, PT"
 msgstr ""
 
-#: includes/class-fields.php:211
+#: includes/class-fields.php:213
 msgid "Returns policy page"
 msgstr ""
 
-#: includes/class-fields.php:214
+#: includes/class-fields.php:216
 msgid "Shipping rates"
 msgstr ""
 
-#: includes/class-fields.php:215
+#: includes/class-fields.php:217
 msgid "One row per destination. They must match what the cart charges."
 msgstr ""
 
-#: includes/class-fields.php:218
+#: includes/class-fields.php:220
 msgid "Countries (ES, FR…)"
 msgstr ""
 
-#: includes/class-fields.php:219
+#: includes/class-fields.php:221
 msgid "Cost"
 msgstr ""
 
-#: includes/class-fields.php:220
+#: includes/class-fields.php:222
 msgid "Free from"
 msgstr ""
 
-#: includes/class-fields.php:221
+#: includes/class-fields.php:223
 msgid "Handling in days (0-1)"
 msgstr ""
 
-#: includes/class-fields.php:222
+#: includes/class-fields.php:224
 msgid "Transit in days (2-4)"
 msgstr ""
 
-#: includes/class-fields.php:226
+#: includes/class-fields.php:228
 msgid "Authorship and reliability signals"
 msgstr ""
 
-#: includes/class-fields.php:227
+#: includes/class-fields.php:229
 msgid "Author box on posts"
 msgstr ""
 
-#: includes/class-fields.php:227
+#: includes/class-fields.php:229
 msgid "Fill it in under Users → Profile."
 msgstr ""
 
-#: includes/class-fields.php:228
+#: includes/class-fields.php:230
 msgid "Show the update date on posts"
 msgstr ""
 
-#: includes/class-fields.php:229
+#: includes/class-fields.php:231
 msgid "Guarantees on the product page"
 msgstr ""
 
-#: includes/class-fields.php:229
+#: includes/class-fields.php:231
 msgid "One per line, next to the buy button: shipping, returns, secure payment, support."
 msgstr ""
 
-#: includes/class-fields.php:233
+#: includes/class-fields.php:235
 msgid "Key pages"
 msgstr ""
 
-#: includes/class-fields.php:234
+#: includes/class-fields.php:236
 msgid "Where each trust page of your website is. The plugin tries to recognize them by name; if yours is called something else, paste its URL here or choose it from the list. They are used in the checklist and in the structured data."
 msgstr ""
 
-#: includes/class-fields.php:236
+#: includes/class-fields.php:238
 #: includes/class-key-pages.php:33
 msgid "About us"
 msgstr ""
 
-#: includes/class-fields.php:236
+#: includes/class-fields.php:238
 msgid "Activity, team and history of the company."
 msgstr ""
 
-#: includes/class-fields.php:237
+#: includes/class-fields.php:239
 #: includes/class-key-pages.php:37
 msgid "Contact"
 msgstr ""
 
-#: includes/class-fields.php:238
+#: includes/class-fields.php:240
 #: includes/class-key-pages.php:41
 msgid "Privacy"
 msgstr ""
 
-#: includes/class-fields.php:239
+#: includes/class-fields.php:241
 #: includes/class-key-pages.php:45
 msgid "Returns"
 msgstr ""
 
-#: includes/class-fields.php:239
+#: includes/class-fields.php:241
 msgid "It is also linked from the returns policy if you haven’t entered another one."
 msgstr ""
 
-#: includes/class-fields.php:241
-#: includes/class-fields.php:563
+#: includes/class-fields.php:243
+#: includes/class-fields.php:565
 #: includes/class-key-pages.php:53
 #: includes/modules/class-content.php:132
 msgid "Frequently asked questions"
 msgstr ""
 
-#: includes/class-fields.php:241
+#: includes/class-fields.php:243
 msgid "The general page, if you have one."
 msgstr ""
 
-#: includes/class-fields.php:246
+#: includes/class-fields.php:248
 msgid "A single JSON-LD graph with linked entities. On product pages it extends WooCommerce’s markup instead of duplicating it, and takes price and stock from the same place as the page."
 msgstr ""
 
-#: includes/class-fields.php:248
+#: includes/class-fields.php:250
 msgid "Organization, website and page"
 msgstr ""
 
-#: includes/class-fields.php:249
+#: includes/class-fields.php:251
 msgid "Include the site search (SearchAction)"
 msgstr ""
 
-#: includes/class-fields.php:249
+#: includes/class-fields.php:251
 msgid "Google removed the sitelinks search box at the end of 2024; it is still valid and useful for other systems."
 msgstr ""
 
-#: includes/class-fields.php:250
+#: includes/class-fields.php:252
 msgid "Breadcrumbs (BreadcrumbList)"
 msgstr ""
 
-#: includes/class-fields.php:251
+#: includes/class-fields.php:253
 msgid "Article with author"
 msgstr ""
 
-#: includes/class-fields.php:252
+#: includes/class-fields.php:254
 msgid "Product listings (ItemList)"
 msgstr ""
 
-#: includes/class-fields.php:253
+#: includes/class-fields.php:255
 msgid "Extend WooCommerce’s Product"
 msgstr ""
 
-#: includes/class-fields.php:253
+#: includes/class-fields.php:255
 msgid "Brand, attributes, returns policy, shipping, video and retired status."
 msgstr ""
 
-#: includes/class-fields.php:254
+#: includes/class-fields.php:256
 msgid "Variable products as ProductGroup"
 msgstr ""
 
-#: includes/class-fields.php:254
+#: includes/class-fields.php:256
 msgid "Each variation with its own price, stock and GTIN. Only if it varies by color, size, material or pattern."
 msgstr ""
 
-#: includes/class-fields.php:255
+#: includes/class-fields.php:257
 msgid "FAQs (FAQPage)"
 msgstr ""
 
-#: includes/class-fields.php:255
+#: includes/class-fields.php:257
 msgid "Google stopped showing this rich result in May 2026. It is kept for semantic clarity, with no promise of visibility."
 msgstr ""
 
-#: includes/class-fields.php:256
+#: includes/class-fields.php:258
 msgid "Attributes that contain the brand"
 msgstr ""
 
-#: includes/class-fields.php:256
+#: includes/class-fields.php:258
 msgid "If you don’t use WooCommerce’s Brands taxonomy. Example: brand, maker"
 msgstr ""
 
-#: includes/class-fields.php:257
+#: includes/class-fields.php:259
 msgid "Use my company as the brand if the product has none"
 msgstr ""
 
-#: includes/class-fields.php:257
+#: includes/class-fields.php:259
 msgid "Only for manufacturers or own brands."
 msgstr ""
 
-#: includes/class-fields.php:261
+#: includes/class-fields.php:263
 msgid "Catalog and stock"
 msgstr ""
 
-#: includes/class-fields.php:262
+#: includes/class-fields.php:264
 msgid "What to do with each product when it sells out or is retired, without losing the authority its URL has built up."
 msgstr ""
 
-#: includes/class-fields.php:265
+#: includes/class-fields.php:267
 msgid "Out-of-stock products at the end of the listing"
 msgstr ""
 
-#: includes/class-fields.php:265
+#: includes/class-fields.php:267
 msgid "They are still linked but give way to what can be bought."
 msgstr ""
 
-#: includes/class-fields.php:266
+#: includes/class-fields.php:268
 msgid "Announce restocking or retirement on the product page"
 msgstr ""
 
-#: includes/class-fields.php:267
+#: includes/class-fields.php:269
 msgid "Alternatives on out-of-stock product pages"
 msgstr ""
 
-#: includes/class-fields.php:267
+#: includes/class-fields.php:269
 msgid "Number of available products suggested. 0 to show none."
 msgstr ""
 
-#: includes/class-fields.php:268
+#: includes/class-fields.php:270
 msgid "Days before redirecting a discontinued product"
 msgstr ""
 
-#: includes/class-fields.php:268
+#: includes/class-fields.php:270
 msgid "The product page stays visible with alternatives and then sends a 301 to its destination. 0 to never redirect."
 msgstr ""
 
-#: includes/class-fields.php:269
+#: includes/class-fields.php:271
 msgid "Modules on categories and product pages"
 msgstr ""
 
-#: includes/class-fields.php:270
+#: includes/class-fields.php:272
 msgid "Insert the modules automatically"
 msgstr ""
 
-#: includes/class-fields.php:270
+#: includes/class-fields.php:272
 msgid "If you use Elementor or a block theme, turn it off and use the shortcodes."
 msgstr ""
 
-#: includes/class-fields.php:271
+#: includes/class-fields.php:273
 msgid "Related categories per page"
 msgstr ""
 
-#: includes/class-fields.php:271
+#: includes/class-fields.php:273
 msgid "Manual ones first, by weight; then subcategories and sibling categories. 0 to show none."
 msgstr ""
 
-#: includes/class-fields.php:274
+#: includes/class-fields.php:276
 msgid "Default selection block"
 msgstr ""
 
-#: includes/class-fields.php:275
+#: includes/class-fields.php:277
 msgid "It can be changed on each category."
-msgstr ""
-
-#: includes/class-fields.php:279
-#: includes/class-fields.php:498
-msgid "Best sellers"
-msgstr ""
-
-#: includes/class-fields.php:280
-#: includes/class-fields.php:499
-msgid "Top rated"
 msgstr ""
 
 #: includes/class-fields.php:281
 #: includes/class-fields.php:500
-#: includes/modules/class-content.php:248
-msgid "New arrivals"
+msgid "Best sellers"
 msgstr ""
 
 #: includes/class-fields.php:282
 #: includes/class-fields.php:501
+msgid "Top rated"
+msgstr ""
+
+#: includes/class-fields.php:283
+#: includes/class-fields.php:502
+#: includes/modules/class-content.php:248
+msgid "New arrivals"
+msgstr ""
+
+#: includes/class-fields.php:284
+#: includes/class-fields.php:503
 #: includes/modules/class-content.php:249
 msgid "On sale"
 msgstr ""
 
-#: includes/class-fields.php:286
+#: includes/class-fields.php:288
 msgid "“In short” block on the product page"
 msgstr ""
 
-#: includes/class-fields.php:286
+#: includes/class-fields.php:288
 msgid "What it is, who it is for, use and key facts: self-contained sentences an assistant can quote."
 msgstr ""
 
-#: includes/class-fields.php:287
+#: includes/class-fields.php:289
 msgid "Product feed"
 msgstr ""
 
-#: includes/class-fields.php:288
+#: includes/class-fields.php:290
 msgid "Turn on the feed for Merchant Center"
 msgstr ""
 
-#: includes/class-fields.php:288
+#: includes/class-fields.php:290
 msgid "It uses the same data as the product page and the markup, so they don’t contradict each other."
 msgstr ""
 
-#: includes/class-fields.php:289
+#: includes/class-fields.php:291
 msgid "Feed cache minutes"
 msgstr ""
 
-#: includes/class-fields.php:293
+#: includes/class-fields.php:295
 msgid "Content and URLs"
 msgstr ""
 
-#: includes/class-fields.php:294
+#: includes/class-fields.php:296
 msgid "Automatic housekeeping: slugs, images, breadcrumbs and site search."
 msgstr ""
 
-#: includes/class-fields.php:296
+#: includes/class-fields.php:298
 msgid "Text of the first breadcrumb"
 msgstr ""
 
 #. translators: first item of the breadcrumbs
-#: includes/class-fields.php:296
+#: includes/class-fields.php:298
 msgid "Home"
 msgstr ""
 
 #. translators: first item of the breadcrumbs
-#: includes/class-fields.php:297
+#: includes/class-fields.php:299
 msgid "Show breadcrumbs on posts and pages"
 msgstr ""
 
-#: includes/class-fields.php:297
+#: includes/class-fields.php:299
 msgid "In the store, the theme’s breadcrumbs are kept. You can also use [espx_breadcrumbs]."
 msgstr ""
 
-#: includes/class-fields.php:298
+#: includes/class-fields.php:300
 msgid "Remove stop words from new slugs"
 msgstr ""
 
-#: includes/class-fields.php:298
+#: includes/class-fields.php:300
 msgid "Of, for, with, de, para, le, pour… It never touches a URL that is already published."
 msgstr ""
 
-#: includes/class-fields.php:299
+#: includes/class-fields.php:301
 msgid "Automatic 301 when a published URL changes"
 msgstr ""
 
-#: includes/class-fields.php:300
+#: includes/class-fields.php:302
 msgid "Log 404 errors"
 msgstr ""
 
-#: includes/class-fields.php:302
+#: includes/class-fields.php:304
 msgid "Fill in empty alt text"
 msgstr ""
 
-#: includes/class-fields.php:302
+#: includes/class-fields.php:304
 msgid "With the name of the product or content. It is no substitute for a good handwritten alt text."
 msgstr ""
 
-#: includes/class-fields.php:303
+#: includes/class-fields.php:305
 msgid "Clean up file names on upload"
 msgstr ""
 
-#: includes/class-fields.php:304
+#: includes/class-fields.php:306
 msgid "Generate new sizes in WebP"
 msgstr ""
 
-#: includes/class-fields.php:304
+#: includes/class-fields.php:306
 msgid "Only affects images you upload from now on."
 msgstr ""
 
-#: includes/class-fields.php:305
+#: includes/class-fields.php:307
 msgid "Maximum image width (px)"
 msgstr ""
 
-#: includes/class-fields.php:305
+#: includes/class-fields.php:307
 msgid "WordPress scales down anything above this size. 0 to keep the WordPress value (2560)."
 msgstr ""
 
-#: includes/class-fields.php:307
+#: includes/class-fields.php:309
 msgid "Log searches and searches with no results"
 msgstr ""
 
-#: includes/class-fields.php:307
+#: includes/class-fields.php:309
 msgid "No IP address or user. Texts that look like emails or phone numbers are discarded."
 msgstr ""
 
-#: includes/class-fields.php:308
+#: includes/class-fields.php:310
 msgid "Synonyms and typos"
 msgstr ""
 
-#: includes/class-fields.php:308
+#: includes/class-fields.php:310
 msgid "One rule per line: what people type = what is in the catalog. Example: jumper = sweater"
 msgstr ""
 
-#: includes/class-fields.php:313
+#: includes/class-fields.php:315
 msgid "Safe trims. They don’t replace your cache plugin: use both, and measure before and after."
 msgstr ""
 
-#: includes/class-fields.php:315
+#: includes/class-fields.php:317
 msgid "Remove the emoji script"
 msgstr ""
 
-#: includes/class-fields.php:316
+#: includes/class-fields.php:318
 msgid "Remove the WordPress embed script"
 msgstr ""
 
-#: includes/class-fields.php:317
+#: includes/class-fields.php:319
 msgid "YouTube videos with a thumbnail"
 msgstr ""
 
-#: includes/class-fields.php:317
+#: includes/class-fields.php:319
 msgid "The player loads on click."
 msgstr ""
 
-#: includes/class-fields.php:318
+#: includes/class-fields.php:320
 msgid "WooCommerce scripts only where needed"
 msgstr ""
 
-#: includes/class-fields.php:318
+#: includes/class-fields.php:320
 msgid "Removes them from pages without a store. Check it if you have a mini cart in the header."
 msgstr ""
 
-#: includes/class-fields.php:319
+#: includes/class-fields.php:321
 msgid "Don’t load external Google Fonts"
 msgstr ""
 
-#: includes/class-fields.php:319
+#: includes/class-fields.php:321
 msgid "Turn it on only if you host them locally; otherwise the system font will be used."
 msgstr ""
 
-#: includes/class-fields.php:320
+#: includes/class-fields.php:322
 msgid "Deferred scripts"
 msgstr ""
 
-#: includes/class-fields.php:320
+#: includes/class-fields.php:322
 msgid "One handle or part of the URL per line."
 msgstr ""
 
-#: includes/class-fields.php:323
+#: includes/class-fields.php:325
 msgid "Third-party scripts by page"
 msgstr ""
 
-#: includes/class-fields.php:324
+#: includes/class-fields.php:326
 msgid "Pixels, chats and maps only where they are useful. Works with scripts enqueued by the theme or plugins."
 msgstr ""
 
-#: includes/class-fields.php:327
+#: includes/class-fields.php:329
 msgid "Handle or part of the URL"
 msgstr ""
 
-#: includes/class-fields.php:330
+#: includes/class-fields.php:332
 msgid "Load only on"
 msgstr ""
 
-#: includes/class-fields.php:332
+#: includes/class-fields.php:334
 msgid "Cart and checkout"
 msgstr ""
 
-#: includes/class-fields.php:333
+#: includes/class-fields.php:335
 msgid "Store and product pages"
 msgstr ""
 
-#: includes/class-fields.php:334
+#: includes/class-fields.php:336
 msgid "Home page"
 msgstr ""
 
-#: includes/class-fields.php:335
+#: includes/class-fields.php:337
 msgid "Specific pages (IDs)"
 msgstr ""
 
-#: includes/class-fields.php:336
+#: includes/class-fields.php:338
 msgid "Never"
 msgstr ""
 
-#: includes/class-fields.php:343
+#: includes/class-fields.php:345
 msgid "Database"
 msgstr ""
 
-#: includes/class-fields.php:344
+#: includes/class-fields.php:346
 msgid "Revisions kept per item"
 msgstr ""
 
-#: includes/class-fields.php:344
+#: includes/class-fields.php:346
 msgid "-1 keeps the WordPress value."
 msgstr ""
 
-#: includes/class-fields.php:345
+#: includes/class-fields.php:347
 msgid "Automatic weekly cleanup"
 msgstr ""
 
-#: includes/class-fields.php:345
+#: includes/class-fields.php:347
 msgid "Expired transients, spam, auto-drafts and surplus revisions. Make a backup before turning it on."
 msgstr ""
 
-#: includes/class-fields.php:346
+#: includes/class-fields.php:348
 msgid "PageSpeed Insights API key"
 msgstr ""
 
-#: includes/class-fields.php:346
+#: includes/class-fields.php:348
 msgid "To measure LCP, CLS and INP from Measurements. It is free on Google Cloud."
 msgstr ""
 
-#: includes/class-fields.php:350
+#: includes/class-fields.php:352
 msgid "Advanced"
 msgstr ""
 
-#: includes/class-fields.php:351
+#: includes/class-fields.php:353
 msgid "Compatibility and data."
 msgstr ""
 
-#: includes/class-fields.php:353
+#: includes/class-fields.php:355
 msgid "Output metadata and markup even if there is another SEO plugin"
 msgstr ""
 
-#: includes/class-fields.php:353
+#: includes/class-fields.php:355
 msgid "It duplicates tags. Use it only during a controlled migration."
 msgstr ""
 
-#: includes/class-fields.php:354
+#: includes/class-fields.php:356
 msgid "Delete all data on uninstall"
 msgstr ""
 
-#: includes/class-fields.php:354
+#: includes/class-fields.php:356
 msgid "Includes titles, FAQs and redirects."
 msgstr ""
 
-#: includes/class-fields.php:427
+#: includes/class-fields.php:429
 msgid "Search engines"
 msgstr ""
 
-#: includes/class-fields.php:428
+#: includes/class-fields.php:430
 msgid "Empty: the template is used. Keyword at the beginning, 50-60 characters."
 msgstr ""
 
-#: includes/class-fields.php:429
+#: includes/class-fields.php:431
 msgid "Empty: the template is used. 120-160 characters, with a benefit and a call to action."
 msgstr ""
 
-#: includes/class-fields.php:430
+#: includes/class-fields.php:432
 msgid "Main keyword"
 msgstr ""
 
-#: includes/class-fields.php:430
+#: includes/class-fields.php:432
 msgid "One per URL. If you repeat it on another page we will warn you about cannibalization."
 msgstr ""
 
-#: includes/class-fields.php:431
+#: includes/class-fields.php:433
 msgid "Search intent"
 msgstr ""
 
-#: includes/class-fields.php:432
+#: includes/class-fields.php:434
 msgid "Customer stage"
 msgstr ""
 
-#: includes/class-fields.php:439
+#: includes/class-fields.php:441
 msgid "According to the general rules"
 msgstr ""
 
-#: includes/class-fields.php:440
+#: includes/class-fields.php:442
 msgid "Always index"
 msgstr ""
 
-#: includes/class-fields.php:441
+#: includes/class-fields.php:443
 msgid "Do not index"
 msgstr ""
 
-#: includes/class-fields.php:445
+#: includes/class-fields.php:447
 msgid "Canonical URL"
 msgstr ""
 
-#: includes/class-fields.php:445
+#: includes/class-fields.php:447
 msgid "Only if this content is a duplicate of another URL."
 msgstr ""
 
-#: includes/class-fields.php:446
+#: includes/class-fields.php:448
 msgid "Sharing image"
 msgstr ""
 
-#: includes/class-fields.php:446
+#: includes/class-fields.php:448
 msgid "Empty: the featured image is used."
 msgstr ""
 
-#: includes/class-fields.php:450
+#: includes/class-fields.php:452
 msgid "Quotable summary"
 msgstr ""
 
-#: includes/class-fields.php:451
+#: includes/class-fields.php:453
 msgid "What it is"
 msgstr ""
 
-#: includes/class-fields.php:451
+#: includes/class-fields.php:453
 msgid "Name, category and main use in one full sentence. Example: “X is a road running shoe with an 8 mm drop”."
 msgstr ""
 
-#: includes/class-fields.php:452
+#: includes/class-fields.php:454
 msgid "Who it is for"
 msgstr ""
 
-#: includes/class-fields.php:452
+#: includes/class-fields.php:454
 msgid "User, need and benefit."
 msgstr ""
 
-#: includes/class-fields.php:453
+#: includes/class-fields.php:455
 msgid "Best for…"
 msgstr ""
 
-#: includes/class-fields.php:453
+#: includes/class-fields.php:455
 msgid "Appears in comparisons. Example: “starting to run”."
 msgstr ""
 
-#: includes/class-fields.php:454
+#: includes/class-fields.php:456
 msgid "Compare with"
 msgstr ""
 
-#: includes/class-fields.php:454
+#: includes/class-fields.php:456
 msgid "IDs or SKUs separated by commas."
 msgstr ""
 
-#: includes/class-fields.php:456
+#: includes/class-fields.php:458
 msgid "Stock and life cycle"
 msgstr ""
 
-#: includes/class-fields.php:459
+#: includes/class-fields.php:461
 msgid "Status"
 msgstr ""
 
-#: includes/class-fields.php:463
+#: includes/class-fields.php:465
 msgid "Normal"
 msgstr ""
 
-#: includes/class-fields.php:464
+#: includes/class-fields.php:466
 msgid "Out of stock, will be restocked"
 msgstr ""
 
-#: includes/class-fields.php:465
+#: includes/class-fields.php:467
 msgid "Discontinued: keep and offer alternatives"
 msgstr ""
 
-#: includes/class-fields.php:466
+#: includes/class-fields.php:468
 msgid "Removed with no replacement (410)"
 msgstr ""
 
-#: includes/class-fields.php:470
+#: includes/class-fields.php:472
 msgid "Expected restock date"
 msgstr ""
 
-#: includes/class-fields.php:471
+#: includes/class-fields.php:473
 msgid "Alternatives"
 msgstr ""
 
-#: includes/class-fields.php:471
+#: includes/class-fields.php:473
 msgid "IDs or SKUs. Empty: chosen from the same category, in stock."
 msgstr ""
 
-#: includes/class-fields.php:472
+#: includes/class-fields.php:474
 msgid "Redirect destination"
 msgstr ""
 
-#: includes/class-fields.php:472
+#: includes/class-fields.php:474
 msgid "Empty: the main category. Applied once the general period has passed since you mark it as discontinued."
 msgstr ""
 
-#: includes/class-fields.php:474
+#: includes/class-fields.php:476
 msgid "Video"
 msgstr ""
 
-#: includes/class-fields.php:475
+#: includes/class-fields.php:477
 msgid "Video URL"
 msgstr ""
 
-#: includes/class-fields.php:475
+#: includes/class-fields.php:477
 msgid "YouTube, Vimeo or a file."
 msgstr ""
 
-#: includes/class-fields.php:476
+#: includes/class-fields.php:478
 msgid "Video title"
 msgstr ""
 
-#: includes/class-fields.php:477
+#: includes/class-fields.php:479
 msgid "Publication date"
 msgstr ""
 
-#: includes/class-fields.php:477
+#: includes/class-fields.php:479
 msgid "Google requires it."
 msgstr ""
 
-#: includes/class-fields.php:478
+#: includes/class-fields.php:480
 msgid "Thumbnail"
 msgstr ""
 
-#: includes/class-fields.php:478
+#: includes/class-fields.php:480
 msgid "Empty: the YouTube one or the product image."
 msgstr ""
 
-#: includes/class-fields.php:479
+#: includes/class-fields.php:481
 msgid "Length (minutes:seconds)"
 msgstr ""
 
-#: includes/class-fields.php:485
+#: includes/class-fields.php:487
 msgid "Introduction above the listing"
 msgstr ""
 
-#: includes/class-fields.php:485
+#: includes/class-fields.php:487
 msgid "Two or three sentences that help people choose. Basic HTML allowed."
 msgstr ""
 
-#: includes/class-fields.php:486
+#: includes/class-fields.php:488
 msgid "Guide below the listing"
 msgstr ""
 
-#: includes/class-fields.php:486
+#: includes/class-fields.php:488
 msgid "Buying criteria, glossary, decision table. No filler."
 msgstr ""
 
-#: includes/class-fields.php:492
+#: includes/class-fields.php:494
 msgid "Selection block"
 msgstr ""
 
-#: includes/class-fields.php:496
+#: includes/class-fields.php:498
 msgid "The general one"
 msgstr ""
 
-#: includes/class-fields.php:505
+#: includes/class-fields.php:507
 #: includes/modules/class-content.php:216
 msgid "Quick comparison"
 msgstr ""
 
-#: includes/class-fields.php:505
+#: includes/class-fields.php:507
 msgid "IDs or SKUs of 2 to 4 products."
 msgstr ""
 
-#: includes/class-fields.php:509
+#: includes/class-fields.php:511
 msgid "Weight: 0.9 direct relation · 0.7 complement · 0.5 affinity · 0.3 weak."
 msgstr ""
 
-#: includes/class-fields.php:512
+#: includes/class-fields.php:514
 msgid "Category"
 msgstr ""
 
-#: includes/class-fields.php:513
-#: includes/class-fields.php:535
+#: includes/class-fields.php:515
+#: includes/class-fields.php:537
 msgid "Link text"
 msgstr ""
 
-#: includes/class-fields.php:516
+#: includes/class-fields.php:518
 msgid "Weight"
 msgstr ""
 
-#: includes/class-fields.php:531
+#: includes/class-fields.php:533
 msgid "Popular searches and guides"
 msgstr ""
 
-#: includes/class-fields.php:532
+#: includes/class-fields.php:534
 msgid "Visible HTML links to strategic filters, subcategories or articles."
 msgstr ""
 
-#: includes/class-fields.php:540
+#: includes/class-fields.php:542
 msgid "Page modules"
 msgstr ""
 
-#: includes/class-fields.php:545
-#: includes/modules/class-content.php:570
-msgid "Sources"
-msgstr ""
-
-#: includes/class-fields.php:546
+#: includes/class-fields.php:548
 msgid "Shown at the end of the content."
 msgstr ""
 
-#: includes/class-fields.php:549
+#: includes/class-fields.php:551
 msgid "Name"
 msgstr ""
 
-#: includes/class-fields.php:556
+#: includes/class-fields.php:558
 #: includes/modules/class-content.php:435
 msgid "Recommended products"
 msgstr ""
 
-#: includes/class-fields.php:556
+#: includes/class-fields.php:558
 msgid "IDs or SKUs. They appear at the end of the article with price and link."
 msgstr ""
 
-#: includes/class-fields.php:559
+#: includes/class-fields.php:561
 msgid "Links and sources"
 msgstr ""
 
-#: includes/class-fields.php:566
+#: includes/class-fields.php:568
 msgid "Questions and answers"
 msgstr ""
 
-#: includes/class-fields.php:567
+#: includes/class-fields.php:569
 msgid "Real customer questions, with a direct answer in the first sentence. Shown on the page and in the markup."
 msgstr ""
 
-#: includes/class-fields.php:570
+#: includes/class-fields.php:572
 msgid "Question"
 msgstr ""
 
-#: includes/class-fields.php:577
+#: includes/class-fields.php:579
 msgid "Campaigns"
 msgstr ""
 
-#: includes/class-fields.php:578
+#: includes/class-fields.php:580
 msgid "This is a recurring campaign page"
 msgstr ""
 
-#: includes/class-fields.php:578
+#: includes/class-fields.php:580
 msgid "Keep the same URL every year. It will be linked in [espx_campaigns]."
 msgstr ""
 
-#: includes/class-fields.php:581
+#: includes/class-fields.php:583
 msgid "Title and description by date"
 msgstr ""
 
-#: includes/class-fields.php:582
+#: includes/class-fields.php:584
 msgid "Repeats every year. Outside those dates the normal text returns. You can use %year%."
 msgstr ""
 
-#: includes/class-fields.php:585
+#: includes/class-fields.php:587
 msgid "From (DD-MM)"
 msgstr ""
 
-#: includes/class-fields.php:586
+#: includes/class-fields.php:588
 msgid "To (DD-MM)"
 msgstr ""
 
-#: includes/class-fields.php:598
+#: includes/class-fields.php:600
 msgid "Versions in other languages"
 msgstr ""
 
-#: includes/class-fields.php:599
+#: includes/class-fields.php:601
 msgid "Include the URL of each version; this page’s own is added automatically. The others must link back."
 msgstr ""
 
-#: includes/class-fields.php:602
+#: includes/class-fields.php:604
 msgid "Code (fr, fr-BE, x-default)"
 msgstr ""
 
-#: includes/class-fields.php:619
+#: includes/class-fields.php:621
 msgid "Position"
 msgstr ""
 
-#: includes/class-fields.php:619
+#: includes/class-fields.php:621
 msgid "Example: Foreign trade consultant"
 msgstr ""
 
-#: includes/class-fields.php:620
+#: includes/class-fields.php:622
 msgid "Areas of expertise"
 msgstr ""
 
-#: includes/class-fields.php:620
+#: includes/class-fields.php:622
 msgid "Separated by commas."
 msgstr ""
 
-#: includes/class-fields.php:621
+#: includes/class-fields.php:623
 msgid "Experience and credentials"
 msgstr ""
 
-#: includes/class-fields.php:621
+#: includes/class-fields.php:623
 msgid "Years, certifications, projects. Verifiable facts."
 msgstr ""
 
-#: includes/class-fields.php:622
+#: includes/class-fields.php:624
 msgid "Professional profiles"
 msgstr ""
 
-#: includes/class-fields.php:622
+#: includes/class-fields.php:624
 msgid "One URL per line."
 msgstr ""
 
-#: includes/class-fields.php:634
+#: includes/class-fields.php:636
 msgid "Know (informational)"
 msgstr ""
 
-#: includes/class-fields.php:635
+#: includes/class-fields.php:637
 msgid "Commercial research"
 msgstr ""
 
-#: includes/class-fields.php:636
+#: includes/class-fields.php:638
 msgid "Buy or do"
 msgstr ""
 
-#: includes/class-fields.php:637
+#: includes/class-fields.php:639
 msgid "Visit in person"
 msgstr ""
 
-#: includes/class-fields.php:638
+#: includes/class-fields.php:640
 msgid "Go to a website"
 msgstr ""
 
-#: includes/class-fields.php:650
+#: includes/class-fields.php:652
 msgid "Awareness (TOFU)"
 msgstr ""
 
-#: includes/class-fields.php:651
+#: includes/class-fields.php:653
 msgid "Consideration (MOFU)"
 msgstr ""
 
-#: includes/class-fields.php:652
+#: includes/class-fields.php:654
 msgid "Decision (BOFU)"
 msgstr ""
 
-#: includes/class-fields.php:653
+#: includes/class-fields.php:655
 msgid "Loyalty"
 msgstr ""
 
@@ -5715,6 +5999,12 @@ msgstr ""
 
 #: includes/class-updater.php:241
 msgid "The update folder could not be prepared."
+msgstr ""
+
+#. translators: 1: visits, 2: visits verified by IP address
+#: includes/modules/class-bots.php:221
+#, php-format
+msgid "%1$s (verified: %2$s)"
 msgstr ""
 
 #: includes/modules/class-catalog.php:136
@@ -5797,6 +6087,34 @@ msgstr ""
 
 #: includes/modules/class-content.php:514
 msgid "Pages"
+msgstr ""
+
+#: includes/modules/class-indexnow.php:223
+msgid "IndexNow is turned off."
+msgstr ""
+
+#: includes/modules/class-indexnow.php:226
+msgid "Nothing is sent from a test website or one hidden from search engines."
+msgstr ""
+
+#: includes/modules/class-indexnow.php:230
+msgid "Nothing has been sent yet: it will happen a few minutes after the next change."
+msgstr ""
+
+#. translators: 1: date and time, 2: number of URLs
+#: includes/modules/class-indexnow.php:234
+#, php-format
+msgid "Last notice accepted on %1$s. URLs sent: %2$d."
+msgstr ""
+
+#: includes/modules/class-indexnow.php:237
+msgid "The key was rejected: check that the key file opens in the browser."
+msgstr ""
+
+#. translators: 1: date and time, 2: HTTP status code
+#: includes/modules/class-indexnow.php:239
+#, php-format
+msgid "The notice on %1$s failed with code %2$d."
 msgstr ""
 
 #. translators: %s: texto buscado

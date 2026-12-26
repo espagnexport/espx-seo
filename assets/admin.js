@@ -120,6 +120,54 @@
 		} );
 	}
 
+	/* Lo que lee un asistente. */
+	document.addEventListener( 'click', ( event ) => {
+		const button = event.target.closest( '.espx-read' );
+		if ( ! button ) {
+			return;
+		}
+		const out = button.nextElementSibling;
+		const typed = document.getElementById( 'espx-url' );
+		out.textContent = text.downloading;
+		post( {
+			action: 'espx_read',
+			url: button.dataset.url || ( typed ? typed.value : '' ),
+		} )
+			.then( ( html ) => {
+				out.innerHTML = html;
+			} )
+			.catch( ( error ) => {
+				out.textContent = fill( text.inspectFailed, {
+					error: error.message,
+				} );
+			} );
+	} );
+
+	/* Prueba de acceso de los bots. */
+	const access = document.getElementById( 'espx-access' );
+	if ( access ) {
+		access.addEventListener( 'click', async () => {
+			const out = document.getElementById( 'espx-access-out' );
+			const steps = access.dataset.steps.split( ',' );
+			access.disabled = true;
+			try {
+				for ( const [ i, step ] of steps.entries() ) {
+					out.textContent = fill( text.progress, {
+						done: i + 1,
+						total: steps.length,
+					} );
+					await post( { action: 'espx_access', step } );
+				}
+				window.location.reload();
+			} catch ( error ) {
+				out.textContent = fill( text.checkFailed, {
+					error: error.message,
+				} );
+				access.disabled = false;
+			}
+		} );
+	}
+
 	/* Checklist. */
 	const items = [ ...document.querySelectorAll( '.espx-item' ) ];
 	if ( items.length ) {
