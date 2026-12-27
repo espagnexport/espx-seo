@@ -85,6 +85,11 @@ final class Menu {
 					'saved'         => __( 'Saved', 'espx-seo' ),
 					'saveFailed'    => __( 'Not saved. Reload the page and try again.', 'espx-seo' ),
 					'page'          => /* translators: {done} and {total} are replaced by numbers; keep them as they are */ __( 'Page {done} of {total}…', 'espx-seo' ),
+					'thinking'      => __( 'Asking the AI… it can take up to a minute.', 'espx-seo' ),
+					'ready'         => __( 'Proposals ready. Review them before using them.', 'espx-seo' ),
+					'use'           => __( 'Use', 'espx-seo' ),
+					'discard'       => __( 'Discard', 'espx-seo' ),
+					'proposal'      => __( 'Proposal', 'espx-seo' ),
 					'checkFailed'   => /* translators: keep {error} as it is */ __( 'The check has stopped ({error}). Try again.', 'espx-seo' ),
 				),
 			)
@@ -192,6 +197,9 @@ final class Menu {
 			if ( Options::on( 'indexnow_on' ) ) {
 				echo '<p>IndexNow: ' . esc_html( Indexnow::status()[1] ) . ' <a href="' . esc_url( Indexnow::key_url() ) . '" target="_blank">' . esc_html__( 'View key file', 'espx-seo' ) . '</a></p>';
 			}
+		}
+		if ( 'ai' === $current ) {
+			Assistant::status();
 		}
 		if ( 'catalog' === $current && Options::on( 'feed_on' ) ) {
 			echo '<p>' . esc_html__( 'Feed address:', 'espx-seo' ) . ' <code>' . esc_html( \Espx\SEO\Modules\Feed::url() ) . '</code></p>';

@@ -95,6 +95,7 @@ final class Metabox {
 				$filled = $filled || ! in_array( Support::meta( $kind, $id, $key ), array( '', '0', 0, array() ), true );
 			}
 			echo '<details class="espx-group"' . ( $first ? ' open' : '' ) . '><summary>' . esc_html( $group ) . ( $filled && ! $first ? ' <span class="espx-dot">' . esc_html__( 'has data', 'espx-seo' ) . '</span>' : '' ) . '</summary>';
+			Assistant::button( $kind, $id, $fields );
 			foreach ( $fields as $key => $field ) {
 				Form::row( 'espx_meta', $key, $field, Support::meta( $kind, $id, $key ) );
 			}

@@ -56,6 +56,7 @@ final class Plugin {
 			Admin\Audit::register();
 			Admin\Access::register();
 			Admin\Reader::register();
+			Admin\Assistant::register();
 			Admin\Tools::register();
 			Admin\Bulk::register();
 			Admin\Checklist::register();

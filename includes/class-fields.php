@@ -348,6 +348,15 @@ final class Fields {
 					'psi_key'        => array( 'text', __( 'PageSpeed Insights API key', 'espx-seo' ), __( 'To measure LCP, CLS and INP from Measurements. It is free on Google Cloud.', 'espx-seo' ), '', null, 'V2 p.99' ),
 				),
 			),
+			'ai'          => array(
+				'title'  => __( 'AI assistance', 'espx-seo' ),
+				'intro'  => __( 'Adds “Suggest with AI” buttons to posts, pages, products and categories, and recommendations to the audit. It uses the AI provider you have connected in WordPress, which charges you for its use.', 'espx-seo' ),
+				'fields' => array(
+					'ai_on'    => array( 'check', __( 'Show the AI buttons', 'espx-seo' ), __( 'Content is only sent when someone presses a button. Only the texts of that page are sent, never orders or customer data.', 'espx-seo' ), 1 ),
+					'ai_limit' => array( 'number', __( 'Maximum requests per day', 'espx-seo' ), __( 'For the whole website, to keep the cost under control.', 'espx-seo' ), 50 ),
+					'ai_notes' => array( 'area', __( 'What the AI should know about you', 'espx-seo' ), __( 'What you sell, to whom, the tone you use and the words you avoid. Sent with every suggestion.', 'espx-seo' ), '' ),
+				),
+			),
 			'advanced'    => array(
 				'title'  => __( 'Advanced', 'espx-seo' ),
 				'intro'  => __( 'Compatibility and data.', 'espx-seo' ),

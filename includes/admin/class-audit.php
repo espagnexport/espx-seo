@@ -80,6 +80,22 @@ final class Audit {
 	}
 
 	/**
+	 * Contenidos afectados por cada problema en el último análisis.
+	 *
+	 * @return array
+	 */
+	public static function counts(): array {
+		global $wpdb;
+		$counts = array();
+		foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT issues FROM %i WHERE issues <> ''", Support::table( 'audit' ) ) ) as $list ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- No hay función de WordPress para esta consulta.
+			foreach ( explode( ',', $list ) as $code ) {
+				$counts[ $code ] = ( $counts[ $code ] ?? 0 ) + 1;
+			}
+		}
+		return $counts;
+	}
+
+	/**
 	 * Comprobaciones instantáneas del sitio.
 	 *
 	 * @return array
@@ -868,16 +884,12 @@ final class Audit {
 		Reader::button();
 		echo '</section>';
 		Access::card();
+		Assistant::card();
 
 		$state = (array) get_option( 'espx_seo_audit', array() );
 		echo '<section class="espx-card"><h2>' . esc_html__( 'Content', 'espx-seo' ) . '</h2><p class="espx-lead">' . ( empty( $state['finished'] ) ? esc_html__( 'It has not been analyzed yet.', 'espx-seo' ) : esc_html( sprintf( /* translators: 1: date, 2: number of items */ __( 'Last analysis: %1$s, %2$s items.', 'espx-seo' ), date_i18n( 'j M Y, H:i', $state['finished'] + (int) ( (float) get_option( 'gmt_offset' ) * HOUR_IN_SECONDS ) ), number_format_i18n( $state['items'] ) ) ) ) . '</p><p><button type="button" class="button button-primary" id="espx-scan">' . esc_html__( 'Analyze all content', 'espx-seo' ) . '</button> <span id="espx-scan-out" aria-live="polite"></span></p>';
 
-		$counts = array();
-		foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT issues FROM %i WHERE issues <> ''", $table ) ) as $list ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- No hay función de WordPress para esta consulta.
-			foreach ( explode( ',', $list ) as $code ) {
-				$counts[ $code ] = ( $counts[ $code ] ?? 0 ) + 1;
-			}
-		}
+		$counts  = self::counts();
 		$current = sanitize_key( $_GET['issue'] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification -- Solo lectura o comprobado en guard().
 		if ( isset( $issues[ $current ] ) ) {
 			$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT otype, oid, label, kw FROM %i WHERE FIND_IN_SET(%s, issues) ORDER BY kw, label LIMIT 300', $table, $current ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- No hay función de WordPress para esta consulta.

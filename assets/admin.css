@@ -588,3 +588,33 @@
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 }
+
+.espx-suggest {
+	margin: 12px 0;
+}
+
+.espx-proposal {
+	margin: 8px 0;
+	padding: 10px 12px;
+	border-left: 3px solid var(--brand);
+	background: #f3f7f9;
+	max-width: 75ch;
+}
+
+.espx-proposal p {
+	margin: 4px 0 8px;
+}
+
+.espx-proposal .espx-proposal-note {
+	color: var(--warn);
+	font-weight: 600;
+}
+
+.espx-advice li {
+	margin-bottom: 14px;
+	max-width: 75ch;
+}
+
+.espx-advice p {
+	margin: 4px 0;
+}

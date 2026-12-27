@@ -22,7 +22,7 @@ Requisitos: PHP 8.1, WordPress 6.4. WooCommerce es opcional: todo debe funcionar
 | `includes/class-updater.php` | Actualizaciones desde las *releases* de GitHub. |
 | `includes/class-support.php` | Utilidades: rutas, recortes, metadatos, JSON-LD. |
 | `includes/modules/` | Lo que afecta a la web pública, un archivo por tema. |
-| `includes/admin/` | Pantallas del panel, ficha de cada contenido, auditoría y checklist. `class-access.php` prueba el acceso de los bots `class-reader.php` muestra lo que lee un asistente y `class-site-editor.php` pone el panel del editor del sitio. |
+| `includes/admin/` | Pantallas del panel, ficha de cada contenido, auditoría y checklist. `class-access.php` prueba el acceso de los bots, `class-assistant.php` pide sugerencias a la IA, `class-reader.php` muestra lo que lee un asistente y `class-site-editor.php` pone el panel del editor del sitio. |
 | `assets/` | JavaScript y CSS escritos a mano, sin compilación ni dependencias. |
 | `languages/` | `.pot`, `.po` y los `.mo` y `.l10n.php` generados. |
 
@@ -63,6 +63,8 @@ No hay pruebas automáticas. Comprueba los cambios en un WordPress local con `WP
 - Amplía los datos estructurados de WooCommerce; no los dupliques.
 - No prometas citas ni posiciones en asistentes de IA: ninguna empresa publica sus criterios. Muestra hechos comprobables, no una nota inventada.
 - `llms.txt`, el marcado «para IA» y las páginas en serie se han descartado a propósito.
+- La IA solo propone (`Assistant`): nunca guarda ni publica. Usa el cliente de WordPress (`wp_ai_client_prompt`), sin claves ni proveedores propios. No le pidas precios, existencias, plazos, valoraciones ni identificadores. Todo lo que devuelve pasa por `Support::plain()` y `Fields::sanitize()`, y en JavaScript se muestra con `textContent`.
+- El filtro `espx_seo_ai_models` permite indicar los modelos preferidos.
 - No guardes direcciones IP ni datos personales de los visitantes.
 - No bloquees en `robots.txt` nada que lleve `noindex`, ni combines `noindex` con un canonical a otra URL.
 - Para rutas y redirecciones usa `Languages::home()` y `Support::path()`. `home_url()` cambia con el idioma cuando hay un plugin multilingüe.

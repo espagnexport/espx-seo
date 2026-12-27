@@ -1,17 +1,16 @@
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: Espx SEO 1.7.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26T14:37:30+00:00\n"
-"PO-Revision-Date: 2026-12-26T17:15:04+00:00\n"
-"Last-Translator: EspagnExport\n"
-"Language-Team: EspagnExport\n"
-"Language: fr_FR\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr_FR\n"
+"Language-Team: EspagnExport\n"
+"Last-Translator: EspagnExport\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-26T23:46:24+00:00\n"
+"POT-Creation-Date: 2026-12-26T14:37:30+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Project-Id-Version: Espx SEO 1.8.0\n"
+"Report-Msgid-Bugs-To: \n"
 "X-Domain: espx-seo\n"
 
 #. Plugin Name of the plugin
@@ -100,7 +99,11 @@ msgstr "Résultat"
 msgid "Visits, 30 days"
 msgstr "Visites, 30 jours"
 
-#: includes/admin/class-access.php:291 includes/admin/class-tools.php:62 includes/admin/class-tools.php:78 includes/admin/class-tools.php:192 includes/admin/class-tools.php:204
+#: includes/admin/class-access.php:291
+#: includes/admin/class-tools.php:62
+#: includes/admin/class-tools.php:78
+#: includes/admin/class-tools.php:192
+#: includes/admin/class-tools.php:204
 msgid "Last seen"
 msgstr "Dernière"
 
@@ -108,11 +111,14 @@ msgstr "Dernière"
 msgid "No access"
 msgstr "Pas d’accès"
 
-#: includes/admin/class-access.php:296 includes/admin/class-audit.php:904 includes/admin/class-checklist.php:66
+#: includes/admin/class-access.php:296
+#: includes/admin/class-audit.php:916
+#: includes/admin/class-checklist.php:66
 msgid "Review"
 msgstr "À vérifier"
 
-#: includes/admin/class-access.php:296 includes/admin/class-audit.php:185
+#: includes/admin/class-access.php:296
+#: includes/admin/class-audit.php:201
 msgid "Good"
 msgstr "Correct"
 
@@ -126,6 +132,107 @@ msgstr "Dernier test : %s."
 #: includes/admin/class-access.php:298
 msgid "The test starts from your own server, so a CDN may treat the real bots differently. Recorded visits confirm that they do get in; if there are none, they may simply not have come yet."
 msgstr "Le test part de votre propre serveur : un CDN peut donc traiter autrement les vrais robots. Les visites enregistrées confirment qu’ils entrent ; s’il n’y en a pas, ils ne sont peut-être simplement pas encore venus."
+
+#: includes/admin/class-assistant.php:111
+msgid "Connection"
+msgstr "Connexion"
+
+#: includes/admin/class-assistant.php:113
+msgid "AI suggestions need WordPress 7.0 or later."
+msgstr "Les suggestions par IA nécessitent WordPress 7.0 ou une version ultérieure."
+
+#. translators: %s: list of AI providers
+#: includes/admin/class-assistant.php:115
+#, php-format
+msgid "Connected: %s."
+msgstr "Connecté : %s."
+
+#. translators: %s: list of AI providers
+#: includes/admin/class-assistant.php:115
+#, php-format
+msgid "Requests today: %1$d of %2$d."
+msgstr "Requêtes du jour : %1$d sur %2$d."
+
+#: includes/admin/class-assistant.php:117
+msgid "No AI provider is connected, so the buttons are not shown."
+msgstr "Aucun fournisseur d’IA n’est connecté, les boutons ne s’affichent donc pas."
+
+#: includes/admin/class-assistant.php:121
+msgid "Open the WordPress connectors"
+msgstr "Ouvrir les connecteurs de WordPress"
+
+#: includes/admin/class-assistant.php:139
+#: includes/admin/class-site-editor.php:104
+msgid "Suggest with AI"
+msgstr "Suggérer avec l’IA"
+
+#. translators: %s: AI provider name or names
+#: includes/admin/class-assistant.php:148
+#, php-format
+msgid "The text of this page is sent to %s. Nothing is saved until you accept a proposal and save."
+msgstr "Le texte de cette page est envoyé à %s. Rien n’est enregistré tant que vous n’avez pas accepté une proposition puis enregistré."
+
+#: includes/admin/class-assistant.php:174
+msgid "There is too little text to work from. Write the content first."
+msgstr "Il y a trop peu de texte pour travailler. Rédigez d’abord le contenu."
+
+#: includes/admin/class-assistant.php:207
+#: includes/admin/class-assistant.php:412
+#: includes/admin/class-assistant.php:513
+msgid "The AI did not return any usable proposal. Try again or add more content."
+msgstr "L’IA n’a renvoyé aucune proposition exploitable. Réessayez ou ajoutez du contenu."
+
+#. translators: %s: list of figures
+#: includes/admin/class-assistant.php:368
+#, php-format
+msgid "Check this figure, it is not in the content: %s."
+msgstr "Vérifiez ce chiffre, il n’est pas dans le contenu : %s."
+
+#: includes/admin/class-assistant.php:383
+msgid "No AI provider is connected. Set one up in Settings → Connectors."
+msgstr "Aucun fournisseur d’IA n’est connecté. Configurez-en un dans Réglages → Connecteurs."
+
+#. translators: %d: number of requests
+#: includes/admin/class-assistant.php:388
+#, php-format
+msgid "The daily limit of requests has been reached (%d). You can change it in Espx SEO → Settings → AI assistance."
+msgstr "La limite quotidienne de requêtes est atteinte (%d). Vous pouvez la modifier dans Espx SEO → Réglages → Assistance par IA."
+
+#: includes/admin/class-assistant.php:402
+msgid "The connected provider does not respond or has no suitable text model. Check the key in Settings → Connectors."
+msgstr "Le fournisseur connecté ne répond pas ou n’a pas de modèle de texte adapté. Vérifiez la clé dans Réglages → Connecteurs."
+
+#. translators: %s: error message
+#: includes/admin/class-assistant.php:407
+#, php-format
+msgid "The AI provider returned an error: %s"
+msgstr "Le fournisseur d’IA a renvoyé une erreur : %s"
+
+#: includes/admin/class-assistant.php:426
+msgid "Where to start"
+msgstr "Par où commencer"
+
+#: includes/admin/class-assistant.php:426
+msgid "The AI orders the problems found and explains how to solve them. It only receives the list of problems and how many times each one appears, not your content."
+msgstr "L’IA classe les problèmes trouvés et explique comment les résoudre. Elle ne reçoit que la liste des problèmes et leur nombre d’occurrences, pas votre contenu."
+
+#: includes/admin/class-assistant.php:426
+msgid "Get recommendations"
+msgstr "Obtenir des recommandations"
+
+#: includes/admin/class-assistant.php:465
+msgid "There are no problems on record. Analyze the content first."
+msgstr "Aucun problème n’est enregistré. Analysez d’abord le contenu."
+
+#: includes/admin/class-assistant.php:531
+msgid "See the problem"
+msgstr "Voir le problème"
+
+#. translators: %s: date
+#: includes/admin/class-assistant.php:533
+#, php-format
+msgid "Written by AI on %s. Check each step before applying it."
+msgstr "Rédigé par IA le %s. Vérifiez chaque étape avant de l’appliquer."
 
 #. translators: %d: number of canonical tags
 #: includes/admin/class-audit.php:73
@@ -158,531 +265,557 @@ msgstr "Balisage répété : %s."
 msgid "The markup says %s and that amount does not appear on the product page."
 msgstr "Le balisage indique %s et ce montant n’apparaît pas sur la fiche."
 
-#: includes/admin/class-audit.php:92
+#: includes/admin/class-audit.php:108
 msgid "Search engine visibility"
 msgstr "Visibilité dans les moteurs"
 
-#: includes/admin/class-audit.php:92
+#: includes/admin/class-audit.php:108
 msgid "WordPress allows indexing."
 msgstr "WordPress autorise l’indexation."
 
-#: includes/admin/class-audit.php:92
+#: includes/admin/class-audit.php:108
 msgid "WordPress is asking search engines not to index the site. Uncheck it before publishing."
 msgstr "WordPress demande aux moteurs de ne pas indexer le site. Décochez l’option avant de publier."
 
-#: includes/admin/class-audit.php:93
+#: includes/admin/class-audit.php:109
 msgid "Not checked in a local environment."
 msgstr "Non vérifié dans un environnement local."
 
-#: includes/admin/class-audit.php:93
+#: includes/admin/class-audit.php:109
 msgid "The site uses a secure connection."
 msgstr "Le site utilise une connexion sécurisée."
 
-#: includes/admin/class-audit.php:93
+#: includes/admin/class-audit.php:109
 msgid "The site address uses http://. Install the certificate and change both URLs to https://."
 msgstr "L’adresse du site utilise http://. Installez le certificat et passez les deux URL en https://."
 
-#: includes/admin/class-audit.php:94
+#: includes/admin/class-audit.php:110
 msgid "Permalinks"
 msgstr "Permaliens"
 
-#: includes/admin/class-audit.php:94
+#: includes/admin/class-audit.php:110
 msgid "URLs are readable."
 msgstr "Les URL sont lisibles."
 
-#: includes/admin/class-audit.php:94
+#: includes/admin/class-audit.php:110
 msgid "URLs use ?p=123. Choose a structure with the name of the content."
 msgstr "Les URL utilisent ?p=123. Choisissez une structure avec le nom du contenu."
 
-#: includes/admin/class-audit.php:95
+#: includes/admin/class-audit.php:111
 msgid "PHP version"
 msgstr "Version de PHP"
 
 #. translators: %s: PHP version
-#: includes/admin/class-audit.php:95
+#: includes/admin/class-audit.php:111
 #, php-format
 msgid "PHP %s is outdated. Ask your hosting provider for a newer version."
 msgstr "PHP %s est ancien. Demandez à votre hébergeur une version plus récente."
 
-#: includes/admin/class-audit.php:97
+#: includes/admin/class-audit.php:113
 msgid "A single SEO plugin"
 msgstr "Une seule extension SEO"
 
-#: includes/admin/class-audit.php:97
+#: includes/admin/class-audit.php:113
 msgid "No other plugin is writing metadata."
 msgstr "Aucune autre extension n’écrit de métadonnées."
 
 #. translators: %s: plugin name
-#: includes/admin/class-audit.php:97
+#: includes/admin/class-audit.php:113
 #, php-format
 msgid "%s is active. Espx SEO works in compatibility mode and does not output metadata or markup."
 msgstr "%s est active. Espx SEO fonctionne en mode compatible et n’émet ni métas ni balisage."
 
-#: includes/admin/class-audit.php:99
+#: includes/admin/class-audit.php:115
 msgid "WordPress generates it with your rules."
 msgstr "WordPress le génère avec vos règles."
 
-#: includes/admin/class-audit.php:99
+#: includes/admin/class-audit.php:115
 msgid "There is a physical robots.txt file on the server that overrides these settings. Delete it or edit it by hand."
 msgstr "Un fichier robots.txt physique sur le serveur annule ces réglages. Supprimez-le ou modifiez-le à la main."
 
-#: includes/admin/class-audit.php:112
+#: includes/admin/class-audit.php:128
 msgid "Crawling and indexing signals"
 msgstr "Signaux d’exploration et d’indexation"
 
-#: includes/admin/class-audit.php:112
+#: includes/admin/class-audit.php:128
 msgid "robots.txt does not block anything that carries noindex."
 msgstr "robots.txt ne bloque rien qui porte un noindex."
 
 #. translators: %s: list of URL parameters
-#: includes/admin/class-audit.php:112
+#: includes/admin/class-audit.php:128
 #, php-format
 msgid "In robots.txt you block parameters that carry noindex (%s): the search engine won’t be able to read the instruction."
 msgstr "Vous bloquez dans robots.txt des paramètres portant un noindex (%s) : le moteur ne pourra pas lire la consigne."
 
 #. translators: %s: list of URL parameters
-#: includes/admin/class-audit.php:113
+#: includes/admin/class-audit.php:129
 msgid "AI search bots"
 msgstr "Robots de recherche avec IA"
 
-#: includes/admin/class-audit.php:113
+#: includes/admin/class-audit.php:129
 msgid "They can read the website and cite you."
 msgstr "Ils peuvent lire le site et vous citer."
 
-#: includes/admin/class-audit.php:113
+#: includes/admin/class-audit.php:129
 msgid "They are blocked: you can’t be cited in their answers."
 msgstr "Ils sont bloqués : vous ne pourrez pas être cité dans leurs réponses."
 
-#: includes/admin/class-audit.php:118 includes/admin/class-checklist-checks.php:741 includes/admin/class-checklist-checks.php:1303
+#: includes/admin/class-audit.php:134
+#: includes/admin/class-checklist-checks.php:741
+#: includes/admin/class-checklist-checks.php:1303
 msgid "description"
 msgstr "description"
 
-#: includes/admin/class-audit.php:119
+#: includes/admin/class-audit.php:135
 msgid "address"
 msgstr "adresse"
 
-#: includes/admin/class-audit.php:120 includes/admin/class-checklist-checks.php:1305
+#: includes/admin/class-audit.php:136
+#: includes/admin/class-checklist-checks.php:1305
 msgid "phone or email"
 msgstr "téléphone ou e-mail"
 
-#: includes/admin/class-audit.php:121 includes/admin/class-checklist-checks.php:1306
+#: includes/admin/class-audit.php:137
+#: includes/admin/class-checklist-checks.php:1306
 msgid "official profiles"
 msgstr "profils officiels"
 
-#: includes/admin/class-audit.php:122 includes/admin/class-checklist-checks.php:1307
+#: includes/admin/class-audit.php:138
+#: includes/admin/class-checklist-checks.php:1307
 msgid "logo"
 msgstr "logo"
 
-#: includes/admin/class-audit.php:126
+#: includes/admin/class-audit.php:142
 msgid "Company details"
 msgstr "Données de l’entreprise"
 
-#: includes/admin/class-audit.php:126
+#: includes/admin/class-audit.php:142
 msgid "The entity is complete."
 msgstr "L’entité est complète."
 
 #. translators: %s: list of missing data
-#: includes/admin/class-audit.php:126 includes/admin/class-checklist-checks.php:1311 includes/admin/class-checklist-checks.php:1329
+#: includes/admin/class-audit.php:142
+#: includes/admin/class-checklist-checks.php:1311
+#: includes/admin/class-checklist-checks.php:1329
 #, php-format
 msgid "Missing: %s."
 msgstr "Il manque : %s."
 
 #. translators: %s: list of missing data
-#: includes/admin/class-audit.php:127 includes/class-fields.php:72
+#: includes/admin/class-audit.php:143
+#: includes/class-fields.php:72
 msgid "Home page description"
 msgstr "Description de la page d’accueil"
 
-#: includes/admin/class-audit.php:127
+#: includes/admin/class-audit.php:143
 msgid "Written by hand."
 msgstr "Rédigée à la main."
 
-#: includes/admin/class-audit.php:127
+#: includes/admin/class-audit.php:143
 msgid "It is empty: it is improvised from the content."
 msgstr "Elle est vide : elle est improvisée à partir du contenu."
 
-#: includes/admin/class-audit.php:128
+#: includes/admin/class-audit.php:144
 msgid "Legal pages"
 msgstr "Pages légales"
 
-#: includes/admin/class-audit.php:128
+#: includes/admin/class-audit.php:144
 msgid "You have chosen which ones stay out of the index."
 msgstr "Vous avez choisi celles qui restent hors de l’index."
 
-#: includes/admin/class-audit.php:128
+#: includes/admin/class-audit.php:144
 msgid "No legal page carries noindex."
 msgstr "Aucune page légale ne porte de noindex."
 
-#: includes/admin/class-audit.php:131 includes/class-fields.php:600
+#: includes/admin/class-audit.php:147
+#: includes/class-fields.php:609
 msgid "Languages"
 msgstr "Langues"
 
 #. translators: %s: multilingual plugin
-#: includes/admin/class-audit.php:131
+#: includes/admin/class-audit.php:147
 #, php-format
 msgid "%s manages the hreflang tags."
 msgstr "%s gère les balises hreflang."
 
 #. translators: %s: multilingual plugin
-#: includes/admin/class-audit.php:131
+#: includes/admin/class-audit.php:147
 msgid "If you have versions in other languages without a multilingual plugin, enter them on each item."
 msgstr "Si vous avez des versions dans d’autres langues sans extension multilingue, indiquez-les dans chaque contenu."
 
-#: includes/admin/class-audit.php:135
+#: includes/admin/class-audit.php:151
 msgid "Unused plugins"
 msgstr "Extensions inutilisées"
 
-#: includes/admin/class-audit.php:135
+#: includes/admin/class-audit.php:151
 msgid "There are no inactive plugins."
 msgstr "Il n’y a pas d’extension inactive."
 
 #. translators: %s: number of plugins
-#: includes/admin/class-audit.php:135
+#: includes/admin/class-audit.php:151
 #, php-format
 msgid "There is %s inactive plugin. Delete what you don’t need."
 msgid_plural "There are %s inactive plugins. Delete what you don’t need."
 msgstr[0] "Il y a %s extension inactive. Supprimez ce qui ne sert pas."
 msgstr[1] "Il y a %s extensions inactives. Supprimez ce qui ne sert pas."
 
-#: includes/admin/class-audit.php:138 includes/admin/class-audit.php:139
+#: includes/admin/class-audit.php:154
+#: includes/admin/class-audit.php:155
 msgid "Cache"
 msgstr "Cache"
 
-#: includes/admin/class-audit.php:138
+#: includes/admin/class-audit.php:154
 msgid "Several cache plugins are active at once. Keep only one."
 msgstr "Plusieurs extensions de cache sont actives à la fois. N’en gardez qu’une."
 
-#: includes/admin/class-audit.php:139
+#: includes/admin/class-audit.php:155
 msgid "A page cache is active."
 msgstr "Un cache de page est actif."
 
-#: includes/admin/class-audit.php:139
+#: includes/admin/class-audit.php:155
 msgid "No page cache was detected. Check with your hosting provider: it may be on the server."
 msgstr "Aucun cache de page détecté. Vérifiez auprès de votre hébergeur : il peut être sur le serveur."
 
-#: includes/admin/class-audit.php:142 includes/class-fields.php:188
+#: includes/admin/class-audit.php:158
+#: includes/class-fields.php:188
 msgid "Returns policy"
 msgstr "Politique de retours"
 
-#: includes/admin/class-audit.php:142
+#: includes/admin/class-audit.php:158
 msgid "Declared in the markup."
 msgstr "Déclarée dans le balisage."
 
-#: includes/admin/class-audit.php:142
+#: includes/admin/class-audit.php:158
 msgid "Not declared: search engines and shopping agents can’t read it."
 msgstr "Non déclarée : les moteurs et agents d’achat ne peuvent pas la lire."
 
-#: includes/admin/class-audit.php:144 includes/class-fields.php:242 includes/class-key-pages.php:49
+#: includes/admin/class-audit.php:160
+#: includes/class-fields.php:242
+#: includes/class-key-pages.php:49
 msgid "Shipping"
 msgstr "Livraison"
 
-#: includes/admin/class-audit.php:144
+#: includes/admin/class-audit.php:160
 msgid "Shipping rates are set up."
 msgstr "Des tarifs de livraison sont configurés."
 
-#: includes/admin/class-audit.php:144
+#: includes/admin/class-audit.php:160
 msgid "There are no shipping zones or declared rates."
 msgstr "Il n’y a ni zone de livraison ni tarif déclaré."
 
-#: includes/admin/class-audit.php:145
+#: includes/admin/class-audit.php:161
 msgid "Product reviews"
 msgstr "Avis sur les produits"
 
-#: includes/admin/class-audit.php:145
+#: includes/admin/class-audit.php:161
 msgid "Turned on."
 msgstr "Activés."
 
-#: includes/admin/class-audit.php:145
+#: includes/admin/class-audit.php:161
 msgid "Turned off in WooCommerce. They add natural language and trust."
 msgstr "Désactivés dans WooCommerce. Ils apportent du langage naturel et de la confiance."
 
-#: includes/admin/class-audit.php:147
+#: includes/admin/class-audit.php:163
 msgid "Back-in-stock alert"
 msgstr "Alerte de réassort"
 
-#: includes/admin/class-audit.php:147
+#: includes/admin/class-audit.php:163
 msgid "WooCommerce notifies customers when stock returns."
 msgstr "WooCommerce prévient les clients au retour du stock."
 
-#: includes/admin/class-audit.php:147
+#: includes/admin/class-audit.php:163
 msgid "WooCommerce includes a form to notify customers of restocking. Turn it on to capture that demand."
 msgstr "WooCommerce inclut un formulaire d’alerte de réassort. Activez-le pour capter cette demande."
 
-#: includes/admin/class-audit.php:151
+#: includes/admin/class-audit.php:167
 msgid "Incomplete strategic facet"
 msgstr "Facette stratégique incomplète"
 
 #. translators: %s: page path
-#: includes/admin/class-audit.php:151
+#: includes/admin/class-audit.php:167
 #, php-format
 msgid "%s needs its own title, description and text to justify being indexed."
 msgstr "%s a besoin d’un titre, d’une description et d’un texte propres pour justifier son indexation."
 
-#: includes/admin/class-audit.php:186 includes/admin/class-audit.php:903
+#: includes/admin/class-audit.php:202
+#: includes/admin/class-audit.php:915
 msgid "Could be better"
 msgstr "À améliorer"
 
-#: includes/admin/class-audit.php:187 includes/admin/class-audit.php:902
+#: includes/admin/class-audit.php:203
+#: includes/admin/class-audit.php:914
 msgid "Urgent"
 msgstr "Urgent"
 
-#: includes/admin/class-audit.php:188
+#: includes/admin/class-audit.php:204
 msgid "Info"
 msgstr "Info"
 
-#: includes/admin/class-audit.php:192
+#: includes/admin/class-audit.php:208
 msgid "Fix"
 msgstr "Résoudre"
 
-#: includes/admin/class-audit.php:207
+#: includes/admin/class-audit.php:223
 msgid "Title over 60 characters"
 msgstr "Titre de plus de 60 caractères"
 
-#: includes/admin/class-audit.php:208
+#: includes/admin/class-audit.php:224
 msgid "Title under 25 characters"
 msgstr "Titre de moins de 25 caractères"
 
-#: includes/admin/class-audit.php:209
+#: includes/admin/class-audit.php:225
 msgid "Title repeated on another URL"
 msgstr "Titre répété sur une autre URL"
 
-#: includes/admin/class-audit.php:210
+#: includes/admin/class-audit.php:226
 msgid "No meta description"
 msgstr "Sans méta description"
 
-#: includes/admin/class-audit.php:211
+#: includes/admin/class-audit.php:227
 msgid "Description over 160 characters"
 msgstr "Description de plus de 160 caractères"
 
-#: includes/admin/class-audit.php:212
+#: includes/admin/class-audit.php:228
 msgid "Description under 70 characters"
 msgstr "Description de moins de 70 caractères"
 
-#: includes/admin/class-audit.php:213
+#: includes/admin/class-audit.php:229
 msgid "Description repeated on another URL"
 msgstr "Description répétée sur une autre URL"
 
-#: includes/admin/class-audit.php:214
+#: includes/admin/class-audit.php:230
 msgid "Repeated keyword: possible cannibalization"
 msgstr "Mot-clé répété : cannibalisation possible"
 
-#: includes/admin/class-audit.php:215
+#: includes/admin/class-audit.php:231
 msgid "The keyword does not appear in the title"
 msgstr "Le mot-clé n’apparaît pas dans le titre"
 
-#: includes/admin/class-audit.php:216
+#: includes/admin/class-audit.php:232
 msgid "Thin content"
 msgstr "Contenu pauvre"
 
-#: includes/admin/class-audit.php:217
+#: includes/admin/class-audit.php:233
 msgid "Text identical to another URL"
 msgstr "Texte identique à celui d’une autre URL"
 
-#: includes/admin/class-audit.php:218
+#: includes/admin/class-audit.php:234
 msgid "It has an H1 within the content besides the title"
 msgstr "Contient un H1 en plus du titre"
 
-#: includes/admin/class-audit.php:219
+#: includes/admin/class-audit.php:235
 msgid "Jumps in the heading hierarchy"
 msgstr "Sauts dans la hiérarchie des titres"
 
-#: includes/admin/class-audit.php:220
+#: includes/admin/class-audit.php:236
 msgid "Empty headings"
 msgstr "Titres vides"
 
-#: includes/admin/class-audit.php:221
+#: includes/admin/class-audit.php:237
 msgid "Long text without headings"
 msgstr "Texte long sans titres"
 
-#: includes/admin/class-audit.php:222
+#: includes/admin/class-audit.php:238
 msgid "Paragraphs over 150 words, hard to extract"
 msgstr "Paragraphes de plus de 150 mots, difficiles à extraire"
 
-#: includes/admin/class-audit.php:223
+#: includes/admin/class-audit.php:239
 msgid "Images without alt text in the content"
 msgstr "Images sans texte alternatif dans le contenu"
 
-#: includes/admin/class-audit.php:224
+#: includes/admin/class-audit.php:240
 msgid "Links with generic text (“click here”, “see more”)"
 msgstr "Liens au texte générique (« cliquez ici », « voir plus »)"
 
-#: includes/admin/class-audit.php:225
+#: includes/admin/class-audit.php:241
 msgid "Links to URLs with filter parameters"
 msgstr "Pointe vers des URL avec paramètres de filtre"
 
-#: includes/admin/class-audit.php:226
+#: includes/admin/class-audit.php:242
 msgid "No internal links from content or menus"
 msgstr "Aucun lien interne depuis les contenus ou les menus"
 
-#: includes/admin/class-audit.php:227
+#: includes/admin/class-audit.php:243
 msgid "Long URL (more than 6 words)"
 msgstr "URL longue (plus de 6 mots)"
 
-#: includes/admin/class-audit.php:228
+#: includes/admin/class-audit.php:244
 msgid "The URL contains a year: each edition would start from scratch"
 msgstr "L’URL contient une année : chaque édition repartirait de zéro"
 
-#: includes/admin/class-audit.php:229
+#: includes/admin/class-audit.php:245
 msgid "The URL contains underscores or encoded characters"
 msgstr "L’URL contient des tirets bas ou des caractères encodés"
 
-#: includes/admin/class-audit.php:230
+#: includes/admin/class-audit.php:246
 msgid "Post not updated for over a year"
 msgstr "Article non mis à jour depuis plus d’un an"
 
-#: includes/admin/class-audit.php:231
+#: includes/admin/class-audit.php:247
 msgid "Vague phrases (“high quality”, “ideal for any occasion”)"
 msgstr "Phrases vagues (« haute qualité », « idéal en toute occasion »)"
 
-#: includes/admin/class-audit.php:232
+#: includes/admin/class-audit.php:248
 msgid "Category with products but no text of its own"
 msgstr "Catégorie avec produits mais sans texte propre"
 
-#: includes/admin/class-audit.php:233
+#: includes/admin/class-audit.php:249
 msgid "Product without an image"
 msgstr "Produit sans image"
 
-#: includes/admin/class-audit.php:234
+#: includes/admin/class-audit.php:250
 msgid "Product with a single image"
 msgstr "Produit avec une seule image"
 
-#: includes/admin/class-audit.php:235
+#: includes/admin/class-audit.php:251
 msgid "Product without a price"
 msgstr "Produit sans prix"
 
-#: includes/admin/class-audit.php:236
+#: includes/admin/class-audit.php:252
 msgid "Product without a short description"
 msgstr "Produit sans description courte"
 
-#: includes/admin/class-audit.php:237
+#: includes/admin/class-audit.php:253
 msgid "Product without a category"
 msgstr "Produit sans catégorie"
 
-#: includes/admin/class-audit.php:238
+#: includes/admin/class-audit.php:254
 msgid "Product without a brand"
 msgstr "Produit sans marque"
 
-#: includes/admin/class-audit.php:239
+#: includes/admin/class-audit.php:255
 msgid "Product without GTIN or MPN"
 msgstr "Produit sans GTIN ni MPN"
 
-#: includes/admin/class-audit.php:240
+#: includes/admin/class-audit.php:256
 msgid "Product with fewer than two visible attributes"
 msgstr "Produit avec moins de deux attributs visibles"
 
-#: includes/admin/class-audit.php:241
+#: includes/admin/class-audit.php:257
 msgid "No quotable summary (what it is, who it is for)"
 msgstr "Sans résumé citable (ce que c’est, pour qui)"
 
-#: includes/admin/class-audit.php:242
+#: includes/admin/class-audit.php:258
 msgid "Out of stock without saying whether it will be restocked or retired"
 msgstr "Épuisé sans indiquer s’il sera réassorti ou retiré"
 
-#: includes/admin/class-audit.php:710
+#: includes/admin/class-audit.php:726
 msgid "External URL"
 msgstr "URL externe"
 
-#: includes/admin/class-audit.php:710 includes/admin/class-reader.php:63
+#: includes/admin/class-audit.php:726
+#: includes/admin/class-reader.php:63
 msgid "Only addresses on this site can be inspected."
 msgstr "Seules les adresses de ce site peuvent être inspectées."
 
-#: includes/admin/class-audit.php:722
+#: includes/admin/class-audit.php:738
 msgid "No response"
 msgstr "Sans réponse"
 
-#: includes/admin/class-audit.php:725 includes/class-fields.php:576
+#: includes/admin/class-audit.php:741
+#: includes/class-fields.php:585
 msgid "Response"
 msgstr "Réponse"
 
 #. translators: 1: HTTP status code, 2: destination URL
-#: includes/admin/class-audit.php:725
+#: includes/admin/class-audit.php:741
 #, php-format
 msgid "Code %1$d to %2$s."
 msgstr "Code %1$d vers %2$s."
 
 #. translators: 1: HTTP status code, 2: destination URL
-#: includes/admin/class-audit.php:725
+#: includes/admin/class-audit.php:741
 #, php-format
 msgid "Code %d."
 msgstr "Code %d."
 
 #. translators: %d: number of times
-#: includes/admin/class-audit.php:758
+#: includes/admin/class-audit.php:774
 #, php-format
 msgid "It appears %d times: another plugin or the theme is writing it too."
 msgstr "Apparaît %d fois : une autre extension ou le thème l’écrit aussi."
 
 #. translators: %d: number of times
-#: includes/admin/class-audit.php:758 includes/admin/class-audit.php:773
+#: includes/admin/class-audit.php:774
+#: includes/admin/class-audit.php:789
 msgid "It is not on the page."
 msgstr "Absent de la page."
 
 #. translators: 1: text, 2: number of characters
-#: includes/admin/class-audit.php:761
+#: includes/admin/class-audit.php:777
 #, php-format
 msgid "“%1$s” (%2$d characters)"
 msgstr "« %1$s » (%2$d caractères)"
 
-#: includes/admin/class-audit.php:763 includes/admin/class-bulk.php:105 includes/class-fields.php:592
+#: includes/admin/class-audit.php:779
+#: includes/admin/class-bulk.php:105
+#: includes/class-fields.php:601
 msgid "Title"
 msgstr "Titre"
 
-#: includes/admin/class-audit.php:764 includes/class-fields.php:125 includes/class-fields.php:431
+#: includes/admin/class-audit.php:780
+#: includes/class-fields.php:125
+#: includes/class-fields.php:440
 msgid "Meta description"
 msgstr "Méta description"
 
-#: includes/admin/class-audit.php:768 includes/class-fields.php:90 includes/class-fields.php:437
+#: includes/admin/class-audit.php:784
+#: includes/class-fields.php:90
+#: includes/class-fields.php:446
 msgid "Indexing"
 msgstr "Indexation"
 
-#: includes/admin/class-audit.php:768
+#: includes/admin/class-audit.php:784
 msgid "It carries noindex. Check that this is what you want."
 msgstr "Porte un noindex. Vérifiez que c’est voulu."
 
-#: includes/admin/class-audit.php:768
+#: includes/admin/class-audit.php:784
 msgid "It can be indexed."
 msgstr "Peut être indexée."
 
-#: includes/admin/class-audit.php:771 includes/admin/class-audit.php:773 includes/admin/class-audit.php:776
+#: includes/admin/class-audit.php:787
+#: includes/admin/class-audit.php:789
+#: includes/admin/class-audit.php:792
 msgid "Canonical"
 msgstr "Canonical"
 
-#: includes/admin/class-audit.php:773
+#: includes/admin/class-audit.php:789
 msgid "None, which is correct on a page with noindex."
 msgstr "Absent, ce qui est correct sur une page en noindex."
 
-#: includes/admin/class-audit.php:776
+#: includes/admin/class-audit.php:792
 msgid "It points to itself."
 msgstr "Pointe vers elle-même."
 
 #. translators: %s: URL
-#: includes/admin/class-audit.php:776
+#: includes/admin/class-audit.php:792
 #, php-format
 msgid "It points to another URL: %s"
 msgstr "Pointe vers une autre URL : %s"
 
 #. translators: %s: heading text
-#: includes/admin/class-audit.php:780
+#: includes/admin/class-audit.php:796
 #, php-format
 msgid "“%s”"
 msgstr "« %s »"
 
 #. translators: %s: heading text
-#: includes/admin/class-audit.php:780
+#: includes/admin/class-audit.php:796
 #, php-format
 msgid "There are %1$d H1 headings: %2$s"
 msgstr "Il y a %1$d H1 : %2$s"
 
 #. translators: 1: number of H1 headings, 2: their texts
-#: includes/admin/class-audit.php:780
+#: includes/admin/class-audit.php:796
 msgid "There is no H1."
 msgstr "Il n’y a pas de H1."
 
-#: includes/admin/class-audit.php:788
+#: includes/admin/class-audit.php:804
 msgid "Heading hierarchy"
 msgstr "Hiérarchie des titres"
 
 #. translators: %d: number of skipped levels
-#: includes/admin/class-audit.php:788
+#: includes/admin/class-audit.php:804
 #, php-format
 msgid "There is %d skipped level."
 msgid_plural "There are %d skipped levels."
@@ -690,16 +823,17 @@ msgstr[0] "Il y a %d saut de niveau."
 msgstr[1] "Il y a %d sauts de niveau."
 
 #. translators: %d: number of skipped levels
-#: includes/admin/class-audit.php:788
+#: includes/admin/class-audit.php:804
 msgid "No skipped levels."
 msgstr "Aucun saut de niveau."
 
-#: includes/admin/class-audit.php:791 includes/class-fields.php:303
+#: includes/admin/class-audit.php:807
+#: includes/class-fields.php:303
 msgid "Images"
 msgstr "Images"
 
 #. translators: %d: number of images
-#: includes/admin/class-audit.php:791
+#: includes/admin/class-audit.php:807
 #, php-format
 msgid "%d image without an alt attribute."
 msgid_plural "%d images without an alt attribute."
@@ -707,138 +841,151 @@ msgstr[0] "%d image sans attribut alt."
 msgstr[1] "%d images sans attribut alt."
 
 #. translators: %d: number of images
-#: includes/admin/class-audit.php:791
+#: includes/admin/class-audit.php:807
 msgid "They all have an alt attribute."
 msgstr "Toutes ont un attribut alt."
 
-#: includes/admin/class-audit.php:798
+#: includes/admin/class-audit.php:814
 msgid "Links"
 msgstr "Liens"
 
 #. translators: 1: internal links, 2: links with generic text
-#: includes/admin/class-audit.php:798
+#: includes/admin/class-audit.php:814
 #, php-format
 msgid "Internal links: %1$d. With generic text: %2$d."
 msgstr "Liens internes : %1$d. Avec un texte générique : %2$d."
 
 #. translators: 1: internal links, 2: links with generic text
-#: includes/admin/class-audit.php:798
+#: includes/admin/class-audit.php:814
 #, php-format
 msgid "Internal links: %d. All with descriptive text."
 msgstr "Liens internes : %d. Tous avec un texte descriptif."
 
-#: includes/admin/class-audit.php:829 includes/class-fields.php:247
+#: includes/admin/class-audit.php:845
+#: includes/class-fields.php:247
 msgid "Structured data"
 msgstr "Données structurées"
 
-#: includes/admin/class-audit.php:831
+#: includes/admin/class-audit.php:847
 msgid "Markup types"
 msgstr "Types de balisage"
 
-#: includes/admin/class-audit.php:831
+#: includes/admin/class-audit.php:847
 msgid "There is no structured data."
 msgstr "Il n’y a pas de données structurées."
 
-#: includes/admin/class-audit.php:838
+#: includes/admin/class-audit.php:854
 msgid "Consistent price"
 msgstr "Prix cohérent"
 
-#: includes/admin/class-audit.php:838
+#: includes/admin/class-audit.php:854
 msgid "The markup and the page show the same price."
 msgstr "Le balisage et la page affichent le même prix."
 
-#: includes/admin/class-audit.php:848
+#: includes/admin/class-audit.php:864
 msgid "Third-party resources"
 msgstr "Ressources tierces"
 
-#: includes/admin/class-audit.php:848
+#: includes/admin/class-audit.php:864
 msgid "None."
 msgstr "Aucune."
 
-#: includes/admin/class-audit.php:850
+#: includes/admin/class-audit.php:866
 msgid "HTML size"
 msgstr "Poids du HTML"
 
 #. translators: %s: size in kilobytes
-#: includes/admin/class-audit.php:850
+#: includes/admin/class-audit.php:866
 #, php-format
 msgid "%s KB."
 msgstr "%s Ko."
 
-#: includes/admin/class-audit.php:852
+#: includes/admin/class-audit.php:868
 msgid "Content without JavaScript"
 msgstr "Contenu sans JavaScript"
 
 #. translators: %d: number of words
-#: includes/admin/class-audit.php:852
+#: includes/admin/class-audit.php:868
 #, php-format
 msgid "%d readable words in the initial HTML."
 msgstr "%d mots lisibles dans le HTML initial."
 
-#: includes/admin/class-audit.php:865 includes/admin/class-menu.php:40
+#: includes/admin/class-audit.php:881
+#: includes/admin/class-menu.php:40
 msgid "Audit"
 msgstr "Audit"
 
-#: includes/admin/class-audit.php:867
+#: includes/admin/class-audit.php:883
 msgid "Inspect a URL"
 msgstr "Inspecter une URL"
 
-#: includes/admin/class-audit.php:867
+#: includes/admin/class-audit.php:883
 msgid "Downloads the page as a search engine would and checks the final HTML, not the settings."
 msgstr "Télécharge la page comme un moteur et vérifie le HTML final, pas les réglages."
 
-#: includes/admin/class-audit.php:867
+#: includes/admin/class-audit.php:883
 msgid "Inspect"
 msgstr "Inspecter"
 
-#: includes/admin/class-audit.php:873 includes/admin/class-audit.php:884 includes/admin/class-bulk.php:92 includes/admin/class-bulk.php:99
+#: includes/admin/class-audit.php:890
+#: includes/admin/class-audit.php:896
+#: includes/admin/class-bulk.php:92
+#: includes/admin/class-bulk.php:99
 msgid "Content"
 msgstr "Contenu"
 
-#: includes/admin/class-audit.php:873
+#: includes/admin/class-audit.php:890
 msgid "It has not been analyzed yet."
 msgstr "Pas encore analysé."
 
 #. translators: 1: date, 2: number of items
-#: includes/admin/class-audit.php:873
+#: includes/admin/class-audit.php:890
 #, php-format
 msgid "Last analysis: %1$s, %2$s items."
 msgstr "Dernière analyse : %1$s, %2$s éléments."
 
 #. translators: 1: date, 2: number of items
-#: includes/admin/class-audit.php:873 includes/admin/class-checklist-items.php:362
+#: includes/admin/class-audit.php:890
+#: includes/admin/class-checklist-items.php:362
 msgid "Analyze all content"
 msgstr "Analyser tout le contenu"
 
-#: includes/admin/class-audit.php:884
+#: includes/admin/class-audit.php:896
 msgid "Back to the list"
 msgstr "Retour à la liste"
 
-#: includes/admin/class-audit.php:884 includes/admin/class-tools.php:54 includes/admin/class-tools.php:62 includes/admin/class-tools.php:192
+#: includes/admin/class-audit.php:896
+#: includes/admin/class-tools.php:54
+#: includes/admin/class-tools.php:62
+#: includes/admin/class-tools.php:192
 msgid "Type"
 msgstr "Type"
 
-#: includes/admin/class-audit.php:884 includes/admin/class-bulk.php:99 includes/admin/class-bulk.php:107
+#: includes/admin/class-audit.php:896
+#: includes/admin/class-bulk.php:99
+#: includes/admin/class-bulk.php:107
 msgid "Keyword"
 msgstr "Mot-clé"
 
-#: includes/admin/class-audit.php:889
+#: includes/admin/class-audit.php:901
 msgid "View"
 msgstr "Voir"
 
-#: includes/admin/class-audit.php:889 includes/admin/class-bulk.php:104
+#: includes/admin/class-audit.php:901
+#: includes/admin/class-bulk.php:104
 msgid "(no title)"
 msgstr "(sans titre)"
 
-#: includes/admin/class-audit.php:911
+#: includes/admin/class-audit.php:923
 msgid "No problems were found."
 msgstr "Aucun problème trouvé."
 
-#: includes/admin/class-audit.php:913
+#: includes/admin/class-audit.php:925
 msgid "Site"
 msgstr "Site"
 
-#: includes/admin/class-bulk.php:91 includes/admin/class-menu.php:41
+#: includes/admin/class-bulk.php:91
+#: includes/admin/class-menu.php:41
 msgid "Bulk editor"
 msgstr "Éditeur en masse"
 
@@ -862,7 +1009,8 @@ msgstr "Afficher"
 msgid "Title and description"
 msgstr "Titre et description"
 
-#: includes/admin/class-bulk.php:106 includes/class-fields.php:593
+#: includes/admin/class-bulk.php:106
+#: includes/class-fields.php:602
 msgid "Description"
 msgstr "Description"
 
@@ -870,7 +1018,9 @@ msgstr "Description"
 msgid "Intent"
 msgstr "Intention"
 
-#: includes/admin/class-bulk.php:110 includes/admin/class-checklist.php:191 includes/admin/class-checklist.php:322
+#: includes/admin/class-bulk.php:110
+#: includes/admin/class-checklist.php:191
+#: includes/admin/class-checklist.php:322
 msgid "Phase"
 msgstr "Phase"
 
@@ -904,12 +1054,15 @@ msgstr "Il n’y a pas encore de contenu de ce type."
 msgid "“%1$s” responds with an error %2$d."
 msgstr "« %1$s » répond avec une erreur %2$d."
 
-#: includes/admin/class-checklist-checks.php:458 includes/admin/class-checklist-checks.php:655 includes/admin/class-checklist-checks.php:767
+#: includes/admin/class-checklist-checks.php:458
+#: includes/admin/class-checklist-checks.php:655
+#: includes/admin/class-checklist-checks.php:767
 msgid "No data yet: press “Check the website”."
 msgstr "Donnée manquante : cliquez sur « Vérifier le site »."
 
 #. translators: 1: page path, 2: error or HTTP status code
-#: includes/admin/class-checklist-checks.php:462 includes/admin/class-reader.php:77
+#: includes/admin/class-checklist-checks.php:462
+#: includes/admin/class-reader.php:77
 #, php-format
 msgid "Could not download %1$s: %2$s"
 msgstr "Impossible de télécharger %1$s : %2$s"
@@ -1679,7 +1832,8 @@ msgstr "Le flux est actif. Marquez-la comme faite quand Merchant Center l’aura
 msgid "The feed is off."
 msgstr "Le flux est désactivé."
 
-#: includes/admin/class-checklist-checks.php:1304 includes/admin/class-checklist-checks.php:1468
+#: includes/admin/class-checklist-checks.php:1304
+#: includes/admin/class-checklist-checks.php:1468
 msgid "town or city"
 msgstr "ville"
 
@@ -1885,7 +2039,8 @@ msgstr "Architecture et maillage"
 msgid "Crawling, indexing and URLs"
 msgstr "Exploration, indexation et URL"
 
-#: includes/admin/class-checklist-items.php:75 includes/class-fields.php:314
+#: includes/admin/class-checklist-items.php:75
+#: includes/class-fields.php:314
 msgid "Performance"
 msgstr "Performances"
 
@@ -3605,7 +3760,8 @@ msgstr "Choisissez les trois tâches à plus fort impact et moindre effort pour 
 msgid "Not met"
 msgstr "Non conforme"
 
-#: includes/admin/class-checklist.php:67 includes/admin/class-checklist.php:230
+#: includes/admin/class-checklist.php:67
+#: includes/admin/class-checklist.php:230
 msgid "Pending"
 msgstr "À faire"
 
@@ -3613,11 +3769,13 @@ msgstr "À faire"
 msgid "Met, awaiting your approval"
 msgstr "Conforme, à valider par vous"
 
-#: includes/admin/class-checklist.php:69 includes/admin/class-checklist.php:231
+#: includes/admin/class-checklist.php:69
+#: includes/admin/class-checklist.php:231
 msgid "Done"
 msgstr "Fait"
 
-#: includes/admin/class-checklist.php:70 includes/admin/class-checklist.php:232
+#: includes/admin/class-checklist.php:70
+#: includes/admin/class-checklist.php:232
 msgid "Not applicable"
 msgstr "Sans objet"
 
@@ -3660,7 +3818,8 @@ msgstr "Voir les %d à faire"
 msgid "Phase completed."
 msgstr "Phase terminée."
 
-#: includes/admin/class-checklist.php:184 includes/admin/class-menu.php:38
+#: includes/admin/class-checklist.php:184
+#: includes/admin/class-menu.php:38
 msgid "Checklist"
 msgstr "Checklist"
 
@@ -3736,7 +3895,8 @@ msgstr "À revoir tous les %d jours"
 msgid "It can’t be checked from the website"
 msgstr "Impossible à vérifier depuis le site"
 
-#: includes/admin/class-checklist.php:227 includes/admin/class-form.php:44
+#: includes/admin/class-checklist.php:227
+#: includes/admin/class-form.php:44
 msgid "Ebook volume and page"
 msgstr "Volume et page de l’ebook"
 
@@ -3746,7 +3906,8 @@ msgstr "Volume et page de l’ebook"
 msgid "Status of “%s”"
 msgstr "État de « %s »"
 
-#: includes/admin/class-checklist.php:236 includes/admin/class-checklist.php:322
+#: includes/admin/class-checklist.php:236
+#: includes/admin/class-checklist.php:322
 msgid "Notes"
 msgstr "Notes"
 
@@ -3776,7 +3937,9 @@ msgstr "Résultat de la vérification"
 msgid "Steps"
 msgstr "Étapes"
 
-#: includes/admin/class-checklist.php:322 includes/admin/class-reader.php:206 includes/admin/class-tools.php:162
+#: includes/admin/class-checklist.php:322
+#: includes/admin/class-reader.php:206
+#: includes/admin/class-tools.php:162
 msgid "Date"
 msgstr "Date"
 
@@ -3784,7 +3947,8 @@ msgstr "Date"
 msgid "Ebook"
 msgstr "Ebook"
 
-#: includes/admin/class-form.php:164 includes/admin/class-tools.php:54
+#: includes/admin/class-form.php:164
+#: includes/admin/class-tools.php:54
 msgid "Add"
 msgstr "Ajouter"
 
@@ -3792,27 +3956,34 @@ msgstr "Ajouter"
 msgid "Remove"
 msgstr "Retirer"
 
-#: includes/admin/class-menu.php:27 includes/admin/class-menu.php:39 includes/admin/class-menu.php:176
+#: includes/admin/class-menu.php:27
+#: includes/admin/class-menu.php:39
+#: includes/admin/class-menu.php:181
 msgid "Settings"
 msgstr "Réglages"
 
-#: includes/admin/class-menu.php:37 includes/admin/class-menu.php:255
+#: includes/admin/class-menu.php:37
+#: includes/admin/class-menu.php:263
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
-#: includes/admin/class-menu.php:42 includes/admin/class-tools.php:50
+#: includes/admin/class-menu.php:42
+#: includes/admin/class-tools.php:50
 msgid "Redirects"
 msgstr "Redirections"
 
-#: includes/admin/class-menu.php:43 includes/admin/class-tools.php:155
+#: includes/admin/class-menu.php:43
+#: includes/admin/class-tools.php:155
 msgid "Measurements"
 msgstr "Mesures"
 
-#: includes/admin/class-menu.php:44 includes/admin/class-tools.php:297
+#: includes/admin/class-menu.php:44
+#: includes/admin/class-tools.php:297
 msgid "Tools"
 msgstr "Outils"
 
 #: includes/admin/class-menu.php:77
+#: includes/admin/class-site-editor.php:109
 msgid "invalid response"
 msgstr "réponse non valide"
 
@@ -3865,87 +4036,112 @@ msgstr "Page {done} sur {total}…"
 
 #. translators: {done} and {total} are replaced by numbers; keep them as they are
 #: includes/admin/class-menu.php:88
+#: includes/admin/class-site-editor.php:106
+msgid "Asking the AI… it can take up to a minute."
+msgstr "Consultation de l’IA… cela peut prendre jusqu’à une minute."
+
+#: includes/admin/class-menu.php:89
+msgid "Proposals ready. Review them before using them."
+msgstr "Propositions prêtes. Relisez-les avant de les utiliser."
+
+#: includes/admin/class-menu.php:90
+#: includes/admin/class-site-editor.php:107
+msgid "Use"
+msgstr "Utiliser"
+
+#: includes/admin/class-menu.php:91
+#: includes/admin/class-site-editor.php:108
+msgid "Discard"
+msgstr "Ignorer"
+
+#: includes/admin/class-menu.php:92
+msgid "Proposal"
+msgstr "Proposition"
+
+#. translators: keep {error} as it is
+#: includes/admin/class-menu.php:93
 msgid "The check has stopped ({error}). Try again."
 msgstr "La vérification s’est arrêtée ({error}). Réessayez."
 
-#: includes/admin/class-menu.php:102
+#: includes/admin/class-menu.php:107
 msgid "Espx SEO sections"
 msgstr "Sections d’Espx SEO"
 
-#: includes/admin/class-menu.php:141 includes/admin/class-tools.php:369
+#: includes/admin/class-menu.php:146
+#: includes/admin/class-tools.php:369
 msgid "You are not allowed to do this."
 msgstr "Vous n’avez pas l’autorisation de faire cela."
 
 #. translators: %s: plugin name
-#: includes/admin/class-menu.php:178
+#: includes/admin/class-menu.php:183
 #, php-format
 msgid "Compatibility mode with %s."
 msgstr "Mode compatible avec %s."
 
 #. translators: %s: plugin name
-#: includes/admin/class-menu.php:178
+#: includes/admin/class-menu.php:183
 msgid "While it is active, Espx SEO does not output titles, canonicals, a sitemap or site markup, to avoid duplicating them. Everything else works."
 msgstr "Tant qu’elle est active, Espx SEO n’émet ni titres, ni canonical, ni sitemap, ni balisage du site, pour ne pas les dupliquer. Le reste fonctionne."
 
-#: includes/admin/class-menu.php:178
+#: includes/admin/class-menu.php:183
 msgid "Import its data in Tools and then deactivate it"
 msgstr "Importez ses données dans Outils, puis désactivez-la"
 
-#: includes/admin/class-menu.php:180
+#: includes/admin/class-menu.php:185
 msgid "Settings groups"
 msgstr "Groupes de réglages"
 
-#: includes/admin/class-menu.php:191
+#: includes/admin/class-menu.php:196
 msgid "Current result"
 msgstr "Résultat actuel"
 
-#: includes/admin/class-menu.php:191
+#: includes/admin/class-menu.php:196
 msgid "View robots.txt"
 msgstr "Voir robots.txt"
 
-#: includes/admin/class-menu.php:191
+#: includes/admin/class-menu.php:196
 msgid "View sitemap"
 msgstr "Voir le sitemap"
 
-#: includes/admin/class-menu.php:193
+#: includes/admin/class-menu.php:198
 msgid "View key file"
 msgstr "Voir le fichier de la clé"
 
-#: includes/admin/class-menu.php:197
+#: includes/admin/class-menu.php:205
 msgid "Feed address:"
 msgstr "Adresse du flux :"
 
-#: includes/admin/class-menu.php:199
+#: includes/admin/class-menu.php:207
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
 #. translators: %s: list of field names
-#: includes/admin/class-menu.php:223
+#: includes/admin/class-menu.php:231
 #, php-format
 msgid "Changes saved, except %s: the address must be on this website."
 msgstr "Modifications enregistrées, sauf %s : l’adresse doit être de ce site."
 
-#: includes/admin/class-menu.php:225
+#: includes/admin/class-menu.php:233
 msgid "Changes saved. If you use page caching, clear it to see them on the website."
 msgstr "Modifications enregistrées. Si vous utilisez un cache de page, videz-le pour les voir sur le site."
 
-#: includes/admin/class-menu.php:260
+#: includes/admin/class-menu.php:268
 msgid "out of 100 in site checks"
 msgstr "sur 100 aux vérifications du site"
 
-#: includes/admin/class-menu.php:262
+#: includes/admin/class-menu.php:270
 msgid "What to fix first"
 msgstr "À résoudre en premier"
 
-#: includes/admin/class-menu.php:266
+#: includes/admin/class-menu.php:274
 msgid "See all checks and analyze the content"
 msgstr "Voir toutes les vérifications et analyser le contenu"
 
-#: includes/admin/class-menu.php:268
+#: includes/admin/class-menu.php:276
 msgid "The site’s foundations are in order"
 msgstr "Les bases du site sont en ordre"
 
-#: includes/admin/class-menu.php:268
+#: includes/admin/class-menu.php:276
 msgid "Now analyze the content"
 msgstr "Analysez maintenant le contenu"
 
@@ -3958,16 +4154,16 @@ msgid "has data"
 msgstr "rempli"
 
 #. translators: %s: date
-#: includes/admin/class-metabox.php:103
+#: includes/admin/class-metabox.php:104
 #, php-format
 msgid "Scheduled redirect: %s."
 msgstr "Redirection programmée : %s."
 
-#: includes/admin/class-metabox.php:190
+#: includes/admin/class-metabox.php:191
 msgid "Authorship (Espx SEO)"
 msgstr "Auteur (Espx SEO)"
 
-#: includes/admin/class-metabox.php:190
+#: includes/admin/class-metabox.php:191
 msgid "Used in the author box and in the structured data. The biography is the “Biographical Info” field."
 msgstr "Utilisé dans l’encadré auteur et les données structurées. La biographie est le champ « Renseignements biographiques »."
 
@@ -3989,7 +4185,8 @@ msgstr "Texte principal"
 msgid "%d words without running JavaScript, menus and footer aside."
 msgstr "%d mots sans exécuter JavaScript, hors menus et pied de page."
 
-#: includes/admin/class-reader.php:198 includes/admin/class-reader.php:200
+#: includes/admin/class-reader.php:198
+#: includes/admin/class-reader.php:200
 msgid "Opening"
 msgstr "Début"
 
@@ -4037,7 +4234,9 @@ msgstr "Auteur"
 msgid "The article is not signed."
 msgstr "L’article n’est pas signé."
 
-#: includes/admin/class-reader.php:209 includes/class-fields.php:550 includes/modules/class-content.php:574
+#: includes/admin/class-reader.php:209
+#: includes/class-fields.php:559
+#: includes/modules/class-content.php:574
 msgid "Sources"
 msgstr "Sources"
 
@@ -4052,7 +4251,7 @@ msgstr "Liens vers d’autres sites : %d."
 msgid "It cites no other website. If you give figures or facts that aren’t yours, link to the source."
 msgstr "Il ne cite aucun autre site. Si vous donnez des chiffres ou des faits qui ne sont pas de vous, faites un lien vers la source."
 
-#: includes/admin/class-site-editor.php:101
+#: includes/admin/class-site-editor.php:111
 msgid "All the SEO fields"
 msgstr "Tous les champs SEO"
 
@@ -4072,7 +4271,8 @@ msgstr "Ancienne URL"
 msgid "/old/ or /old-blog/*"
 msgstr "/ancienne/ ou /ancien-blog/*"
 
-#: includes/admin/class-tools.php:54 includes/admin/class-tools.php:62
+#: includes/admin/class-tools.php:54
+#: includes/admin/class-tools.php:62
 msgid "Destination"
 msgstr "Destination"
 
@@ -4100,7 +4300,8 @@ msgstr "En importer plusieurs à la fois"
 msgid "One per line: source;destination;code"
 msgstr "Une par ligne : origine;destination;code"
 
-#: includes/admin/class-tools.php:57 includes/admin/class-tools.php:302
+#: includes/admin/class-tools.php:57
+#: includes/admin/class-tools.php:302
 msgid "Import"
 msgstr "Importer"
 
@@ -4108,11 +4309,14 @@ msgstr "Importer"
 msgid "Active rules"
 msgstr "Règles actives"
 
-#: includes/admin/class-tools.php:62 includes/admin/class-tools.php:192
+#: includes/admin/class-tools.php:62
+#: includes/admin/class-tools.php:192
 msgid "Source"
 msgstr "Origine"
 
-#: includes/admin/class-tools.php:62 includes/admin/class-tools.php:78 includes/admin/class-tools.php:192
+#: includes/admin/class-tools.php:62
+#: includes/admin/class-tools.php:78
+#: includes/admin/class-tools.php:192
 msgid "Visits"
 msgstr "Visites"
 
@@ -4144,7 +4348,8 @@ msgstr "Liée depuis"
 msgid "Redirect"
 msgstr "Rediriger"
 
-#: includes/admin/class-tools.php:84 includes/admin/class-tools.php:210
+#: includes/admin/class-tools.php:84
+#: includes/admin/class-tools.php:210
 msgid "Clear log"
 msgstr "Vider le journal"
 
@@ -4188,15 +4393,18 @@ msgstr "Ce qui peut se mesurer depuis votre propre site. Les mentions et la part
 msgid "Targets: LCP up to 2.5 s · INP up to 200 ms · CLS up to 0.1. Data from real Chrome users; if the website has few visits, only lab data will be available."
 msgstr "Objectifs : LCP jusqu’à 2,5 s · INP jusqu’à 200 ms · CLS jusqu’à 0,1. Données d’utilisateurs réels de Chrome ; si le site a peu de visites, il n’y aura que des données de laboratoire."
 
-#: includes/admin/class-tools.php:159 includes/admin/class-tools.php:162
+#: includes/admin/class-tools.php:159
+#: includes/admin/class-tools.php:162
 msgid "Device"
 msgstr "Appareil"
 
-#: includes/admin/class-tools.php:159 includes/admin/class-tools.php:164
+#: includes/admin/class-tools.php:159
+#: includes/admin/class-tools.php:164
 msgid "Mobile"
 msgstr "Mobile"
 
-#: includes/admin/class-tools.php:159 includes/admin/class-tools.php:164
+#: includes/admin/class-tools.php:159
+#: includes/admin/class-tools.php:164
 msgid "Desktop"
 msgstr "Ordinateur"
 
@@ -4256,7 +4464,8 @@ msgstr "« Vérifiées » signifie que la visite vient d’une adresse publié
 msgid "No visits recorded yet."
 msgstr "Aucune visite enregistrée pour l’instant."
 
-#: includes/admin/class-tools.php:200 includes/class-fields.php:308
+#: includes/admin/class-tools.php:200
+#: includes/class-fields.php:308
 msgid "Site search"
 msgstr "Recherche interne"
 
@@ -4276,7 +4485,9 @@ msgstr "Fois"
 msgid "Results"
 msgstr "Résultats"
 
-#: includes/admin/class-tools.php:206 includes/class-fields.php:280 includes/class-fields.php:502
+#: includes/admin/class-tools.php:206
+#: includes/class-fields.php:280
+#: includes/class-fields.php:511
 msgid "None"
 msgstr "Aucun"
 
@@ -4357,7 +4568,8 @@ msgstr "Fichier de réglages (.json)"
 msgid "Load and replace"
 msgstr "Charger et remplacer"
 
-#: includes/admin/class-tools.php:317 includes/modules/class-breadcrumbs.php:183
+#: includes/admin/class-tools.php:317
+#: includes/modules/class-breadcrumbs.php:183
 msgid "Breadcrumbs"
 msgstr "Fil d’Ariane"
 
@@ -4381,7 +4593,9 @@ msgstr "Sélection : popularity, rating, date ou sale"
 msgid "Product cards inside an article"
 msgstr "Cartes de produits dans un article"
 
-#: includes/admin/class-tools.php:323 includes/class-fields.php:513 includes/modules/class-content.php:375
+#: includes/admin/class-tools.php:323
+#: includes/class-fields.php:522
+#: includes/modules/class-content.php:375
 msgid "Related categories"
 msgstr "Catégories liées"
 
@@ -4436,7 +4650,8 @@ msgid "Installed version: %s."
 msgstr "Version installée : %s."
 
 #. translators: %s: version number
-#: includes/admin/class-tools.php:349 includes/admin/class-tools.php:378
+#: includes/admin/class-tools.php:349
+#: includes/admin/class-tools.php:378
 #, php-format
 msgid "Version %s is available."
 msgstr "La version %s est disponible."
@@ -4739,7 +4954,8 @@ msgstr "URL avec le filtre"
 msgid "Heading (H1)"
 msgstr "Titre (H1)"
 
-#: includes/class-fields.php:124 includes/class-fields.php:430
+#: includes/class-fields.php:124
+#: includes/class-fields.php:439
 msgid "SEO title"
 msgstr "Titre SEO"
 
@@ -5079,7 +5295,8 @@ msgstr "Pages clés"
 msgid "Where each trust page of your website is. The plugin tries to recognize them by name; if yours is called something else, paste its URL here or choose it from the list. They are used in the checklist and in the structured data."
 msgstr "Où se trouve chaque page de confiance de votre site. L’extension tente de les reconnaître à leur nom ; si la vôtre s’appelle autrement, collez ici son URL ou choisissez-la dans la liste. Elles servent à la checklist et aux données structurées."
 
-#: includes/class-fields.php:238 includes/class-key-pages.php:33
+#: includes/class-fields.php:238
+#: includes/class-key-pages.php:33
 msgid "About us"
 msgstr "Qui sommes-nous"
 
@@ -5087,15 +5304,18 @@ msgstr "Qui sommes-nous"
 msgid "Activity, team and history of the company."
 msgstr "Activité, équipe et histoire de l’entreprise."
 
-#: includes/class-fields.php:239 includes/class-key-pages.php:37
+#: includes/class-fields.php:239
+#: includes/class-key-pages.php:37
 msgid "Contact"
 msgstr "Contact"
 
-#: includes/class-fields.php:240 includes/class-key-pages.php:41
+#: includes/class-fields.php:240
+#: includes/class-key-pages.php:41
 msgid "Privacy"
 msgstr "Confidentialité"
 
-#: includes/class-fields.php:241 includes/class-key-pages.php:45
+#: includes/class-fields.php:241
+#: includes/class-key-pages.php:45
 msgid "Returns"
 msgstr "Retours"
 
@@ -5103,7 +5323,10 @@ msgstr "Retours"
 msgid "It is also linked from the returns policy if you haven’t entered another one."
 msgstr "Elle est aussi liée dans la politique de retours si vous n’en avez pas indiqué d’autre."
 
-#: includes/class-fields.php:243 includes/class-fields.php:568 includes/class-key-pages.php:53 includes/modules/class-content.php:133
+#: includes/class-fields.php:243
+#: includes/class-fields.php:577
+#: includes/class-key-pages.php:53
+#: includes/modules/class-content.php:133
 msgid "Frequently asked questions"
 msgstr "Questions fréquentes"
 
@@ -5243,19 +5466,25 @@ msgstr "Bloc de sélection par défaut"
 msgid "It can be changed on each category."
 msgstr "Modifiable dans chaque catégorie."
 
-#: includes/class-fields.php:281 includes/class-fields.php:503
+#: includes/class-fields.php:281
+#: includes/class-fields.php:512
 msgid "Best sellers"
 msgstr "Meilleures ventes"
 
-#: includes/class-fields.php:282 includes/class-fields.php:504
+#: includes/class-fields.php:282
+#: includes/class-fields.php:513
 msgid "Top rated"
 msgstr "Mieux notés"
 
-#: includes/class-fields.php:283 includes/class-fields.php:505 includes/modules/class-content.php:249
+#: includes/class-fields.php:283
+#: includes/class-fields.php:514
+#: includes/modules/class-content.php:249
 msgid "New arrivals"
 msgstr "Nouveautés"
 
-#: includes/class-fields.php:284 includes/class-fields.php:506 includes/modules/class-content.php:250
+#: includes/class-fields.php:284
+#: includes/class-fields.php:515
+#: includes/modules/class-content.php:250
 msgid "On sale"
 msgstr "En promotion"
 
@@ -5478,406 +5707,441 @@ msgid "To measure LCP, CLS and INP from Measurements. It is free on Google Cloud
 msgstr "Pour mesurer LCP, CLS et INP depuis Mesures. Elle est gratuite sur Google Cloud."
 
 #: includes/class-fields.php:352
+msgid "AI assistance"
+msgstr "Assistance par IA"
+
+#: includes/class-fields.php:353
+msgid "Adds “Suggest with AI” buttons to posts, pages, products and categories, and recommendations to the audit. It uses the AI provider you have connected in WordPress, which charges you for its use."
+msgstr "Ajoute des boutons « Suggérer avec l’IA » aux articles, pages, produits et catégories, et des recommandations à l’audit. Utilise le fournisseur d’IA que vous avez connecté dans WordPress, qui vous facture son utilisation."
+
+#: includes/class-fields.php:355
+msgid "Show the AI buttons"
+msgstr "Afficher les boutons d’IA"
+
+#: includes/class-fields.php:355
+msgid "Content is only sent when someone presses a button. Only the texts of that page are sent, never orders or customer data."
+msgstr "Le contenu n’est envoyé que lorsqu’une personne clique sur un bouton. Seuls les textes de cette page sont envoyés, jamais les commandes ni les données clients."
+
+#: includes/class-fields.php:356
+msgid "Maximum requests per day"
+msgstr "Nombre maximal de requêtes par jour"
+
+#: includes/class-fields.php:356
+msgid "For the whole website, to keep the cost under control."
+msgstr "Pour l’ensemble du site, afin de maîtriser le coût."
+
+#: includes/class-fields.php:357
+msgid "What the AI should know about you"
+msgstr "Ce que l’IA doit savoir de vous"
+
+#: includes/class-fields.php:357
+msgid "What you sell, to whom, the tone you use and the words you avoid. Sent with every suggestion."
+msgstr "Ce que vous vendez, à qui, le ton employé et les mots à éviter. Envoyé avec chaque suggestion."
+
+#: includes/class-fields.php:361
 msgid "Advanced"
 msgstr "Avancé"
 
-#: includes/class-fields.php:353
+#: includes/class-fields.php:362
 msgid "Compatibility and data."
 msgstr "Compatibilité et données."
 
-#: includes/class-fields.php:355
+#: includes/class-fields.php:364
 msgid "Output metadata and markup even if there is another SEO plugin"
 msgstr "Émettre métas et balisage même avec une autre extension SEO"
 
-#: includes/class-fields.php:355
+#: includes/class-fields.php:364
 msgid "It duplicates tags. Use it only during a controlled migration."
 msgstr "Duplique les balises. À utiliser seulement pendant une migration contrôlée."
 
-#: includes/class-fields.php:356
+#: includes/class-fields.php:365
 msgid "Delete all data on uninstall"
 msgstr "Supprimer toutes les données à la désinstallation"
 
-#: includes/class-fields.php:356
+#: includes/class-fields.php:365
 msgid "Includes titles, FAQs and redirects."
 msgstr "Titres, questions fréquentes et redirections compris."
 
-#: includes/class-fields.php:429
+#: includes/class-fields.php:438
 msgid "Search engines"
 msgstr "Moteurs de recherche"
 
-#: includes/class-fields.php:430
+#: includes/class-fields.php:439
 msgid "Empty: the template is used. Keyword at the beginning, 50-60 characters."
 msgstr "Vide : le modèle est utilisé. Mot-clé au début, 50 à 60 caractères."
 
-#: includes/class-fields.php:431
+#: includes/class-fields.php:440
 msgid "Empty: the template is used. 120-160 characters, with a benefit and a call to action."
 msgstr "Vide : le modèle est utilisé. 120 à 160 caractères, avec un avantage et un appel à l’action."
 
-#: includes/class-fields.php:432
+#: includes/class-fields.php:441
 msgid "Main keyword"
 msgstr "Mot-clé principal"
 
-#: includes/class-fields.php:432
+#: includes/class-fields.php:441
 msgid "One per URL. If you repeat it on another page we will warn you about cannibalization."
 msgstr "Un par URL. S’il est répété sur une autre page, nous signalerons la cannibalisation."
 
-#: includes/class-fields.php:433
+#: includes/class-fields.php:442
 msgid "Search intent"
 msgstr "Intention de recherche"
 
-#: includes/class-fields.php:434
+#: includes/class-fields.php:443
 msgid "Customer stage"
 msgstr "Phase du client"
 
-#: includes/class-fields.php:441
+#: includes/class-fields.php:450
 msgid "According to the general rules"
 msgstr "Selon les règles générales"
 
-#: includes/class-fields.php:442
+#: includes/class-fields.php:451
 msgid "Always index"
 msgstr "Toujours indexer"
 
-#: includes/class-fields.php:443
+#: includes/class-fields.php:452
 msgid "Do not index"
 msgstr "Ne pas indexer"
 
-#: includes/class-fields.php:447
+#: includes/class-fields.php:456
 msgid "Canonical URL"
 msgstr "URL canonique"
 
-#: includes/class-fields.php:447
+#: includes/class-fields.php:456
 msgid "Only if this content is a duplicate of another URL."
 msgstr "Seulement si ce contenu est un doublon d’une autre URL."
 
-#: includes/class-fields.php:448
+#: includes/class-fields.php:457
 msgid "Sharing image"
 msgstr "Image de partage"
 
-#: includes/class-fields.php:448
+#: includes/class-fields.php:457
 msgid "Empty: the featured image is used."
 msgstr "Vide : l’image mise en avant est utilisée."
 
-#: includes/class-fields.php:451
+#: includes/class-fields.php:460
 msgid "Main category"
 msgstr "Catégorie principale"
 
-#: includes/class-fields.php:451
+#: includes/class-fields.php:460
 msgid "For breadcrumbs, titles and, if your permalinks include the category, the address. It must also be ticked in this content. Empty: chosen automatically."
 msgstr "Pour le fil d’Ariane, les titres et, si vos permaliens contiennent la catégorie, l’adresse. Elle doit aussi être cochée dans ce contenu. Vide : choisie automatiquement."
 
-#: includes/class-fields.php:455
+#: includes/class-fields.php:464
 msgid "Quotable summary"
 msgstr "Résumé citable"
 
-#: includes/class-fields.php:456
+#: includes/class-fields.php:465
 msgid "What it is"
 msgstr "Ce que c’est"
 
-#: includes/class-fields.php:456
+#: includes/class-fields.php:465
 msgid "Name, category and main use in one full sentence. Example: “X is a road running shoe with an 8 mm drop”."
 msgstr "Nom, catégorie et usage principal en une phrase complète. Exemple : « X est une chaussure de running sur route avec un drop de 8 mm »."
 
-#: includes/class-fields.php:457
+#: includes/class-fields.php:466
 msgid "Who it is for"
 msgstr "Pour qui"
 
-#: includes/class-fields.php:457
+#: includes/class-fields.php:466
 msgid "User, need and benefit."
 msgstr "Utilisateur, besoin et bénéfice."
 
-#: includes/class-fields.php:458
+#: includes/class-fields.php:467
 msgid "Best for…"
 msgstr "Idéal pour…"
 
-#: includes/class-fields.php:458
+#: includes/class-fields.php:467
 msgid "Appears in comparisons. Example: “starting to run”."
 msgstr "Apparaît dans les comparatifs. Exemple : « débuter la course »."
 
-#: includes/class-fields.php:459
+#: includes/class-fields.php:468
 msgid "Compare with"
 msgstr "Comparer avec"
 
-#: includes/class-fields.php:459
+#: includes/class-fields.php:468
 msgid "IDs or SKUs separated by commas."
 msgstr "ID ou UGS séparés par des virgules."
 
-#: includes/class-fields.php:461
+#: includes/class-fields.php:470
 msgid "Stock and life cycle"
 msgstr "Stock et cycle de vie"
 
-#: includes/class-fields.php:464
+#: includes/class-fields.php:473
 msgid "Status"
 msgstr "Situation"
 
-#: includes/class-fields.php:468
+#: includes/class-fields.php:477
 msgid "Normal"
 msgstr "Normale"
 
-#: includes/class-fields.php:469
+#: includes/class-fields.php:478
 msgid "Out of stock, will be restocked"
 msgstr "Épuisé, sera réassorti"
 
-#: includes/class-fields.php:470
+#: includes/class-fields.php:479
 msgid "Discontinued: keep and offer alternatives"
 msgstr "Arrêté : conserver et proposer des alternatives"
 
-#: includes/class-fields.php:471
+#: includes/class-fields.php:480
 msgid "Removed with no replacement (410)"
 msgstr "Retiré sans remplaçant (410)"
 
-#: includes/class-fields.php:475
+#: includes/class-fields.php:484
 msgid "Expected restock date"
 msgstr "Date de réassort prévue"
 
-#: includes/class-fields.php:476
+#: includes/class-fields.php:485
 msgid "Alternatives"
 msgstr "Alternatives"
 
-#: includes/class-fields.php:476
+#: includes/class-fields.php:485
 msgid "IDs or SKUs. Empty: chosen from the same category, in stock."
 msgstr "ID ou UGS. Vide : choisies dans la même catégorie, en stock."
 
-#: includes/class-fields.php:477
+#: includes/class-fields.php:486
 msgid "Redirect destination"
 msgstr "Destination de la redirection"
 
-#: includes/class-fields.php:477
+#: includes/class-fields.php:486
 msgid "Empty: the main category. Applied once the general period has passed since you mark it as discontinued."
 msgstr "Vide : la catégorie principale. S’applique une fois le délai général écoulé depuis que vous l’avez marqué comme arrêté."
 
-#: includes/class-fields.php:479
+#: includes/class-fields.php:488
 msgid "Video"
 msgstr "Vidéo"
 
-#: includes/class-fields.php:480
+#: includes/class-fields.php:489
 msgid "Video URL"
 msgstr "URL de la vidéo"
 
-#: includes/class-fields.php:480
+#: includes/class-fields.php:489
 msgid "YouTube, Vimeo or a file."
 msgstr "YouTube, Vimeo ou fichier."
 
-#: includes/class-fields.php:481
+#: includes/class-fields.php:490
 msgid "Video title"
 msgstr "Titre de la vidéo"
 
-#: includes/class-fields.php:482
+#: includes/class-fields.php:491
 msgid "Publication date"
 msgstr "Date de publication"
 
-#: includes/class-fields.php:482
+#: includes/class-fields.php:491
 msgid "Google requires it."
 msgstr "Google l’exige."
 
-#: includes/class-fields.php:483
+#: includes/class-fields.php:492
 msgid "Thumbnail"
 msgstr "Miniature"
 
-#: includes/class-fields.php:483
+#: includes/class-fields.php:492
 msgid "Empty: the YouTube one or the product image."
 msgstr "Vide : celle de YouTube ou l’image du produit."
 
-#: includes/class-fields.php:484
+#: includes/class-fields.php:493
 msgid "Length (minutes:seconds)"
 msgstr "Durée (minutes:secondes)"
 
-#: includes/class-fields.php:490
+#: includes/class-fields.php:499
 msgid "Introduction above the listing"
 msgstr "Introduction au-dessus de la liste"
 
-#: includes/class-fields.php:490
+#: includes/class-fields.php:499
 msgid "Two or three sentences that help people choose. Basic HTML allowed."
 msgstr "Deux ou trois phrases pour aider à choisir. HTML basique accepté."
 
-#: includes/class-fields.php:491
+#: includes/class-fields.php:500
 msgid "Guide below the listing"
 msgstr "Guide sous la liste"
 
-#: includes/class-fields.php:491
+#: includes/class-fields.php:500
 msgid "Buying criteria, glossary, decision table. No filler."
 msgstr "Critères d’achat, glossaire, tableau de décision. Pas de remplissage."
 
-#: includes/class-fields.php:497
+#: includes/class-fields.php:506
 msgid "Selection block"
 msgstr "Bloc de sélection"
 
-#: includes/class-fields.php:501
+#: includes/class-fields.php:510
 msgid "The general one"
 msgstr "Celui par défaut"
 
-#: includes/class-fields.php:510 includes/modules/class-content.php:217
+#: includes/class-fields.php:519
+#: includes/modules/class-content.php:217
 msgid "Quick comparison"
 msgstr "Comparatif rapide"
 
-#: includes/class-fields.php:510
+#: includes/class-fields.php:519
 msgid "IDs or SKUs of 2 to 4 products."
 msgstr "ID ou UGS de 2 à 4 produits."
 
-#: includes/class-fields.php:514
+#: includes/class-fields.php:523
 msgid "Weight: 0.9 direct relation · 0.7 complement · 0.5 affinity · 0.3 weak."
 msgstr "Poids : 0,9 relation directe · 0,7 complément · 0,5 affinité · 0,3 faible."
 
-#: includes/class-fields.php:517
+#: includes/class-fields.php:526
 msgid "Category"
 msgstr "Catégorie"
 
-#: includes/class-fields.php:518 includes/class-fields.php:540
+#: includes/class-fields.php:527
+#: includes/class-fields.php:549
 msgid "Link text"
 msgstr "Texte du lien"
 
-#: includes/class-fields.php:521
+#: includes/class-fields.php:530
 msgid "Weight"
 msgstr "Poids"
 
-#: includes/class-fields.php:536
+#: includes/class-fields.php:545
 msgid "Popular searches and guides"
 msgstr "Recherches populaires et guides"
 
-#: includes/class-fields.php:537
+#: includes/class-fields.php:546
 msgid "Visible HTML links to strategic filters, subcategories or articles."
 msgstr "Liens HTML visibles vers des filtres stratégiques, sous-catégories ou articles."
 
-#: includes/class-fields.php:545
+#: includes/class-fields.php:554
 msgid "Page modules"
 msgstr "Modules de la page"
 
-#: includes/class-fields.php:551
+#: includes/class-fields.php:560
 msgid "Shown at the end of the content."
 msgstr "Affichées à la fin du contenu."
 
-#: includes/class-fields.php:554
+#: includes/class-fields.php:563
 msgid "Name"
 msgstr "Nom"
 
-#: includes/class-fields.php:561 includes/modules/class-content.php:436
+#: includes/class-fields.php:570
+#: includes/modules/class-content.php:436
 msgid "Recommended products"
 msgstr "Produits recommandés"
 
-#: includes/class-fields.php:561
+#: includes/class-fields.php:570
 msgid "IDs or SKUs. They appear at the end of the article with price and link."
 msgstr "ID ou UGS. Ils apparaissent à la fin de l’article avec prix et lien."
 
-#: includes/class-fields.php:564
+#: includes/class-fields.php:573
 msgid "Links and sources"
 msgstr "Liens et sources"
 
-#: includes/class-fields.php:571
+#: includes/class-fields.php:580
 msgid "Questions and answers"
 msgstr "Questions et réponses"
 
-#: includes/class-fields.php:572
+#: includes/class-fields.php:581
 msgid "Real customer questions, with a direct answer in the first sentence. Shown on the page and in the markup."
 msgstr "Vraies questions de clients, avec une réponse directe dès la première phrase. Affichées sur la page et dans le balisage."
 
-#: includes/class-fields.php:575
+#: includes/class-fields.php:584
 msgid "Question"
 msgstr "Question"
 
-#: includes/class-fields.php:582
+#: includes/class-fields.php:591
 msgid "Campaigns"
 msgstr "Campagnes"
 
-#: includes/class-fields.php:583
+#: includes/class-fields.php:592
 msgid "This is a recurring campaign page"
 msgstr "C’est une page de campagne récurrente"
 
-#: includes/class-fields.php:583
+#: includes/class-fields.php:592
 msgid "Keep the same URL every year. It will be linked in [espx_campaigns]."
 msgstr "Gardez la même URL chaque année. Elle sera liée dans [espx_campaigns]."
 
-#: includes/class-fields.php:586
+#: includes/class-fields.php:595
 msgid "Title and description by date"
 msgstr "Titre et description par dates"
 
-#: includes/class-fields.php:587
+#: includes/class-fields.php:596
 msgid "Repeats every year. Outside those dates the normal text returns. You can use %year%."
 msgstr "Se répète chaque année. Hors de ces dates, le texte normal revient. Vous pouvez utiliser %year%."
 
-#: includes/class-fields.php:590
+#: includes/class-fields.php:599
 msgid "From (DD-MM)"
 msgstr "Du (JJ-MM)"
 
-#: includes/class-fields.php:591
+#: includes/class-fields.php:600
 msgid "To (DD-MM)"
 msgstr "Au (JJ-MM)"
 
-#: includes/class-fields.php:603
+#: includes/class-fields.php:612
 msgid "Versions in other languages"
 msgstr "Versions dans d’autres langues"
 
-#: includes/class-fields.php:604
+#: includes/class-fields.php:613
 msgid "Include the URL of each version; this page’s own is added automatically. The others must link back."
 msgstr "Indiquez l’URL de chaque version ; celle de cette page est ajoutée automatiquement. Les autres doivent renvoyer vers elle."
 
-#: includes/class-fields.php:607
+#: includes/class-fields.php:616
 msgid "Code (fr, fr-BE, x-default)"
 msgstr "Code (fr, fr-BE, x-default)"
 
-#: includes/class-fields.php:624
+#: includes/class-fields.php:633
 msgid "Position"
 msgstr "Fonction"
 
-#: includes/class-fields.php:624
+#: includes/class-fields.php:633
 msgid "Example: Foreign trade consultant"
 msgstr "Exemple : Consultant en commerce international"
 
-#: includes/class-fields.php:625
+#: includes/class-fields.php:634
 msgid "Areas of expertise"
 msgstr "Domaines d’expertise"
 
-#: includes/class-fields.php:625
+#: includes/class-fields.php:634
 msgid "Separated by commas."
 msgstr "Séparés par des virgules."
 
-#: includes/class-fields.php:626
+#: includes/class-fields.php:635
 msgid "Experience and credentials"
 msgstr "Expérience et références"
 
-#: includes/class-fields.php:626
+#: includes/class-fields.php:635
 msgid "Years, certifications, projects. Verifiable facts."
 msgstr "Années, certifications, projets. Des faits vérifiables."
 
-#: includes/class-fields.php:627
+#: includes/class-fields.php:636
 msgid "Professional profiles"
 msgstr "Profils professionnels"
 
-#: includes/class-fields.php:627
+#: includes/class-fields.php:636
 msgid "One URL per line."
 msgstr "Une URL par ligne."
 
-#: includes/class-fields.php:639
+#: includes/class-fields.php:648
 msgid "Know (informational)"
 msgstr "Savoir (informationnelle)"
 
-#: includes/class-fields.php:640
+#: includes/class-fields.php:649
 msgid "Commercial research"
 msgstr "Recherche commerciale"
 
-#: includes/class-fields.php:641
+#: includes/class-fields.php:650
 msgid "Buy or do"
 msgstr "Acheter ou faire"
 
-#: includes/class-fields.php:642
+#: includes/class-fields.php:651
 msgid "Visit in person"
 msgstr "Se rendre sur place"
 
-#: includes/class-fields.php:643
+#: includes/class-fields.php:652
 msgid "Go to a website"
 msgstr "Aller sur un site"
 
-#: includes/class-fields.php:655
+#: includes/class-fields.php:664
 msgid "Awareness (TOFU)"
 msgstr "Découverte (TOFU)"
 
-#: includes/class-fields.php:656
+#: includes/class-fields.php:665
 msgid "Consideration (MOFU)"
 msgstr "Considération (MOFU)"
 
-#: includes/class-fields.php:657
+#: includes/class-fields.php:666
 msgid "Decision (BOFU)"
 msgstr "Décision (BOFU)"
 
-#: includes/class-fields.php:658
+#: includes/class-fields.php:667
 msgid "Loyalty"
 msgstr "Fidélisation"
 

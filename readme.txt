@@ -4,7 +4,7 @@ Tags: seo, woocommerce, schema, redirects, sitemap
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.7.0
+Stable tag: 1.8.0
 License: GPLv2 or later
 
 Configuración SEO integral para WordPress y WooCommerce.
@@ -33,6 +33,7 @@ Los archivos .po y .pot están en la carpeta languages.
 Las versiones nuevas se publican en https://github.com/espagnexport/espx-seo y aparecen en Plugins y en Escritorio > Actualizaciones, como las de cualquier plugin. Para no esperar a la revisión periódica: Espx SEO > Herramientas > Buscar actualizaciones.
 
 = Servicios externos =
+* Proveedor de IA conectado en WordPress (Anthropic, Google, OpenAI u otro): solo al pulsar «Sugerir con IA» o «Obtener recomendaciones». Recibe los textos de esa página y las notas de los ajustes, o la lista de problemas de la auditoría. Se aplican las condiciones y tarifas del proveedor que elijas.
 * GitHub: WordPress consulta la última versión publicada en api.github.com y, al actualizar, descarga el zip de github.com. No se envían datos de la web, salvo los que WordPress incluye en cualquier petición (su versión y la dirección del sitio).
 * PageSpeed Insights (Google): solo al pulsar «Medir», envía la URL medida.
 * IndexNow: solo si se activa, envía a api.indexnow.org las direcciones públicas que cambian y una clave del sitio.
@@ -40,9 +41,15 @@ Las versiones nuevas se publican en https://github.com/espagnexport/espx-seo y a
 * YouTube: solo con «Vídeos de YouTube con miniatura», el navegador del visitante pide la miniatura a i.ytimg.com.
 
 = Filtros para desarrolladores =
-espx_seo_title, espx_seo_description, espx_seo_canonical, espx_seo_graph, espx_seo_variables, espx_seo_breadcrumbs, espx_seo_main_term, espx_seo_attribute_map, espx_seo_max_variants, espx_seo_bots, espx_seo_stopwords, espx_seo_post_types, espx_seo_taxonomies, espx_seo_tabs, espx_seo_meta_fields, espx_seo_site_checks, espx_seo_checklist, espx_seo_key_pages, espx_seo_capability, espx_seo_conflict.
+espx_seo_title, espx_seo_description, espx_seo_canonical, espx_seo_graph, espx_seo_variables, espx_seo_breadcrumbs, espx_seo_main_term, espx_seo_attribute_map, espx_seo_max_variants, espx_seo_bots, espx_seo_stopwords, espx_seo_post_types, espx_seo_taxonomies, espx_seo_tabs, espx_seo_meta_fields, espx_seo_site_checks, espx_seo_checklist, espx_seo_key_pages, espx_seo_capability, espx_seo_conflict, espx_seo_ai_models.
 
 == Changelog ==
+
+= 1.8.0 =
+* Botones «Sugerir con IA» en entradas, páginas, productos y categorías: título, descripción, palabra clave, intención, resumen, introducción y preguntas frecuentes. También en el editor del sitio.
+* Recomendaciones con IA en Auditoría: por dónde empezar según los problemas detectados.
+* Usa el proveedor conectado en Ajustes > Conectores de WordPress (7.0 o posterior). Sin proveedor, los botones no aparecen.
+* Nada se guarda sin que aceptes cada propuesta. Límite diario de peticiones y aviso de las cifras que no están en el contenido.
 
 = 1.7.0 =
 * Al bloquear los bots de entrenamiento, robots.txt incluye también la señal común `__usage_ai-training` de OpenAI, Google, Microsoft y Anthropic.

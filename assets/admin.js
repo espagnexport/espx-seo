@@ -15,7 +15,11 @@
 		} )
 			.then( ( r ) => r.json() )
 			.then( ( r ) =>
-				r.success ? r.data : Promise.reject( new Error( text.invalid ) )
+				r.success
+					? r.data
+					: Promise.reject(
+							new Error( r.data?.message || text.invalid )
+						)
 			);
 
 	/* Contadores de longitud y vista previa. Con el campo vacío se cuenta lo que saldrá de la plantilla. */
@@ -142,6 +146,155 @@
 				} );
 			} );
 	} );
+
+	/* Sugerencias con IA. */
+	const setValue = ( field, value ) => {
+		field.value = value;
+		field.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+		field.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+	};
+	const draft = () => {
+		const editor = window.wp?.data?.select( 'core/editor' );
+		const value = ( id ) => document.getElementById( id )?.value;
+		const rich = ( id ) => {
+			const visual = window.tinymce?.get( id );
+			return visual && ! visual.isHidden()
+				? visual.getContent()
+				: value( id );
+		};
+		const all =
+			editor && editor.getCurrentPostId()
+				? {
+						draft_title: editor.getEditedPostAttribute( 'title' ),
+						draft_text: editor.getEditedPostContent(),
+						draft_excerpt:
+							editor.getEditedPostAttribute( 'excerpt' ),
+					}
+				: {
+						draft_title: value( 'title' ) ?? value( 'name' ),
+						draft_text: rich( 'content' ) ?? rich( 'description' ),
+						draft_excerpt: rich( 'excerpt' ),
+					};
+		all.draft_kw = value( 'espx-kw' );
+		return Object.fromEntries(
+			Object.entries( all ).filter( ( [ , v ] ) => typeof v === 'string' )
+		);
+	};
+	const propose = ( control, lines, note, use ) => {
+		const box = document.createElement( 'div' );
+		const title = document.createElement( 'strong' );
+		box.className = 'espx-proposal';
+		title.textContent = text.proposal;
+		box.append( title );
+		lines.filter( Boolean ).forEach( ( line ) => {
+			const p = document.createElement( 'p' );
+			p.textContent = line;
+			box.append( p );
+		} );
+		if ( note ) {
+			const p = document.createElement( 'p' );
+			p.className = 'espx-proposal-note';
+			p.textContent = note;
+			box.append( p );
+		}
+		[ text.use, text.discard ].forEach( ( label, i ) => {
+			const button = document.createElement( 'button' );
+			button.type = 'button';
+			button.className = 'button button-small';
+			button.textContent = label;
+			button.addEventListener( 'click', () => {
+				box.remove();
+				if ( ! i ) {
+					use();
+				}
+			} );
+			box.append( button, ' ' );
+		} );
+		control.append( box );
+	};
+	document.addEventListener( 'click', ( event ) => {
+		const button = event.target.closest( '.espx-suggest-run' );
+		if ( ! button ) {
+			return;
+		}
+		const group = button.closest( '.espx-group' );
+		const out = group.querySelector( '.espx-suggest-out' );
+		const { kind, id, keys } = button.dataset;
+		button.disabled = true;
+		out.textContent = text.thinking;
+		post( { action: 'espx_suggest', kind, id, keys, ...draft() } )
+			.then( ( data ) => {
+				group
+					.querySelectorAll( '.espx-proposal' )
+					.forEach( ( old ) => old.remove() );
+				Object.entries( data ).forEach( ( [ key, item ] ) => {
+					const field = document.getElementById( `espx-${ key }` );
+					const control = field.closest( '.espx-control' );
+					if ( ! Array.isArray( item.value ) ) {
+						propose(
+							control,
+							[ item.label || item.value ],
+							item.note,
+							() => {
+								setValue( field, item.value );
+								field.focus();
+							}
+						);
+						return;
+					}
+					item.value.forEach( ( row, i ) =>
+						propose(
+							control,
+							[ row.q, row.a ],
+							i ? '' : item.note,
+							() => {
+								field.querySelector( '.espx-add' ).click();
+								const last =
+									field.querySelector(
+										'.espx-rows-body'
+									).lastElementChild;
+								setValue(
+									last.querySelector( '[name$="[q]"]' ),
+									row.q
+								);
+								setValue(
+									last.querySelector( '[name$="[a]"]' ),
+									row.a
+								);
+							}
+						)
+					);
+				} );
+				out.textContent = text.ready;
+			} )
+			.catch( ( error ) => {
+				out.textContent = error.message;
+			} )
+			.finally( () => {
+				button.disabled = false;
+			} );
+	} );
+
+	const advice = document.getElementById( 'espx-advice' );
+	if ( advice ) {
+		const out = document.getElementById( 'espx-advice-out' );
+		advice.addEventListener( 'click', () => {
+			advice.disabled = true;
+			out.textContent = text.thinking;
+			post( { action: 'espx_advice' } )
+				.then( ( html ) => {
+					document.getElementById( 'espx-advice-list' ).innerHTML =
+						html;
+					out.textContent = '';
+				} )
+				.catch( ( error ) => {
+					out.textContent = error.message;
+				} )
+				.finally( () => {
+					advice.disabled = false;
+				} );
+		} );
+	}
 
 	/* Prueba de acceso de los bots. */
 	const access = document.getElementById( 'espx-access' );

@@ -98,6 +98,16 @@ final class Site_Editor {
 				'fields' => $list,
 				'types'  => self::types(),
 				'edit'   => admin_url( 'post.php?action=edit&post=' ),
+				'ai'     => Assistant::ready() ? array(
+					'ajax'    => admin_url( 'admin-ajax.php' ),
+					'nonce'   => wp_create_nonce( 'espx_ajax' ),
+					'run'     => __( 'Suggest with AI', 'espx-seo' ),
+					'notice'  => Assistant::notice(),
+					'busy'    => __( 'Asking the AI… it can take up to a minute.', 'espx-seo' ),
+					'use'     => __( 'Use', 'espx-seo' ),
+					'discard' => __( 'Discard', 'espx-seo' ),
+					'invalid' => __( 'invalid response', 'espx-seo' ),
+				) : null,
 				'more'   => __( 'All the SEO fields', 'espx-seo' ),
 			)
 		);

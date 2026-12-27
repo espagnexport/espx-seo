@@ -19,7 +19,7 @@ foreach ( array( 'redirects', 'notfound', 'searches', 'visits', 'audit' ) as $es
 foreach ( array( $wpdb->postmeta, $wpdb->termmeta, $wpdb->usermeta ) as $espx_table ) {
 	$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE meta_key LIKE %s', $espx_table, $wpdb->esc_like( '_espx_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- No hay función de WordPress para esta consulta.
 }
-foreach ( array( 'espx_seo', 'espx_seo_db', 'espx_seo_flush', 'espx_seo_audit', 'espx_seo_roadmap', 'espx_seo_checklist', 'espx_seo_facts', 'espx_seo_vitals', 'espx_seo_access', 'espx_seo_bot_ips', 'espx_seo_indexnow', 'espx_seo_indexnow_queue' ) as $espx_option ) {
+foreach ( array( 'espx_seo', 'espx_seo_db', 'espx_seo_flush', 'espx_seo_audit', 'espx_seo_roadmap', 'espx_seo_checklist', 'espx_seo_facts', 'espx_seo_vitals', 'espx_seo_access', 'espx_seo_bot_ips', 'espx_seo_indexnow', 'espx_seo_indexnow_queue', 'espx_seo_ai_usage' ) as $espx_option ) {
 	delete_option( $espx_option );
 }
 wp_clear_scheduled_hook( 'espx_seo_indexnow_send' );
